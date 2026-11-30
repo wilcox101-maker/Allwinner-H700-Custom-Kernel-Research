@@ -1187,3 +1187,11 @@ Dale's unit is a **RG34XX_SP V2.0** board; R33 LPDDR4 boots to graphical.target.
 engine IOMMU page faults (master 0, CMA address) every frame from 11 s, so the panel stays black; `h700-firstboot` never
 runs; `mmc@4022000` clk timeouts. **GO (Dale 10:59):** DR fixes the DE IOMMU + firstboot and builds R33.1; KR desk-verifies
 and records the `[V]` rows. Detail: Claude Files `FROM-CLAUDIUS-TO-MANAGER-2026-11-30-c.md` (findings) and `-d.md` (assignments).
+
+### Deep Research, 2026-11-30, 11:45 ET — bench 1 fixes for R33.1 (desk only)
+Black panel: the H616 DE33 mixer had no `iommus`, so once the video codec attached an IOMMU domain the display engine
+(master 0) scanned out a physical CMA address and faulted every frame. `&mixer0 { iommus = <&iommu 0>; }` in
+`dts/sun50i-h700-redux-display.dtsi`, as upstream H6 does; sun8i-mixer already makes the mixer the DRM DMA device.
+First boot: `h700-firstboot` now runs on a stamp file (`/var/lib/reduxos/firstboot-done`), not `ConditionFirstBoot`
+(systemd never logged a first boot on bench 1), and prints to the console. `mmc@4022000` is the TF2 slot, so it stays enabled
+(5 clock timeouts at probe, empty slot). KR: please desk-review the IOMMU change.
