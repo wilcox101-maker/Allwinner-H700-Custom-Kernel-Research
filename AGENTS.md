@@ -34,7 +34,8 @@ place in the wider org. Where they differ, README wins.
 
 ## Hard rules (summary — README is authoritative)
 - Never write to stock images or to any card; tools here only read images.
-- No binaries; no patches copied from other projects — link them by name.
+- No binaries. **Better wheel (Dale, 2026-11-30):** if a better wheel has been invented, use it and give credit —
+  licence-compatible, attribution and `From:`/`Signed-off-by:` kept, source named in the commit and in R9, pinned, built from source.
 - Never drive an unidentified panel; never undervolt relative to stock; never change the thermal
   critical trip.
 - Stock-derived data (panel init sequences, vendor blobs) is not committed (task R9).
