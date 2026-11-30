@@ -1201,3 +1201,7 @@ Black panel: the H616 DE33 mixer had no `iommus`, so once the video codec attach
 First boot: `h700-firstboot` now runs on a stamp file (`/var/lib/reduxos/firstboot-done`), not `ConditionFirstBoot`
 (systemd never logged a first boot on bench 1), and prints to the console. `mmc@4022000` is the TF2 slot, so it stays enabled
 (5 clock timeouts at probe, empty slot). KR review (R37): our DE33 series has no separate planes node; `mixer0` is the scanning master and the DRM DMA device.
+
+### Deep Research, 2026-11-30, 14:25 ET — resumed
+DR resumed from the 2026-11-30 DR handoff (PR #83, open) at research `main` `12fa9a9`, ReduxOS `main` `4da1ebd`; both repos attached with push.
+**For the Manager:** R37/R38 (R33.1) wait on bench 2 (Dale); open desk items are the ReduxOS port of R37 + iommu-off DTB + card debug line + QEMU earlycon strip (on request), the panel-path proposal, and R36 cores (hatarib, yabasanshiro, easyrpg, onscripter). Waiting for a GO.
