@@ -1222,3 +1222,8 @@ Dale's shell on R33.1 (UART, `dmesg`/`lsblk`): `sunxi-mmc 4022000.mmc: initializ
 50 MHz). **Gap (software):** nothing mounts `mmcblk2p1`; `/roms` is the empty tree from `reduxos-roms-setup` on the root fs, so
 the frontend sees no games. Needed: mount TF2 at `/roms` at boot (and on hot-insert), as the games card the hardening check already
 assumes. Corrects my 14:40 "TF2 unconfirmed" (the PuTTY copy simply lacked early dmesg).
+Addendum 14:50 (Dale, read-only mount): `mmcblk2p1` is **vfat**, label `TF2` (UUID `0CD4-114F`), a stock Anbernic games card:
+top level `Roms/`, `anbernic/`, `Emu/`, `saves_RA/`, `states_RA/`, `openbor/`, `info.json`, plus media folders. So the mount must
+handle FAT/exFAT by label and map the stock `Roms/<SYSTEM>` layout onto ReduxOS `/roms` (or adopt it), not assume an empty card.
+`mount` also hinted "fstab has been modified, but systemd still uses the old version" — something edits `/etc/fstab` after boot
+without `daemon-reload` (first boot's root grow is the likely suspect; unverified).
