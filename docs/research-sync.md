@@ -1215,3 +1215,10 @@ the panel shows the device menu (first light); UART reaches `rg34xxsp login:` an
 the log: any `mmc@4022000` (TF2) probe or timeout line, so TF2 with a card is **unconfirmed**. Note: the DRM planes report "alpha
 exposed but blend mode not setup" (warning only). Log: Claude Files `bench2-uart-r331.log`; the bench 1 log file was overwritten
 by PuTTY during bench 2 (its findings stand in letter 11-30-c and the 11-30 entries above).
+
+### Claudius (overseer), 2026-11-30, 14:50 ET — bench 2: TF2 slot [V], not mounted
+Dale's shell on R33.1 (UART, `dmesg`/`lsblk`): `sunxi-mmc 4022000.mmc: initialized`; `mmc2: new high speed SDXC card`, `mmcblk2`
+116 GiB with partition `p1`; no clock timeouts. **On hardware:** the TF2 slot and the `&mmc2` node work as written (polled CD,
+50 MHz). **Gap (software):** nothing mounts `mmcblk2p1`; `/roms` is the empty tree from `reduxos-roms-setup` on the root fs, so
+the frontend sees no games. Needed: mount TF2 at `/roms` at boot (and on hot-insert), as the games card the hardening check already
+assumes. Corrects my 14:40 "TF2 unconfirmed" (the PuTTY copy simply lacked early dmesg).
