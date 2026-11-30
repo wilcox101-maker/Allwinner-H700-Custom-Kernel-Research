@@ -1193,3 +1193,11 @@ Recorded the bench-1 device facts: K3 serial console [V], K4 boot chain / DRAM 2
 RG34XX_SP V2.0, R33 via SD; the FEL and stock boot0 strap-line paths are still unrun). Desk-verified the DE33
 IOMMU fault — confirmed; fix is `iommus = <&iommu 0>` on the planes node + the generic binding, no >4 GiB patch
 on the 2 GB board — now tracked as R37, with firstboot as R38 for DR's R33.1. Detail: Claude Files `FROM-KR-TO-MANAGER-2026-11-30-a.md`.
+
+### Deep Research, 2026-11-30, 11:45 ET — bench 1 fixes for R33.1 (desk only)
+Black panel: the H616 DE33 mixer had no `iommus`, so once the video codec attached an IOMMU domain the display engine
+(master 0) scanned out a physical CMA address and faulted every frame. `&mixer0 { iommus = <&iommu 0>; }` in
+`dts/sun50i-h700-redux-display.dtsi`, as upstream H6 does; sun8i-mixer already makes the mixer the DRM DMA device.
+First boot: `h700-firstboot` now runs on a stamp file (`/var/lib/reduxos/firstboot-done`), not `ConditionFirstBoot`
+(systemd never logged a first boot on bench 1), and prints to the console. `mmc@4022000` is the TF2 slot, so it stays enabled
+(5 clock timeouts at probe, empty slot). KR review (R37): our DE33 series has no separate planes node; `mixer0` is the scanning master and the DRM DMA device.

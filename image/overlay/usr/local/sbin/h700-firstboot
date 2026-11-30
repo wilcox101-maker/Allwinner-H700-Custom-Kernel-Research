@@ -1,6 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 # First boot on a freshly written card (R7): new SSH host keys, root partition grown to the card.
+# Runs once: h700-firstboot.service is conditioned on /var/lib/reduxos/firstboot-done, written at the end.
 # Growth uses sfdisk + partx + resize2fs (util-linux, fdisk, e2fsprogs), all online: no reboot, no python.
 set -eu
 log() { echo "h700-firstboot: $*"; }
@@ -16,3 +17,4 @@ if echo ',+' | sfdisk --no-reread --no-tell-kernel -q -N "$PART" "$DISK"; then
 else
 	log "sfdisk could not grow partition $PART on $DISK; root left at $BEFORE bytes"
 fi
+mkdir -p /var/lib/reduxos && date -u +%FT%TZ > /var/lib/reduxos/firstboot-done && log "done (stamp /var/lib/reduxos/firstboot-done)"

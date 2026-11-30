@@ -1,13 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-only
 [Unit]
 Description=RG34XX-SP first boot (SSH host keys, grow root partition)
-ConditionFirstBoot=yes
+# A stamp file, not ConditionFirstBoot: bench 1 showed systemd did not treat the boot as a first boot
+# (no "Initializing machine ID"), so the unit was never queued. The script writes the stamp when done.
+ConditionPathExists=!/var/lib/reduxos/firstboot-done
 DefaultDependencies=no
 After=systemd-remount-fs.service
+RequiresMountsFor=/var/lib
 Before=ssh.socket ssh.service sysinit.target
 Wants=first-boot-complete.target
 Before=first-boot-complete.target
 [Service]
+StandardOutput=journal+console
 Type=oneshot
 ExecStart=/usr/local/sbin/h700-firstboot
 RemainAfterExit=yes

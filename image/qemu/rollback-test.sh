@@ -28,7 +28,8 @@ q() { timeout "$1" qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 2 -m "$MB" -
       -netdev user,id=n0 -device virtio-net-device,netdev=n0 || true; }
 OUT="${IMG%.img}.rollback"
 # Test-only: QEMU virt's UART is ttyAMA0 (the device's is ttyS0); point every entry's console there.
-mcopy -n -i "$FAT" ::/extlinux/extlinux.conf "$W/orig.conf"; sed 's/console=ttyS0,115200/console=ttyAMA0/' "$W/orig.conf" > "$W/qemu.conf"
+# The card's earlycon names the H700 UART (0x05000000), absent on QEMU virt; strip it or the guest hangs early.
+mcopy -n -i "$FAT" ::/extlinux/extlinux.conf "$W/orig.conf"; sed -E 's/console=ttyS0,115200/console=ttyAMA0/; s/ earlycon(=[^ ]*)?//' "$W/orig.conf" > "$W/qemu.conf"
 mcopy -o -n -i "$FAT" "$W/qemu.conf" ::/extlinux/extlinux.conf
 echo "== run 1 (normal boot)"; q 900 -no-reboot > "$OUT-run1.log" 2>&1
 mcopy -n -i "$FAT" ::/uboot.env "$W/uboot.env" || { echo "u-boot saved no environment"; exit 1; }
@@ -36,7 +37,7 @@ mcopy -n -i "$FAT" ::/extlinux/extlinux.conf "$W/good.conf"
 # Simulated update: a new l0 that panics; the previous entries move down (l1 = the good kernel).
 awk 'BEGIN{b=0} /^label l0$/ {b=1; n=0; next} b && /^label / {b=2} b==1 {body[++n]=$0; next}
      b==2 && !done {print "label l0"; print "\tmenu label NEW (simulated bad kernel)";
-       for (i=1;i<=n;i++) if (body[i] !~ /menu label/) {l=body[i]; if (l ~ /append/) sub(/ quiet/, " init=/bin/false quiet", l); print l}
+       for (i=1;i<=n;i++) if (body[i] !~ /menu label/) {l=body[i]; if (l ~ /append/) l = l " init=/bin/false"; print l}
        print ""; print "label l1"; for (i=1;i<=n;i++) print body[i]; done=1}
      {print}' "$W/good.conf" > "$W/new.conf"
 sed 's/^default l0$/default l1/' "$W/new.conf" > "$W/fallback.conf"

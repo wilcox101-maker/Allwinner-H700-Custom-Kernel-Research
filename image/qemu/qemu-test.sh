@@ -22,7 +22,9 @@ printf '[Unit]\nAfter=multi-user.target\n[Service]\nType=simple\nExecStart=/usr/
 debugfs -w -R "write $W/r7-check.service /etc/systemd/system/r7-check.service" "$W/p2" >/dev/null 2>&1
 debugfs -w -R "symlink /etc/systemd/system/multi-user.target.wants/r7-check.service /etc/systemd/system/r7-check.service" "$W/p2" >/dev/null 2>&1
 dd if="$W/p2" of="$W/disk.img" bs=512 seek="$P2" conv=notrunc status=none
-APPEND=$(mtype -i "$W/disk.img@@$((P1*512))" ::/extlinux/extlinux.conf | awk '/^[ \t]*append/{sub(/^[ \t]*append /,""); print; exit}' | sed 's/console=ttyS0,115200/console=ttyAMA0/; s/ quiet//')
+APPEND=$(mtype -i "$W/disk.img@@$((P1*512))" ::/extlinux/extlinux.conf | awk '/^[ \t]*append/{sub(/^[ \t]*append /,""); print; exit}' | sed -E 's/console=ttyS0,115200/console=ttyAMA0/; s/ quiet//; s/ earlycon(=[^ ]*)?//')
+# The card's earlycon names the H700 UART (mmio32 0x05000000), which QEMU virt does not have: an early write
+# there hangs the guest before the console starts, so it is stripped. loglevel/ignore_loglevel are kept.
 OUTLOG="${IMG%.img}.qemu-$MB.log"
 timeout 2400 qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m "$MB" -nographic -no-reboot \
   -kernel "$W/vmlinuz" "${INITRD[@]}" -append "$APPEND" \
