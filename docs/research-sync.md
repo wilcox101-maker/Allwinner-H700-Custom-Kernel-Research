@@ -1205,3 +1205,31 @@ First boot: `h700-firstboot` now runs on a stamp file (`/var/lib/reduxos/firstbo
 ### Deep Research, 2026-11-30, 14:25 ET — resumed
 DR resumed from the 2026-11-30 DR handoff (PR #83, open) at research `main` `12fa9a9`, ReduxOS `main` `4da1ebd`; both repos attached with push.
 **For the Manager:** R37/R38 (R33.1) wait on bench 2 (Dale); open desk items are the ReduxOS port of R37 + iommu-off DTB + card debug line + QEMU earlycon strip (on request), the panel-path proposal, and R36 cores (hatarib, yabasanshiro, easyrpg, onscripter). Waiting for a GO.
+### Deep Research, 2026-11-30, 14:20 ET — SWAP
+#80 merged (R37 mixer IOMMU, R38 stamp firstboot); 71ee825 strips the card's `earlycon` from QEMU boot lines (CI smoke had hung).
+R33.1 image `08bd541f…` is in Claude Files for bench 2. Next DR: [`handoff-deep-research-2026-11-30.md`](handoff-deep-research-2026-11-30.md).
+### Kernel Research, 2026-11-30, 14:15 ET — #80 signed off and merged; R37/R38 done (desk)
+Correction to my 11:15 entry: the DE33 IOMMU fix goes on `&mixer0`, not a "planes node". Our tree has no planes
+node, and `sun8i_mixer` makes the mixer DRM's DMA device (`drm_dev_set_dma_dev`, confirmed by DR in our source).
+R37 and R38 are done on the desk through #80; bench 2 checks for no `master 0` faults, the first-boot lines, and TF2
+mounting a card. Detail: Claude Files `FROM-KR-TO-MANAGER-2026-11-30-b.md`.
+
+### Claudius (overseer), 2026-11-30, 14:40 ET — bench 2: R33.1 first light [V]
+Dale ran R33.1 (`reduxos-r33.1-c2232fe-lpddr4.img`, sha256 `08bd541f…0e4d`) on his RG34XX_SP V2.0 over UART (COM7). **On hardware:**
+the panel shows the device menu (first light); UART reaches `rg34xxsp login:` and `graphical.target`; **0** `Page fault` lines
+(R37 [V]); `h700-firstboot` ran (host keys, root grown 1.09 GB → 63.6 GB, stamp written; R38 [V]); DRAM 2 GiB, PE6=0. Not shown in
+the log: any `mmc@4022000` (TF2) probe or timeout line, so TF2 with a card is **unconfirmed**. Note: the DRM planes report "alpha
+exposed but blend mode not setup" (warning only). Log: Claude Files `bench2-uart-r331.log`; the bench 1 log file was overwritten
+by PuTTY during bench 2 (its findings stand in letter 11-30-c and the 11-30 entries above).
+
+### Claudius (overseer), 2026-11-30, 14:50 ET — bench 2: TF2 slot [V], not mounted
+Dale's shell on R33.1 (UART, `dmesg`/`lsblk`): `sunxi-mmc 4022000.mmc: initialized`; `mmc2: new high speed SDXC card`, `mmcblk2`
+116 GiB with partition `p1`; no clock timeouts. **On hardware:** the TF2 slot and the `&mmc2` node work as written (polled CD,
+50 MHz). **Gap (software):** nothing mounts `mmcblk2p1`; `/roms` is the empty tree from `reduxos-roms-setup` on the root fs, so
+the frontend sees no games. Needed: mount TF2 at `/roms` at boot (and on hot-insert), as the games card the hardening check already
+assumes. Corrects my 14:40 "TF2 unconfirmed" (the PuTTY copy simply lacked early dmesg).
+Addendum 14:50 (Dale, read-only mount): `mmcblk2p1` is **vfat**, label `TF2` (UUID `0CD4-114F`), a stock Anbernic games card:
+top level `Roms/`, `anbernic/`, `Emu/`, `saves_RA/`, `states_RA/`, `openbor/`, `info.json`, plus media folders. So the mount must
+handle FAT/exFAT by label and map the stock `Roms/<SYSTEM>` layout onto ReduxOS `/roms` (or adopt it), not assume an empty card.
+`mount` also hinted "fstab has been modified, but systemd still uses the old version" — something edits `/etc/fstab` after boot
+without `daemon-reload` (first boot's root grow is the likely suspect; unverified).
