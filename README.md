@@ -157,8 +157,23 @@ and stops at the first failure. Last full run: see the newest Kernel Research en
   redistribution terms are unknown (task R9). The one exception is decision Q8: the board's two panel init
   sequences, as GPL C tables inside our kernel patches. Use `tools/extract_rg34xxsp_panels.py` on your own image.
   Hardware facts (pins, voltages, frequencies) are recorded as numbers with their source.
-- **No binaries, and no patches copied from other projects** (ROCKNIX, Knulli and others): link
-  them by name and commit.
+- **No binaries.** Everything is built from source.
+- **Better wheel (Dale, 2026-11-30): "if a better wheel has been invented, we will use it giving credit".**
+  Before writing a patch, tool or config, look for proven open-source work that already does it: upstream
+  first (mainline patchwork series by ID), then projects such as ROCKNIX, Knulli, muOS, cbepX's StockOS MOD
+  and libretro. Where it is better, use it rather than rewrite it, provided that:
+  - its licence allows it and fits: code merged here must be GPL-2.0-compatible (kernel and u-boot patches
+    keep those projects' licences);
+  - credit is kept and given: original copyright, licence and author lines stay intact (patches keep their
+    `From:` and `Signed-off-by:`), the commit message names the source (project, URL, commit), and the
+    component is recorded in [`docs/r9-licensing-redistribution.md`](docs/r9-licensing-redistribution.md)
+    (and in ReduxOS's `PROVENANCE.md` if it ships in the image);
+  - it is pinned (tag + hash, or patchwork ID + `git patch-id`) and built from source;
+  - our changes to it are marked as ours, and the kernel submission rules below still apply (a tool never adds
+    its own `Signed-off-by`).
+
+  Stock and vendor material is not a "wheel": the stock-derived data rule above is unchanged. If a licence or
+  its terms are unclear, ask Dale before using the work.
 - **Never drive an unidentified panel**, and never undervolt relative to stock.
 - **Kernel submission rules:** a tool never adds `Signed-off-by`; the human submitter reviews the
   patch and adds it, and the changelog says how a tool helped

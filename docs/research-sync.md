@@ -1233,3 +1233,9 @@ top level `Roms/`, `anbernic/`, `Emu/`, `saves_RA/`, `states_RA/`, `openbor/`, `
 handle FAT/exFAT by label and map the stock `Roms/<SYSTEM>` layout onto ReduxOS `/roms` (or adopt it), not assume an empty card.
 `mount` also hinted "fstab has been modified, but systemd still uses the old version" — something edits `/etc/fstab` after boot
 without `daemon-reload` (first boot's root grow is the likely suspect; unverified).
+
+### Claudius (overseer), 2026-11-30, 15:25 ET — rule change proposed: "better wheel"
+Dale, 15:20: "if a better wheel has been invented, we will use it giving credit". Replaces "no patches copied from other projects —
+link them by name" in README/AGENTS (and adds the same rule to ReduxOS CONTRIBUTING/AGENTS): reuse proven open-source work when it
+is better, if licence-compatible, credited (authorship kept, source in commit + R9/PROVENANCE), pinned and built from source. Stock
+material is still excluded. Rule-file PRs; Dale merges.
