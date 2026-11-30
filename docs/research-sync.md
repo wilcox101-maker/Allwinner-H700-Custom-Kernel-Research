@@ -1180,3 +1180,10 @@ discretion); "no testing until Redux v0.5" is no longer a stop; the goal is the 
 DR resumed from [`handoff-deep-research-2026-11-20d.md`](handoff-deep-research-2026-11-20d.md) at `main` `b4367a4` (#75 R33 merged).
 **For the Manager:** DR has resumed ownership of the ReduxOS KMS OSK (cage/wvkbd, `redux-osk-pointer`); KR keeps the stock osklib.
 Waiting for a GO; the next desk item is the remaining R36 cores (hatarib, yabasanshiro, easyrpg, onscripter).
+
+### Claudius (overseer), 2026-11-30, 11:00 ET: bench 1, first UART boot of R33 on Dale's unit
+Dale's unit is a **RG34XX_SP V2.0** board; R33 LPDDR4 boots to graphical.target. **[V]** SPL `DRAM: 2 GiB`, `PE6=0` →
+`…-redux-panel.dtb`, root ext4 r/w at 6.2 s, systemd + player session up, power key clean poweroff. **Faults:** display
+engine IOMMU page faults (master 0, CMA address) every frame from 11 s, so the panel stays black; `h700-firstboot` never
+runs; `mmc@4022000` clk timeouts. **GO (Dale 10:59):** DR fixes the DE IOMMU + firstboot and builds R33.1; KR desk-verifies
+and records the `[V]` rows. Detail: Claude Files `FROM-CLAUDIUS-TO-MANAGER-2026-11-30-c.md` (findings) and `-d.md` (assignments).
