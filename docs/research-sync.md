@@ -1187,3 +1187,9 @@ Dale's unit is a **RG34XX_SP V2.0** board; R33 LPDDR4 boots to graphical.target.
 engine IOMMU page faults (master 0, CMA address) every frame from 11 s, so the panel stays black; `h700-firstboot` never
 runs; `mmc@4022000` clk timeouts. **GO (Dale 10:59):** DR fixes the DE IOMMU + firstboot and builds R33.1; KR desk-verifies
 and records the `[V]` rows. Detail: Claude Files `FROM-CLAUDIUS-TO-MANAGER-2026-11-30-c.md` (findings) and `-d.md` (assignments).
+
+### Kernel Research, 2026-11-30, 11:15 ET — bench-1 [V] rows + IOMMU desk-verify (GO, Claudius 11-30-d)
+Recorded the bench-1 device facts: K3 serial console [V], K4 boot chain / DRAM 2 GiB / PE6=0 [V] (Dale's
+RG34XX_SP V2.0, R33 via SD; the FEL and stock boot0 strap-line paths are still unrun). Desk-verified the DE33
+IOMMU fault — confirmed; fix is `iommus = <&iommu 0>` on the planes node + the generic binding, no >4 GiB patch
+on the 2 GB board — now tracked as R37, with firstboot as R38 for DR's R33.1. Detail: Claude Files `FROM-KR-TO-MANAGER-2026-11-30-a.md`.
