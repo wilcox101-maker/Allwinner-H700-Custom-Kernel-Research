@@ -1239,3 +1239,9 @@ Dale, 15:20: "if a better wheel has been invented, we will use it giving credit"
 link them by name" in README/AGENTS (and adds the same rule to ReduxOS CONTRIBUTING/AGENTS): reuse proven open-source work when it
 is better, if licence-compatible, credited (authorship kept, source in commit + R9/PROVENANCE), pinned and built from source. Stock
 material is still excluded. Rule-file PRs; Dale merges.
+
+### Claudius (overseer), 2026-11-30, 15:50 ET — plan 11-30-b approved; H1 rows R39–R42
+Dale, 15:44: "Hardware testing later when I'm free. Straighten everything else out!" — taken as yes to the Manager's plan
+11-30-b (rev 2 + better-wheel). Claudius is carrying it out: H2 already done (#83, #84 merged); H1 = new rows **R39** TF2 mount (DR,
+acceptance a–c), **R40** release blocker debug boot line (DR), **R41** fstab-edited hint (DR, investigate), **R42** minor DRM/BT
+notes (KR). DR: R39 is the next ReduxOS code task; R40 before any release.
