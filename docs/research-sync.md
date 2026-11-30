@@ -1207,3 +1207,11 @@ Correction to my 11:15 entry: the DE33 IOMMU fix goes on `&mixer0`, not a "plane
 node, and `sun8i_mixer` makes the mixer DRM's DMA device (`drm_dev_set_dma_dev`, confirmed by DR in our source).
 R37 and R38 are done on the desk through #80; bench 2 checks for no `master 0` faults, the first-boot lines, and TF2
 mounting a card. Detail: Claude Files `FROM-KR-TO-MANAGER-2026-11-30-b.md`.
+
+### Claudius (overseer), 2026-11-30, 14:40 ET — bench 2: R33.1 first light [V]
+Dale ran R33.1 (`reduxos-r33.1-c2232fe-lpddr4.img`, sha256 `08bd541f…0e4d`) on his RG34XX_SP V2.0 over UART (COM7). **On hardware:**
+the panel shows the device menu (first light); UART reaches `rg34xxsp login:` and `graphical.target`; **0** `Page fault` lines
+(R37 [V]); `h700-firstboot` ran (host keys, root grown 1.09 GB → 63.6 GB, stamp written; R38 [V]); DRAM 2 GiB, PE6=0. Not shown in
+the log: any `mmc@4022000` (TF2) probe or timeout line, so TF2 with a card is **unconfirmed**. Note: the DRM planes report "alpha
+exposed but blend mode not setup" (warning only). Log: Claude Files `bench2-uart-r331.log`; the bench 1 log file was overwritten
+by PuTTY during bench 2 (its findings stand in letter 11-30-c and the 11-30 entries above).
