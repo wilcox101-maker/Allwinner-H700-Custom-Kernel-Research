@@ -8,6 +8,17 @@ set -eu
 CONF=/boot/extlinux/extlinux.conf; FB=/boot/extlinux/extlinux-fallback.conf
 log() { echo "h700-kernel-fallback: $*"; }
 [ -f "$CONF" ] || { log "no $CONF yet"; exit 0; }
+# Test-only entry (bench 2): the newest kernel with the IOMMU-off tree, appended after u-boot-menu's
+# entries so the default stays l0. Label "iommuoff", not l1: l1 means "previous kernel" below. The tree is
+# the original-panel one (PE6 = 0) only: u-boot's PE6 selection does not apply to an explicit fdt line.
+V=$(sed -n 's|^[ \t]*linux /vmlinuz-||p' "$CONF" | head -1)
+IOFF="/dtb-$V/allwinner/sun50i-h700-anbernic-rg34xx-sp-redux-panel-iommu-off.dtb"
+if [ -n "$V" ] && [ -f "/boot$IOFF" ] && ! grep -q '^label iommuoff$' "$CONF"; then
+	APPEND=$(sed -n 's|^[ \t]*append ||p' "$CONF" | head -1)
+	printf '\nlabel iommuoff\n\tmenu label l1 iommu-off (test only) %s\n\tlinux /vmlinuz-%s\n\tfdt %s\n\tappend %s\n' \
+		"$V" "$V" "$IOFF" "$APPEND" >> "$CONF"
+	log "test entry: iommuoff ($V, IOMMU and cedrus off, original panel only)"
+fi
 if grep -q '^label l1$' "$CONF"; then
 	sed 's/^default l0$/default l1/' "$CONF" > "$FB.new" && mv "$FB.new" "$FB"
 	log "fallback entry: $(awk '/^label l1$/{f=1} f&&/menu label/{sub(/^[ \t]*menu label /,""); print; exit}' "$CONF")"

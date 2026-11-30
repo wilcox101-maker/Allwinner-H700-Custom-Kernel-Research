@@ -112,7 +112,7 @@ mmdebstrap --variant=minbase --arch=arm64 --components=main,universe \
   --setup-hook="mkdir -p \"\$1/etc/default\" && sed 's|@ROOT@|$ROOT|' '$HERE/overlay/etc/default/u-boot' > \"\$1/etc/default/u-boot\"" \
   --customize-hook="cp -a '$REPO/config/rootfs/.' '$HERE/overlay/.' \"\$1/\" && sed -i 's|@ROOT@|$ROOT|' \"\$1/etc/default/u-boot\"" \
   --customize-hook='[ -z "'"${KERNEL_DEB:-}"'" ] || { cp "'"${KERNEL_DEB:-/dev/null}"'" "$1/tmp/kernel.deb" && chroot "$1" dpkg -i /tmp/kernel.deb && rm -f "$1/tmp/kernel.deb"; }' \
-  --customize-hook='chroot "$1" u-boot-update' \
+  --customize-hook='chroot "$1" u-boot-update && chroot "$1" /usr/local/sbin/h700-kernel-fallback' \
   --customize-hook='echo rg34xxsp > "$1/etc/hostname"; printf "127.0.1.1\trg34xxsp\n" >> "$1/etc/hosts"' \
   --customize-hook='printf "LABEL=rootfs\t/\text4\tdefaults,noatime\t0\t1\nLABEL=BOOT\t/boot\tvfat\tdefaults,noatime,umask=0077\t0\t2\n" > "$1/etc/fstab"' \
   --customize-hook='printf "[Match]\nName=en* eth*\n[Network]\nDHCP=yes\n" > "$1/etc/systemd/network/20-wired.network"; mkdir -p "$1/etc/iwd"; printf "[General]\nEnableNetworkConfiguration=true\n[Network]\nNameResolvingService=systemd\n" > "$1/etc/iwd/main.conf"' \

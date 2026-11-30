@@ -96,7 +96,7 @@ cp "$REPO"/dts/*.dts "$REPO"/dts/*.dtsi "$LINUX/$DTS/"
 	printf '\n#include "sun50i-h700-redux-cpu-opp-stock.dtsi"\n'
 } >"$LINUX/$DTS/sun50i-h700-anbernic-rg34xx-sp-reduxstock.dts"
 VARIANTS=(redux reduxstock)
-[ "$DISPLAY" = 1 ] && VARIANTS+=(redux-panel redux-v2-panel)
+[ "$DISPLAY" = 1 ] && VARIANTS+=(redux-panel redux-v2-panel redux-panel-iommu-off)
 for v in "${VARIANTS[@]}"; do
 	line="dtb-\$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg34xx-sp-$v.dtb"
 	grep -qxF "$line" "$LINUX/$DTS/Makefile" || echo "$line" >>"$LINUX/$DTS/Makefile"
@@ -110,6 +110,7 @@ if [ "$DISPLAY" = 1 ]; then
 	# The panel tree, plus the upstream trees that inherit the new h616 display nodes.
 	DTBS+=(sun50i-h700-anbernic-rg34xx-sp-redux-panel
 	       sun50i-h700-anbernic-rg34xx-sp-redux-v2-panel
+	       sun50i-h700-anbernic-rg34xx-sp-redux-panel-iommu-off
 	       sun50i-h700-anbernic-rg35xx-2024 sun50i-h700-anbernic-rg35xx-plus
 	       sun50i-h700-anbernic-rg35xx-h sun50i-h700-anbernic-rg35xx-sp)
 fi
