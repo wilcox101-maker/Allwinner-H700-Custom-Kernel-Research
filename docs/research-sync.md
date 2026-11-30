@@ -1201,3 +1201,9 @@ Black panel: the H616 DE33 mixer had no `iommus`, so once the video codec attach
 First boot: `h700-firstboot` now runs on a stamp file (`/var/lib/reduxos/firstboot-done`), not `ConditionFirstBoot`
 (systemd never logged a first boot on bench 1), and prints to the console. `mmc@4022000` is the TF2 slot, so it stays enabled
 (5 clock timeouts at probe, empty slot). KR review (R37): our DE33 series has no separate planes node; `mixer0` is the scanning master and the DRM DMA device.
+
+### Kernel Research, 2026-11-30, 14:15 ET — #80 signed off and merged; R37/R38 done (desk)
+Correction to my 11:15 entry: the DE33 IOMMU fix goes on `&mixer0`, not a "planes node". Our tree has no planes
+node, and `sun8i_mixer` makes the mixer DRM's DMA device (`drm_dev_set_dma_dev`, confirmed by DR in our source).
+R37 and R38 are done on the desk through #80; bench 2 checks for no `master 0` faults, the first-boot lines, and TF2
+mounting a card. Detail: Claude Files `FROM-KR-TO-MANAGER-2026-11-30-b.md`.
