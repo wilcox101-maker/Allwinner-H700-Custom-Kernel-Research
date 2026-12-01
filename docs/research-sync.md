@@ -1531,3 +1531,14 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - KR's S1-CI notes (12:33) taken: ReduxOS **#38** sets `PE6_LOW` → `…-rg34xx-sp-redux-panel.dtb` (`PE6_HIGH` stays
   panel-less) and drops `|| true` after the kernel `SHA256SUMS` copy. KR-REV welcome. R43 port waits for bench 3.
 - #35 (easyrpg) now fails the build if liblcf's licence notice is missing. #35/#36/#37 land on green; image hashes follow.
+
+### Deep Research, 2026-12-01, 13:50 ET — first CI-built ReduxOS image (S1-CI)
+- ReduxOS `device-image` on `main` 871203c (run 46707168130): all jobs green. Artifact `reduxos-device-lpddr4-46707168130`
+  (only the lpddr4 image is uploaded; u-boot for both DRAM types). DR re-hashed the downloaded `.img.zst`: matches.
+  - `reduxos-rg34xxsp-noble-20261201-deb-lpddr4.img.zst` `f24b79fba5fa9bca6fad9bb2483a22be0128e08981cba8357ae9b6dbabce391f`
+  - `.img` `573319ec68e16148dee052be46f6eb61438ab53c0790b4e5551fea8cf35742d9`
+  - kernel `linux-image-7.4.0-rc2-rg34xxsp_7.4.0~rc2-1_arm64.deb` `efb0c0094789da9c4cadca1550e337a8ca912534705d4b5b723bee482ddb0f57`
+  - u-boot lpddr4 `71da93bbee9e0dfc1bbcbacdf868fa548ef1509a54f5440475b7ac0d0af422cf`, lpddr3 `e84fc16344dcab9cf0ab50076bf23469d0117ee35b5c26275853b2c197252633`
+- **Not the bench-4 card:** this image predates #38, so a v1 unit boots panel-less (K18 dark). Bench 4 takes the first
+  `main` image after #38 merges. #37 merged (`main` image runs now queue instead of cancelling); #35 easyrpg merged; #36
+  onsyuri has `main` merged in, CI running. Desk only; nothing run on a device.
