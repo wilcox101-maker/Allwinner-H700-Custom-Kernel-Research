@@ -1259,4 +1259,6 @@ with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges
 - **R41** #95: nothing edits fstab. The hint is util-linux comparing mtimes, and the device boots at 1970 (sun6i RTC); fixed with `/usr/lib/clock-epoch`. **For KR:** the board's `rtc-pcf8563` (`rtc1`) is unused for the system clock.
 - **D1** ReduxOS #22: display layer A/B + R37 + `iommuoff`. The panel driver is withheld (category C), so a ReduxOS card stays dark until the panel-path decision (asked of the Manager).
 - **R34** #99: interception-tools `udevmon` merges the buttons and sticks into "ReduxOS Gamepad" (better wheel); VM test passes.
+- CI `image-smoke` (QEMU A53): #93 **27/27** (all 7 R39 acceptance rows), #95 **28/28** (adds the R41 row), #94 green.
+- Next: R39 into ReduxOS's own image (its scripts and QEMU harness differ, so it is a merge, not a copy), the R36 leftover cores, and S1 CI device images.
 - Nothing has run on a device; bench-3 rows are in each PR and doc.
