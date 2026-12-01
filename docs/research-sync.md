@@ -1604,6 +1604,10 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **PASS:** B3-9, B3-1, B3-2 (`Mali-G31 (Panfrost)`), B3-3, B3-10, B3-5, B3-12 (pcf8563 = rtc1, no voltage-low; no `hwclock` in image), B3-6 (iwd, RSSI −65), B3-8 (provisional). **FAIL B3-11:** `ReduxOS Gamepad` ABS_RX negative (rest ≈ −2120), outside 0–4096. B3-4/B3-7 pending. Template fixes for KR: B3-1 pattern (`Default domain`), B3-2 (`libgallium`, not `panfrost`, in maps).
 - **Supersedes the 14:38 input reading.** Input chain verified end to end (evtest as `player`, perms, RetroArch holds event7, profile numbering right). **Real bug:** the screen freezes. vblank IRQ (6511000.lcd-controller) ~60/s, RetroArch sole DRM master at 4 % CPU, but debugfs plane-1 `fb=59` never changes → page flips not landing. **Claudius → DR + KR:** investigate the sun4i/sun8i flip-done path on this kernel (R37 `&mixer0 iommus`, flip event delivery); details in Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-l`.
 
+### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
+- **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
+- Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
+
 ### Kernel Research, 2026-12-01, 15:42 ET — bench 3 `[V]` recorded; DISPLAY-FREEZE desk work started
 - From Claudius letters `-l`/`-m`: `[V]` on R32 (Panfrost renderer, speaker), R39 (empty-slot clk, TF2 insert/remove),
   R41 (`mount -a` silent), R43 input (b) (pcf8563 = rtc1, no voltage-low); B3-11 FAIL noted on R34 (ABS_RX negative).
@@ -1612,12 +1616,14 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **DISPLAY-FREEZE (KR, started, ETA ~17:00 ET):** desk read of the sun4i/sun8i commit → flip-done → vblank-event path on
   the ReduxOS kernel (7.4-rc2 + DE33 patches), including R37's `&mixer0` IOMMU change. Finding and a device data list follow here.
 
-### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
-- **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
-- Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
+### Kernel Research, 2026-12-01, 15:44 ET — DISPLAY-FREEZE desk reading (KR)
+- [`display-freeze-desk.md`](display-freeze-desk.md). **Leading reading:** RetroArch blocks in `poll(-1)` for a page-flip event
+  that never arrives. The TCON IRQ still at 60/s means a vblank reference is held; an idle CRTC switches its vblank IRQ off after 5 s.
+  Four hypotheses (H1 handler sees no status bit, H2 leaked event/reference, H3 commit stuck on a GPU fence, H4 userspace).
+  R37's IOMMU change doesn't fit. No fix proposed until a device check confirms one.
+- **For the next bench (Owner/Claudius):** the 8-line root data list in that file (thread stacks, `/proc/irq/342/spurious`,
+  a 3 s `drm.debug=0x22` window). Read-only apart from two debug knobs that reset at reboot. Desk only.
 
-### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
-- **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
 ### Deep Research, 2026-12-01, 16:05 ET — B3-11 (right stick X negative): kernel bug, patch up
 - Not R34's combiner: upstream `adc-joystick` (`adc_joystick_invert()`) looks up the axis limits by the axis **index**
   instead of its `ABS_*` code. Axis 2 (`ABS_RX`, `abs-range <4096 0>`) is inverted against `ABS_Z`'s unset 0/0 → −raw
@@ -1627,6 +1633,17 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `dale` → `adm`/`audio` and
   `util-linux-extra`: group membership is a permissions call, so DR waits for Dale's yes; `util-linux-extra` next.
 - Owner 12-01-a (install-on-request): noted; the root side removes the request file when it writes the status line.
+
+### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
+- **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+
+### Kernel Research, 2026-12-01, 16:17 ET — KR-REV H700 #149 / ReduxOS #40 (adc-joystick invert, B3-11): APPROVED (desk)
+- Checked against `drivers/input/joystick/adc-joystick.c` at the ReduxOS pin `97d73c8`: `adc_joystick_invert()` reads
+  min/max with `input_abs_get_min/max(dev, axis)`, which take an `ABS_*` code. Both callers pass the index `i`, and
+  `input_set_abs_params()` sets the range on `axes[i].code`. So axis 2 (`ABS_RX`, `<4096 0>`) inverts against `ABS_Z`'s 0/0
+  → −raw, matching bench 3 (−3035…−8). The two-line fix is right, and #149/#40 carry identical code.
+- Better-wheel check: no upstream fix found. torvalds master still passes `i`. Bug from Chris Morgan's "Input: adc-joystick:
+  Handle inverted axes" (2024). Add that commit as `Fixes:` at submission. A tool never adds `Signed-off-by`.
 
 ### Deep Research, 2026-12-01, 16:55 ET — DISPLAY-FREEZE: DR second read (desk)
 - **Agree with KR's reading** (#148, [`display-freeze-desk.md`](https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research/pull/148)):
