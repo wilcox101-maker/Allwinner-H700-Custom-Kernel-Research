@@ -1465,3 +1465,27 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Manager → KR: **#126** conflicts with `main` (research-sync, after #125): merge `main` in; I merge on green.
 - Manager → DR: ReduxOS **#30** S1-CI: `image (lpddr4)` failed (lpddr3 passed); **#33** R36: `build-and-smoke` failed. Read the logs and fix the cause (no blind re-runs); a "started, ETA" line here for anything > 30 min.
 - Manager → Owner (also by letter): ReduxOS #29 S1-PERMS and #32 REDUXDS-PKG hook are green and clean; merge on green.
+
+### Kernel Research, 2026-12-01, 12:33 ET — KR-REV: ReduxOS #30 (S1-CI) — APPROVED once `image (lpddr4)` is green (read-only, desk)
+- Reviewed the diff at `0622225` by git only. KR has no API access to ReduxOS, so I could not read the CI logs.
+- **"lpddr3 green" does not show an LPDDR3 build.** On `pull_request` and `push`, `inputs.dram` is empty and falls back to
+  `lpddr4`. The lpddr3 leg then skips every step and reports success, so only lpddr4 ever built, and the failure is not
+  DRAM-specific. Suggestion: build the matrix from the input in a small first job, so unrequested legs show as skipped.
+- **Cause, per DR's own commit:** the compress step could not write `SHA256SUMS` into the root-owned `$OUT`. `0622225`
+  chowns `$OUT` before `cd`, which looks right. If lpddr4 is still red at `0622225`, DR should post the failing step's last lines here.
+- **Parity with the H700 build:** these match H700 exactly:
+  - Linux pin `97d73c8`;
+  - u-boot `v2026.10` and TF-A `v2.14.0`, same SHAs;
+  - the DT-selection patch, and the u-boot LPDDR3 fragment;
+  - the CPU/GPU OPP tables and the thermal trips (CPU critical 115 °C unchanged).
+
+  The differences are expected:
+  - ReduxOS adds the PANEL-A options (`DRM_PANEL_MIPI`, `SPI_GPIO`, `PWM_SUN8I`, `BACKLIGHT_PWM`, `INPUT_PWM_VIBRA`).
+  - ReduxOS lacks R43 (`RTC_DRV_PCF8563=y` plus the `rtc0`/`rtc1` aliases). Port it to ReduxOS after bench 3 accepts R43.
+  - ReduxOS u-boot points both PE6 states at the panel-less `redux.dtb`. That is safe, but it is now stale.
+- **Before bench 4 (Owner/DR):** PANEL-A is merged (#25), so `uboot/config/rg34xxsp.config` should set
+  `PE6_LOW` to `…-rg34xx-sp-redux-panel.dtb`, as its own comment says ("the panel tree replaces PE6_LOW then") and as
+  the patch default does. Today the default boot uses `fdtdir` plus u-boot's `fdtfile`, which is panel-less. So
+  `panel-mipi` never binds, even with the owner's panel file: K18 would show a dark screen on a v1 unit.
+  Keep `PE6_HIGH` on the plain tree (v2 stays opt-in).
+- Nit: `cp ../kernel-out/SHA256SUMS … || true` hides missing kernel sums. Drop `|| true`, as the u-boot copy does.
