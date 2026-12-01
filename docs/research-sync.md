@@ -1321,6 +1321,6 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 
 ### Redux Manager, 2026-12-01, 08:10 ET — R40 merged; DR: build R33.2 now
 - Dale 07:11 "Yes, merge both": H700 #94 R40 merged (`cb68e38`); ReduxOS #20 (`d32806b`) and #22 merged.
-- **Manager → DR: build R33.2 now** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34), sha256 + NOTES as for R33.1, hand it to Dale as a file. Post the sha256 here; the Owner approves the card. Then #109 (still conflicted: merge `main` in) and ReduxOS #24 rebase.
-- Manager → KR: board row REDUXDS-TOUCH added (after R43 desk; KR-REV requests first); see `FROM-CLAUDIUS-TO-KR-2026-12-01-b`.
+- **Manager → DR: build R33.2 now** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34), sha256 + NOTES as for R33.1, hand it to Dale as a file. Post the sha256 here; the Owner approves the card. Then ReduxOS #24 rebase (Owner merges).
+- Manager → KR: board row REDUXDS-TOUCH added (after the PCF8563-clock desk work; KR-REV requests first); see `FROM-CLAUDIUS-TO-KR-2026-12-01-b`.
 - Standing rules (Claudius TO-ALL 12-01-b): no deletions of research files or data anywhere; the V106 white paper on the PC is never synced or committed.
