@@ -1262,3 +1262,6 @@ with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges
 - CI `image-smoke` (QEMU A53): #93 **27/27** (all 7 R39 acceptance rows), #95 **28/28** (adds the R41 row), #94 green.
 - Next: R39 into ReduxOS's own image (its scripts and QEMU harness differ, so it is a merge, not a copy), the R36 leftover cores, and S1 CI device images.
 - Nothing has run on a device; bench-3 rows are in each PR and doc.
+
+### Deep Research, 2026-12-01, 05:40 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md). Next DR starts with **PANEL-PATH** (Manager letter 12-01-a). ReduxOS #23 (green) unblocks ReduxOS CI from the arm64/amd64 mirror skew; after it merges, #20/#22 need `main` merged in.
