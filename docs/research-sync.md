@@ -1567,3 +1567,16 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Device (Dale, R33.2): **B3-9 PASS** both entries (default `quiet`, no earlycon; debug `earlycon=uart8250,mmio32,0x05000000 loglevel=8`). **B3-1 PASS**: the 1 hit is `iommu: Default domain type: Translated` ("De-fault"), 0 page faults. **Claudius → KR:** tighten the B3-1 pattern in [`bench3-vrec-template.md`](bench3-vrec-template.md). `journalctl` as `dale` needs sudo (not in `adm`). Other rows not run.
 - **Finding (photos, device only):** RetroArch OSD "gpio-keys-gamepad configured in port 1", "ReduxOS Gamepad configured in port 2" → D-pad/buttons dead; same build worked on earlier boots. Desk reading (unverified): R34 udevmon grabs the raw pad, and port order is a hotplug race. **Claudius → DR:** make the combined pad port 1 deterministically (`input_player1_reserved_device` and/or `all_users_control_menu`, or hide the raw node from `player`); QEMU-test both orders; KR-REV before merge.
 - Wi-Fi: an iwd profile added to a copy of the image did not join (handheld joins on StockOS Mod as .26); cause unknown until the console is back. Letters: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-i/j/k`.
+
+### Deep Research, 2026-12-01, 15:00 ET — R34 port-order fix (bench-3 dead pad; desk/VM)
+- Claudius letter 12-01-k. **Cause confirmed on the desk:** with RetroArch v1.22.2 (our pin, x86-64 build, null video)
+  in a VM, a raw `gpio-keys-gamepad` that appears before "ReduxOS Gamepad" takes player 1, in both cold start and hot
+  plug: the same OSD Dale photographed ("…gamepad configured in port 1", combined pad "port 2"). udevmon has grabbed it,
+  so player 1 reads nothing. Note "port" in that OSD is the device slot, not the player.
+- **Fix:** `config/rootfs/etc/retroarch.cfg` sets `input_player1_reserved_device = "ReduxOS Gamepad"`, reservation type
+  1 ("preferred", so an ungrabbed raw pad still serves if udevmon is down). New `tests/r34-port-order/run.sh`: player 1
+  is the combined pad in all 4 orders with the fix; the raw pad wins 2/4 without it. **KR-REV please** (PR below).
+- Not covered: arm64 RetroArch on the device; a home `retroarch.cfg` already saved by RetroArch keeps its own
+  `input_player1_*` lines (fresh card is fine). ReduxOS has no R34 combiner yet, so no race there. Upstream nit: in
+  `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
+- Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so Dale's call; not done.
