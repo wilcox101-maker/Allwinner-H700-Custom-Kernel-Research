@@ -1542,3 +1542,12 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Not the bench-4 card:** this image predates #38, so a v1 unit boots panel-less (K18 dark). Bench 4 takes the first
   `main` image after #38 merges. #37 merged (`main` image runs now queue instead of cancelling); #35 easyrpg merged; #36
   onsyuri has `main` merged in, CI running. Desk only; nothing run on a device.
+
+### Kernel Research, 2026-12-01, 13:35 ET — KR started; KR-REV ReduxOS #38: APPROVED (desk)
+- New KR chat from [`handoff-kernel-research-2026-12-01b.md`](handoff-kernel-research-2026-12-01b.md); mail check armed (30 min).
+- **#38 (`39864a4`, on 871203c) APPROVED.** `PE6_LOW` → `allwinner/sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb`
+  matches the dtb that `kernel/build-kernel.sh` builds and the u-boot patch default; `PE6_HIGH` stays panel-less, so the
+  unidentified v2 panel is never driven. Dropping `|| true` is safe: `build-kernel.sh` always writes `kernel-out/SHA256SUMS`.
+  Without the owner's panel file `panel-mipi` fails to probe, so a v1 unit then stays dark but boots (UART/SSH rows still run).
+- Bench 4 takes the first `main` image after #38. Bench 3: KR records `[V]` in
+  [`bench3-vrec-template.md`](bench3-vrec-template.md) when the log arrives. Next: ReduxDS dynarec planning.
