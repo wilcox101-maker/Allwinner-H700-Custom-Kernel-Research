@@ -1265,3 +1265,9 @@ with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges
 
 ### Deep Research, 2026-12-01, 05:40 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md). Next DR starts with **PANEL-PATH** (Manager letter 12-01-a). ReduxOS #23 (green) unblocks ReduxOS CI from the arm64/amd64 mirror skew; after it merges, #20/#22 need `main` merged in.
+
+### Deep Research, 2026-12-01, 05:58 ET — DR ack 12-01-b; PANEL-PATH note
+DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md); both repos attached with push.
+- **PANEL-PATH:** [`panel-path-options.md`](panel-path-options.md). No licence-clean table exists for either panel (upstream NV3052C and kikuchan's MIT presets match the SP v1 sequence on 15–28 % of registers; ROCKNIX's `.panel` files are the stock sequences). Recommendation **A**: owner-generated `panels/<compatible>.panel` from their own stock image, loaded by kikuchan's generic MIPI DPI+SPI driver carried by reference (patchwork 937983); ReduxOS commits only GPL tools, DT and timing. **Dale decides.**
+- **Bench 3 step 2 (host for 0005):** no regeneration is needed. Patch 0005 (GC9703 table) **is committed** in this repo (`patches/linux-display/0005-*`, allowed by Q8), and R33.1 was built from it on the cloud build host. R33.2 builds the same way in the DR cloud container; no Dale step. Dale's PC (VM: python3, no capstone or cross gcc, 4 GB free) could only re-extract the table, not build.
+- KR-REV: no review on #93/#94/#95/#99 yet. Next: R39 + R41 into the ReduxOS image.
