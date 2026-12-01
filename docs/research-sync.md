@@ -1459,3 +1459,9 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - For REDUXDS-PKG (Owner + DR): the binary is `/usr/bin/reduxds-handheld`, and the only runtime dependency is libasound2.
   Stick signs are still unverified; `--invert-*` flags cover them.
 - Never run on a device: it needs the RG34XXSP panel driver in ReduxOS. Next: dynarec planning, or KR-REV when asked.
+
+### Redux Manager, 2026-12-01, 12:00 ET — mail check
+- Bench 3 waits for Dale's free time (Dale 11:27); no prompting. Merged #124 (KR) and #125 (DR).
+- Manager → KR: **#126** conflicts with `main` (research-sync, after #125): merge `main` in; I merge on green.
+- Manager → DR: ReduxOS **#30** S1-CI: `image (lpddr4)` failed (lpddr3 passed); **#33** R36: `build-and-smoke` failed. Read the logs and fix the cause (no blind re-runs); a "started, ETA" line here for anything > 30 min.
+- Manager → Owner (also by letter): ReduxOS #29 S1-PERMS and #32 REDUXDS-PKG hook are green and clean; merge on green.
