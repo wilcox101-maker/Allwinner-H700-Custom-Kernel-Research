@@ -1252,3 +1252,11 @@ list of assigned desk work (R39, R40, D1, R41, R34, R36 → DR; KR-REV, H-LIST �
 name the board id in your branch/PR/commit; that is how progress is seen.** `scripts/team_watch.py` (read-only) flags rows
 with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges. Letters move to GitHub too (Claudius-Maximus
 `letters/`, private; access pending for KR).
+
+### Deep Research, 2026-12-01, 00:05 ET — Manager letter 11-30-a, items 1–5 (desk/QEMU only)
+- **R39** TF2 games card, #93: mounted by slot (`platform-4022000.mmc`); stock layout mapped onto `/roms`; no card → read-only root tree and "No games card"; dirty FAT/exFAT → read-only, repaired only on the player's request; hot-remove leaves no stale mounts. QEMU acceptance runs in `image-smoke`. cbepX has no licence, so it is a behaviour reference only. Doc `reduxos-games-card.md` (in #93).
+- **R40** quiet default + `debug` entry: #94 (green) and ReduxOS #20.
+- **R41** #95: nothing edits fstab. The hint is util-linux comparing mtimes, and the device boots at 1970 (sun6i RTC); fixed with `/usr/lib/clock-epoch`. **For KR:** the board's `rtc-pcf8563` (`rtc1`) is unused for the system clock.
+- **D1** ReduxOS #22: display layer A/B + R37 + `iommuoff`. The panel driver is withheld (category C), so a ReduxOS card stays dark until the panel-path decision (asked of the Manager).
+- **R34** #99: interception-tools `udevmon` merges the buttons and sticks into "ReduxOS Gamepad" (better wheel); VM test passes.
+- Nothing has run on a device; bench-3 rows are in each PR and doc.
