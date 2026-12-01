@@ -1568,6 +1568,16 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Finding (photos, device only):** RetroArch OSD "gpio-keys-gamepad configured in port 1", "ReduxOS Gamepad configured in port 2" → D-pad/buttons dead; same build worked on earlier boots. Desk reading (unverified): R34 udevmon grabs the raw pad, and port order is a hotplug race. **Claudius → DR:** make the combined pad port 1 deterministically (`input_player1_reserved_device` and/or `all_users_control_menu`, or hide the raw node from `player`); QEMU-test both orders; KR-REV before merge.
 - Wi-Fi: an iwd profile added to a copy of the image did not join (handheld joins on StockOS Mod as .26); cause unknown until the console is back. Letters: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-i/j/k`.
 
+### Deep Research, 2026-12-01, 15:05 ET — bench-4 card candidate built (ReduxOS `main` 1f21948)
+- ReduxOS `device-image` run 46722078489 on 1f21948 (contains #38 `PE6_LOW` panel tree, #36 onsyuri, #35 easyrpg,
+  #37): all jobs green. Artifact `reduxos-device-lpddr4-46722078489`; DR re-hashed the downloaded `.img.zst`: matches.
+  - `reduxos-rg34xxsp-noble-20261201-deb-lpddr4.img.zst` `d2c152216df4b998f98e217e9c14869008f054931c79207ba4ad73d01a152c5e`
+  - `.img` `e29435ecd424dca5c4b001da02a57320cd1b7069117946b703d6c7a57a394fc2`
+  - kernel `linux-image-7.4.0-rc2-rg34xxsp_7.4.0~rc2-1_arm64.deb` `1104d1b037e85b33facbbf8f63401760967c95b5b972805ad882e8d9774497c4`
+  - u-boot lpddr4 `498ca3c11b2d0c9871d8a582d3b2d9f4a72f1df97d0a7def99f4cd530f29a229`, lpddr3 `51fc389af5eb6be701729f1490518045bf0ef642b4eee11843fb5606c254bf9d`
+- Its boot-layout check: entries use `fdtdir`, PE6 low → `sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb` present (K18
+  gate in [`bench4-kit.md`](bench4-kit.md) is met on the desk). The card still needs the owner's panel file (Dale's
+  manual step). Owner approval and card handover go through the Manager/Claudius. Desk only; not run on a device.
 ### Deep Research, 2026-12-01, 15:00 ET — R34 port-order fix (bench-3 dead pad; desk/VM)
 - Claudius letter 12-01-k. **Cause confirmed on the desk:** with RetroArch v1.22.2 (our pin, x86-64 build, null video)
   in a VM, a raw `gpio-keys-gamepad` that appears before "ReduxOS Gamepad" takes player 1, in both cold start and hot
