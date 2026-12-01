@@ -23,6 +23,9 @@ debugfs -w -R "sif /usr/local/sbin/r39-check mode 0100755" "$W/p2" >/dev/null 2>
 printf '[Unit]\nAfter=multi-user.target\n[Service]\nType=simple\nExecStart=/usr/local/sbin/r7-check\nStandardOutput=journal+console\n[Install]\nWantedBy=multi-user.target\n' > "$W/r7-check.service"
 debugfs -w -R "write $W/r7-check.service /etc/systemd/system/r7-check.service" "$W/p2" >/dev/null 2>&1
 debugfs -w -R "symlink /etc/systemd/system/multi-user.target.wants/r7-check.service /etc/systemd/system/r7-check.service" "$W/p2" >/dev/null 2>&1
+# R41: the image's fstab, to prove first boot leaves it unchanged
+debugfs -R "cat /etc/fstab" "$W/p2" 2>/dev/null | sha256sum | cut -c1-64 > "$W/fstab.sha"
+debugfs -w -R "write $W/fstab.sha /usr/local/sbin/r41-fstab.sha" "$W/p2" >/dev/null 2>&1
 dd if="$W/p2" of="$W/disk.img" bs=512 seek="$P2" conv=notrunc status=none
 APPEND=$(mtype -i "$W/disk.img@@$((P1*512))" ::/extlinux/extlinux.conf | awk '/^[ \t]*append/{sub(/^[ \t]*append /,""); print; exit}' | sed -E 's/console=ttyS0,115200/console=ttyAMA0/; s/ quiet//; s/ earlycon(=[^ ]*)?//')
 # The card's earlycon names the H700 UART (mmio32 0x05000000), which QEMU virt does not have: an early write
@@ -39,7 +42,8 @@ truncate -s 256M "$W/card-exfat.img"; mkfs.exfat -L TF2 "$W/card-exfat.img" >/de
 CARDS=(-drive "file=$W/card-vfat.img,format=raw,if=none,id=c1" -device virtio-blk-device,drive=c1,serial=tf2vfat
        -drive "file=$W/card-exfat.img,format=raw,if=none,id=c2" -device virtio-blk-device,drive=c2,serial=tf2exfat)
 OUTLOG="${IMG%.img}.qemu-$MB.log"
-timeout 3600 qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m "$MB" -nographic -no-reboot \
+# R41: start the guest clock where the device's sun6i RTC starts (bench 1: 1970-02-10), not at the host's time.
+timeout 3600 qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m "$MB" -nographic -no-reboot -rtc base=1970-02-10T11:00:51 \
   -kernel "$W/vmlinuz" "${INITRD[@]}" -append "$APPEND" \
   -drive "file=$W/disk.img,format=raw,if=none,id=hd0" -device virtio-blk-device,drive=hd0,serial=root "${CARDS[@]}" \
   -netdev user,id=n0 -device virtio-net-device,netdev=n0 > "$OUTLOG" 2>&1 || true

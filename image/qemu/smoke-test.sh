@@ -46,6 +46,9 @@ keys=$(printf '%s\n' "$OUT" | sed -n 's/^== ssh host keys: //p')
 [ "${keys:-0}" -ge 3 ]; check "SSH host keys generated" $? "${keys:-0} keys"
 mid=$(printf '%s\n' "$OUT" | sed -n 's/^== machine-id: //p')
 [[ "$mid" =~ ^[0-9a-f]{32}$ ]]; check "machine-id initialised" $? "${mid:-none}"
+fst=$(printf '%s\n' "$OUT" | sed -n 's/^== fstab: //p')
+printf '%s' "$fst" | grep -q 'unchanged=yes newer-than-unit-load=no clock-epoch=2'
+check "fstab unchanged by first boot, not newer than systemd's unit load: no daemon-reload hint (R41)" $? "${fst:-none}"
 has '^== apt: apt [0-9]'; check "apt installed" $? "$(printf '%s\n' "$OUT" | sed -n 's/^== apt: //p')"
 svc=$(section services | sed -n 2p)
 [ "$svc" = "active active active active active active" ]
