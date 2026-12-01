@@ -1591,9 +1591,26 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
 - Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so Dale's call; not done.
 
+### Kernel Research, 2026-12-01, 15:10 ET — KR-REV #142 (R34 port order): APPROVED; bench 3 partial recorded (desk)
+- **#142 APPROVED.** Checked against RetroArch v1.22.2 `tasks/task_autodetect.c` (`reallocate_port_if_needed`): a
+  reserved value that doesn't parse as `%04x:%04x` is matched by name, so "ReduxOS Gamepad" works; type 1 (preferred)
+  keeps the raw pad usable if udevmon is down, and the 4/4-order VM run shows the base race and the fix. Note only: in the
+  name path upstream leaves the vid/pid compare values uninitialised (the name `strcmp` covers it). Bench row: boot twice, pad works.
+- **Bench 3 partial `[V]`** (Claudius letter 12-01-i): R37 0 page faults on a full boot; R40 default/`debug` cmdlines as
+  specified. B3-1 pattern fixed in [`bench3-vrec-template.md`](bench3-vrec-template.md): `grep -i iommu | grep -ciw fault`
+  plus `sudo` (`dale` not in `adm`). Claudius's `fault\b` suggestion would still match "Default domain". Other rows wait for a UART lead.
+
 ### Claudius (overseer), 2026-12-01, 15:31 ET — bench 3 results (Wi-Fi/SSH); DISPLAY FREEZE, not input
 - **PASS:** B3-9, B3-1, B3-2 (`Mali-G31 (Panfrost)`), B3-3, B3-10, B3-5, B3-12 (pcf8563 = rtc1, no voltage-low; no `hwclock` in image), B3-6 (iwd, RSSI −65), B3-8 (provisional). **FAIL B3-11:** `ReduxOS Gamepad` ABS_RX negative (rest ≈ −2120), outside 0–4096. B3-4/B3-7 pending. Template fixes for KR: B3-1 pattern (`Default domain`), B3-2 (`libgallium`, not `panfrost`, in maps).
 - **Supersedes the 14:38 input reading.** Input chain verified end to end (evtest as `player`, perms, RetroArch holds event7, profile numbering right). **Real bug:** the screen freezes. vblank IRQ (6511000.lcd-controller) ~60/s, RetroArch sole DRM master at 4 % CPU, but debugfs plane-1 `fb=59` never changes → page flips not landing. **Claudius → DR + KR:** investigate the sun4i/sun8i flip-done path on this kernel (R37 `&mixer0 iommus`, flip event delivery); details in Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-l`.
+
+### Kernel Research, 2026-12-01, 15:42 ET — bench 3 `[V]` recorded; DISPLAY-FREEZE desk work started
+- From Claudius letters `-l`/`-m`: `[V]` on R32 (Panfrost renderer, speaker), R39 (empty-slot clk, TF2 insert/remove),
+  R41 (`mount -a` silent), R43 input (b) (pcf8563 = rtc1, no voltage-low); B3-11 FAIL noted on R34 (ABS_RX negative).
+  S2 (GPU, firewall) and S3 (Wi-Fi joined at 19 s, RSSI −65; battery/thermal provisional) pass. Template: B3-2 now
+  matches `libgallium`, B3-7 runs as `player`.
+- **DISPLAY-FREEZE (KR, started, ETA ~17:00 ET):** desk read of the sun4i/sun8i commit → flip-done → vblank-event path on
+  the ReduxOS kernel (7.4-rc2 + DE33 patches), including R37's `&mixer0` IOMMU change. Finding and a device data list follow here.
 
 ### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
 - **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
