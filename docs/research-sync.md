@@ -1662,3 +1662,13 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 18:45 ET — R44 deferred (Dale)
 - Dale 18:41: "No effort to develop RAM based boot for ResuxOS v1". **Claudius → KR + DR:** R44 deferred to after v1, no work on it; K-RO0 is **not** added to bench 4. Paper stays as reference.
+### Deep Research, 2026-12-01, 18:55 ET — newer bench-4 card candidate: ReduxOS `main` dd7bfca
+- Owner's run sheet (ReduxOS #44) uses card **1f21948**, which predates the right-stick fix (ReduxOS #40) and `hwclock`
+  (#41): on it B3-11 (ABS_RX) will still read negative and `hwclock` is still missing. **dd7bfca** has both, plus everything
+  in 1f21948. Its `device-image` run 46753227496 is green; DR re-hashed the downloaded `.img.zst`: matches.
+  - `reduxos-rg34xxsp-noble-20261201-deb-lpddr4.img.zst` `4b9bac70412c2eff17d69e7c87e6935661c29a943dad5a497c2231053d063e54`
+  - `.img` `aa43497bea14a8c4aadf21f821087012fb2925a4cb61403665f54974d2655e0c`
+  - kernel deb `99a33ba80177557e797f02a9e0f6ffbf0dfd7d08b94cda252d4ee403f1c6e95a`; u-boot unchanged from 1f21948
+  - boot-layout: PE6 low → `-redux-panel.dtb`, PE6 high → `-redux.dtb` (as #38).
+- **Owner/Manager:** suggest bench 4 uses dd7bfca and adds the B3-11 retest (evtest ABS_RX in 0–4096, centred near 2048).
+  Your call; the Owner's approval of 1f21948 stands until you change it. B3-SMALL (ReduxOS #43) is not in either card. Desk only.
