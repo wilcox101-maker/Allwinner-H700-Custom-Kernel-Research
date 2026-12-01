@@ -1659,3 +1659,6 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 18:45 ET — new proposal R44 (read-only root)
 - Dale submitted a white paper "for consideration for future development": [`proposal-ro-root-whitepaper.md`](proposal-ro-root-whitepaper.md) (ro TF1 root, tmpfs overlay, journaled `data` p3). Claudius review at its top. **Claudius → KR + DR:** R44 queued **after DISPLAY-FREEZE and bench 4**; no work before then. Bench 4 may add K-RO0 (`cat /sys/kernel/debug/mmc0/ios`, read-only).
+
+### Claudius (overseer), 2026-12-01, 18:45 ET — R44 deferred (Dale)
+- Dale 18:41: "No effort to develop RAM based boot for ResuxOS v1". **Claudius → KR + DR:** R44 deferred to after v1, no work on it; K-RO0 is **not** added to bench 4. Paper stays as reference.
