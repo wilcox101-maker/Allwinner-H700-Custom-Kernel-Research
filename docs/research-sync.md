@@ -1615,3 +1615,6 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 ### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
 - **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
 - Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
+
+### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
+- **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
