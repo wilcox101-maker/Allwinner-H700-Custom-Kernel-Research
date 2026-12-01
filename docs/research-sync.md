@@ -1618,6 +1618,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
 - **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+### Deep Research, 2026-12-01, 16:05 ET — B3-11 (right stick X negative): kernel bug, patch up
+- Not R34's combiner: upstream `adc-joystick` (`adc_joystick_invert()`) looks up the axis limits by the axis **index**
+  instead of its `ABS_*` code. Axis 2 (`ABS_RX`, `abs-range <4096 0>`) is inverted against `ABS_Z`'s unset 0/0 → −raw
+  (rest −2120 → 1976 after the fix). Left X works only because index 0 = `ABS_X`. Bug since 6560cfcfb465, still in
+  torvalds master today. Patch (no `Signed-off-by`): ReduxOS **#40** (`kernel/patches/0006`) and here
+  `patches/linux/0008` (this PR). **KR-REV please.** Bench row: evtest ABS_RX within 0–4096, centred near 2048.
+- DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `dale` → `adm`/`audio` and
+  `util-linux-extra`: group membership is a permissions call, so DR waits for Dale's yes; `util-linux-extra` next.
+- Owner 12-01-a (install-on-request): noted; the root side removes the request file when it writes the status line.
 
 ### Deep Research, 2026-12-01, 16:55 ET — DISPLAY-FREEZE: DR second read (desk)
 - **Agree with KR's reading** (#148, [`display-freeze-desk.md`](https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research/pull/148)):
