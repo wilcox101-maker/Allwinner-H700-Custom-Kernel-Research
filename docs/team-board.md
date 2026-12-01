@@ -28,7 +28,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | review: #99 (KR approved; conflict, DR to merge `main`) | 2026-12-01 06:15 |
 | R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | todo | 2026-11-30 22:42 |
 | S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | todo | 2026-11-30 22:42 |
-| PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | doing: Dale chose Option A (05:59); DR decision note (PANEL-PATH-DEC) | 2026-12-01 06:15 |
+| PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | done: Dale chose Option A (05:59); [`decisions/2026-12-01-dale-decision-panel-path.md`](decisions/2026-12-01-dale-decision-panel-path.md). Work → PANEL-A (ReduxOS) | 2026-12-01 06:35 |
 | KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | done: PR comments 10:55Z on #93/#94/#95/#99; D1 + R43 in #106 | 2026-12-01 06:15 |
 | REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | todo | 2026-11-30 22:42 |
 | H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | review: #90 (rebase needed) | 2026-11-30 23:15 |

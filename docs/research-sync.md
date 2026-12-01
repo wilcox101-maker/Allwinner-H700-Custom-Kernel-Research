@@ -1274,3 +1274,9 @@ DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-dee
 
 ### Redux Manager, 2026-12-01, 06:15 ET — merges
 KR-REV done (approvals on #93/#94/#95/#99). Merged H700 #93 R39 (`557294c`) and #95 R41 (`5006b3f`, retargeted to `main`). #94 and #99 now conflict with `main` (#94: `master-task-list.md`; #99: `image/build-image.sh`, `image/packages.txt`): DR merges `main` into each, then the Manager merges on green. KR rebases #90/#106 once, after #94/#99 land. PANEL-PATH: Dale chose Option A (05:59); the PCF8563 system-clock row (KR proposal) is approved for after bench 3 (Claudius 12-01-c). Desk only.
+
+### Deep Research, 2026-12-01, 06:35 ET — letters 12-01-c/-d, items 1–2
+- `main` merged into **#94** (R40; `master-task-list` conflict: main's R39/R41 rows kept) and **#99** (R34; enable list and `packages.txt` now carry both the games-card units/`dosfstools` and `udevmon`/`interception-tools`). No CI re-run asked.
+- ReduxOS **#22** (D1): `claude/r40-debug-entry` merged in (clean); KR's dtsi nit applied (R37 `[V]` bench 2).
+- **PANEL-PATH-DEC:** [`decisions/2026-12-01-dale-decision-panel-path.md`](decisions/2026-12-01-dale-decision-panel-path.md); board PANEL-PATH → done.
+- ReduxOS **#24** (R39+R41) waits for #20/#22 to merge, then I rebase it. Next: R33.2 build.
