@@ -57,12 +57,14 @@ kernel ever reorders keycodes the indices shift.
 
 ## Known gaps (for the Manager/Owner to prioritise)
 
-1. **Analog sticks are a separate input device.** The dual sticks are an `adc-joystick` node
-   (`ABS_X/Y/RX/RY`), not part of `gpio-keys-gamepad`. RetroArch's udev driver binds one pad per
-   device, so the sticks land on pad #2 and are **not** merged into player 1's analog by default.
-   D-pad + all buttons work; stick-as-P1-analog needs a userspace combiner (e.g. a small uinput
-   merger) — deferred to a later build, not in this beta. Desk-noted, needs hardware to validate the
-   chosen fix.
+1. **Analog sticks: merged into player 1 (R34, desk only).** The sticks are an `adc-joystick` node
+   (`ABS_X/Y/RX/RY`), separate from `gpio-keys-gamepad`. `udevmon` (interception-tools, Ubuntu universe,
+   GPL-3.0; better-wheel rule) grabs both and muxes them into one virtual pad, **"ReduxOS Gamepad"**
+   (`/etc/interception/`), with exactly the two devices' keys and axes; RetroArch's autoconfig
+   `ReduxOS_Gamepad.cfg` binds the same buttons plus both sticks (axes 0–3). `redux-osk-pointer` reads the
+   combined pad when present. Desk test: `tests/r34-input-merge/run.sh` (VM; real QEMU input devices stand in
+   for the two sources, since udevmon skips uinput-made ones). Device rows: the two source names match on the
+   RG34XX-SP, stick directions in RetroArch (K5), and the OSK pointer through the merged pad (R35).
 2. **No Genesis/Mega Drive or SNES-dedicated cores.** `genesisplusgx`, `picodrive` and `snes9x` are
    non-commercial-licensed and are **not** in Ubuntu main/universe, so they are not in the image.
    SNES runs on `bsnes-mercury-performance` (DFSG-main). Adding the non-free cores would mean

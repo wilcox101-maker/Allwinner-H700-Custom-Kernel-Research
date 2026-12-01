@@ -71,4 +71,8 @@ t "uinput limited to the input group (0660)" grep -q 'GROUP="input", MODE="0660"
 # the vendor driver. ReduxOS builds everything from source; this guards against a stock binary slipping in.
 t "no stock deeplayer-checked binary in the image" bash -c "! grep -rlqa -e deeplayer -e debug2_reg2 '$R/usr' '$R/opt' '$R/etc' 2>/dev/null"
 t "PortMaster (if injected) owned by player, not root-run" bash -c "[ ! -d '$R/opt/tools/PortMaster' ] || { [ \"\$(stat -c %U '$R/opt/tools/PortMaster')\" != root ] && test -f '$R/opt/tools/PortMaster/reduxos/launch_hooks.txt'; }"
+echo "== one pad for player 1 (R34)"
+t "udevmon (interception-tools) present and enabled" bash -c "test -x '$R/usr/bin/udevmon' && test -x '$R/usr/bin/interception' && test -L '$R/etc/systemd/system/multi-user.target.wants/udevmon.service'"
+t "udevmon merges exactly gpio-keys-gamepad + adc-joystick into the ReduxOS Gamepad" bash -c "grep -qx '    NAME: gpio-keys-gamepad' '$R/etc/interception/udevmon.yaml' && grep -qx '    NAME: adc-joystick' '$R/etc/interception/udevmon.yaml' && [ \$(grep -c '^    NAME:' '$R/etc/interception/udevmon.yaml') = 2 ] && grep -qx 'NAME: ReduxOS Gamepad' '$R/etc/interception/reduxos-gamepad.yaml'"
+t "RetroArch autoconfig for the combined pad binds both sticks" bash -c "grep -q 'input_device = \"ReduxOS Gamepad\"' '$R/etc/retroarch/autoconfig/ReduxOS_Gamepad.cfg' && grep -q 'input_r_y_minus_axis = \"-3\"' '$R/etc/retroarch/autoconfig/ReduxOS_Gamepad.cfg'"
 [ "$FAIL" = 0 ] && echo "hardening check: PASS" || { echo "hardening check: FAIL"; exit 1; }
