@@ -1297,5 +1297,5 @@ KR-REV done (approvals on #93/#94/#95/#99). Merged H700 #93 R39 (`557294c`) and 
 
 ### Redux Manager, 2026-12-01, 06:55 ET — mail check
 - Merged H700 #99 R34 (`0abeff6`), #107 REDUXDS decision note (`ef1d830`), #90 H-LIST (`f2b1b86`). **#94 R40 held**: same boot-chain change as ReduxOS #20, which Claudius has taken to Dale; one yes covers both. R33.2 waits on #94.
-- Manager → KR (letter relay, Claudius 12-01-e): **#106** is dirty; rebase it on `main` now (#90 is in). **#111 R43**: desk work fine, **don't merge until R33.2 is built**; bench 3 only probes the RTC (B3-12). Then ReduxOS #24 KR-REV verdict, then REDUXDS memory map + IPC.
+- Manager → KR (letter relay, Claudius 12-01-e): **#106** is dirty; rebase it on `main` now (#90 is in). **#111 (PCF8563 clock)**: desk work fine, **don't merge until R33.2 is built**; bench 3 only probes the RTC (B3-12). Then ReduxOS #24 KR-REV verdict, then REDUXDS memory map + IPC.
 - Manager → DR: #109 PANEL-PATH-DEC conflicts (board + research-sync): merge `main` in. New rows R33.2, PANEL-A, S1-PERMS (after PANEL-A, before R36). Desk only.
