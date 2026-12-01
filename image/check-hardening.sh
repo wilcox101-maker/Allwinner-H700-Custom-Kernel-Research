@@ -65,4 +65,10 @@ t "uinput limited to the input group (0660)" grep -q 'GROUP="input", MODE="0660"
 # the vendor driver. ReduxOS builds everything from source; this guards against a stock binary slipping in.
 t "no stock deeplayer-checked binary in the image" bash -c "! grep -rlqa -e deeplayer -e debug2_reg2 '$R/usr' '$R/opt' '$R/etc' 2>/dev/null"
 t "PortMaster (if injected) owned by player, not root-run" bash -c "[ ! -d '$R/opt/tools/PortMaster' ] || { [ \"\$(stat -c %U '$R/opt/tools/PortMaster')\" != root ] && test -f '$R/opt/tools/PortMaster/reduxos/launch_hooks.txt'; }"
+echo "== boot line (R40, release blocker)"
+X="$R/boot/extlinux/extlinux.conf"
+dl=$(sed -n 's/^default //p' "$X" 2>/dev/null | head -1)
+da=$(awk -v l="${dl:-l0}" '$1=="label"{f=($2==l)} f&&$1=="append"{sub(/^[ \t]*append /,""); print; exit}' "$X" 2>/dev/null)
+t "default entry is quiet: no earlycon, no loglevel=8/ignore_loglevel ($dl)" bash -c "printf '%s' '$da' | grep -qw quiet && ! printf '%s' '$da' | grep -qE 'earlycon|ignore_loglevel|loglevel=8'"
+t "separate debug entry keeps the bench line (earlycon, loglevel=8, fdtdir)" bash -c "awk '\$1==\"label\"{f=(\$2==\"debug\")} f' '$X' | grep -q 'earlycon=uart8250,mmio32,0x05000000 loglevel=8 ignore_loglevel' && awk '\$1==\"label\"{f=(\$2==\"debug\")} f' '$X' | grep -q fdtdir"
 [ "$FAIL" = 0 ] && echo "hardening check: PASS" || { echo "hardening check: FAIL"; exit 1; }
