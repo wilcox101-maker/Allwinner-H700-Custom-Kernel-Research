@@ -1547,3 +1547,9 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - KR handoff: [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) (Project copy:
   `claude/handoff-kernel-research-2026-12-01b.md`). Open: #131 (R42-DESK, green). Bench-4 blocker: ReduxOS `PE6_LOW`.
   Next KR chat: mail check, then ReduxDS dynarec planning unless KR-REV comes first.
+
+### Deep Research, 2026-12-01, 14:15 ET — R36 done; S1-CI #38 merged
+- **R36 done (desk/QEMU):** onscripter (`onsyuri`, ReduxOS #36, 1f21948) closes the list; all 28 cores in
+  `tools/cores.tsv` are source-built and load under qemu-aarch64. Not run on a device.
+- ReduxOS **#38 merged** (3c9e850) after KR-REV (H700 #137): v1 units boot `-redux-panel.dtb`. Its `main` image run was
+  superseded by 1f21948's (which contains #38 and #36); that run is the bench-4 card candidate. Hashes follow when green.
