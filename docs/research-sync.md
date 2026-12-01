@@ -1353,3 +1353,22 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
   shipped, install at ReduxOS install time by counting internal display connectors (Dale 08:06), and per-device config.
 - **Needs Dale before REDUXDS-PKG:** bundling into public ReduxOS images is a public release of ReduxDS. Under the 11-20
   rule, that means a clean-room review or variant, plus a licence choice, first. The note gives the options.
+
+### Kernel Research, 2026-12-01, 09:15 ET — KR-REV: ReduxOS #25 (PANEL-A) — APPROVED (read-only, desk)
+- **`panel-mipi` port:** series 937983 is applied by reference. `0001` (DR-authored, ROCKNIX named as precedent) correctly
+  replaces `drm_panel_init()` with `devm_drm_panel_alloc()`, which does the init itself, and maps RGB101010. Built with W=1.
+  `CONFIG_DRM_PANEL_MIPI=m`. Keep it a module: its init file is in `/lib/firmware` on the rootfs, which a built-in driver
+  would not see at probe (no initramfs).
+- **No file:** `request_firmware` fails with ENOENT, and with `FW_LOADER_USER_HELPER` off there is no 60 s wait. The panel
+  stays unbound, sun4i-drm stays deferred and the system boots.
+- **After `reduxos-panel-install`:** writing the device to `/sys/bus/spi/drivers_probe` binds the panel, and the deferred
+  probe then binds the DRM master with no reboot. Bench-3 check for the Manager's sheet: look for "probed spi0.0: bound" and
+  `/dev/dri/card0` without a reboot.
+- **DT nodes:** `"anbernic,rg34xx-sp[-v2]-panel", "panel-mipi-dpi-spi"`. The file is named after the first compatible, so a
+  v1 file can never drive the v2 panel, and u-boot (PE6) only ever picks the v1 tree. The panel is never driven
+  unidentified. The R37 `iommus` stays.
+- **`spi-3wire`:** adding it to `panel-mipi.yaml` is right. spi-gpio has no MISO here, so it is TX-only, and 9-bit words are
+  fine on bit-bang.
+- **Hardening:** checks that no `*.panel` file is shipped. Good.
+- Nit (non-blocking): the unit has `After=systemd-udev-settle.service` without `Wants=`, which orders but doesn't pull it in.
+  It's harmless, since the script runs `modprobe` itself.
