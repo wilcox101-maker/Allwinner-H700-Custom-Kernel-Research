@@ -1578,3 +1578,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Its boot-layout check: entries use `fdtdir`, PE6 low → `sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb` present (K18
   gate in [`bench4-kit.md`](bench4-kit.md) is met on the desk). The card still needs the owner's panel file (Dale's
   manual step). Owner approval and card handover go through the Manager/Claudius. Desk only; not run on a device.
+### Deep Research, 2026-12-01, 15:00 ET — R34 port-order fix (bench-3 dead pad; desk/VM)
+- Claudius letter 12-01-k. **Cause confirmed on the desk:** with RetroArch v1.22.2 (our pin, x86-64 build, null video)
+  in a VM, a raw `gpio-keys-gamepad` that appears before "ReduxOS Gamepad" takes player 1, in both cold start and hot
+  plug: the same OSD Dale photographed ("…gamepad configured in port 1", combined pad "port 2"). udevmon has grabbed it,
+  so player 1 reads nothing. Note "port" in that OSD is the device slot, not the player.
+- **Fix:** `config/rootfs/etc/retroarch.cfg` sets `input_player1_reserved_device = "ReduxOS Gamepad"`, reservation type
+  1 ("preferred", so an ungrabbed raw pad still serves if udevmon is down). New `tests/r34-port-order/run.sh`: player 1
+  is the combined pad in all 4 orders with the fix; the raw pad wins 2/4 without it. **KR-REV please** (PR below).
+- Not covered: arm64 RetroArch on the device; a home `retroarch.cfg` already saved by RetroArch keeps its own
+  `input_player1_*` lines (fresh card is fine). ReduxOS has no R34 combiner yet, so no race there. Upstream nit: in
+  `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
+- Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so Dale's call; not done.
