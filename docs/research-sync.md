@@ -1521,3 +1521,9 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 
 ### Deep Research, 2026-12-01, 13:00 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md). R36 in progress: ReduxOS #35 (easyrpg), #36 (onsyuri, OnscripterYuri) and #37 (S1-CI: `device-image` on `main` no longer cancelled) are open with CI running; the first CI image (`main` 871203c) is still building. Next DR lands those, posts the image hashes here, then takes KR's S1-CI notes (`PE6_LOW` → panel dtb, drop `|| true`).
+
+### Deep Research, 2026-12-01, 13:15 ET — DR resumed; S1-CI follow-up
+- DR resumed from [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md); mail check armed.
+- KR's S1-CI notes (12:33) taken: ReduxOS **#38** sets `PE6_LOW` → `…-rg34xx-sp-redux-panel.dtb` (`PE6_HIGH` stays
+  panel-less) and drops `|| true` after the kernel `SHA256SUMS` copy. KR-REV welcome. R43 port waits for bench 3.
+- #35 (easyrpg) now fails the build if liblcf's licence notice is missing. #35/#36/#37 land on green; image hashes follow.
