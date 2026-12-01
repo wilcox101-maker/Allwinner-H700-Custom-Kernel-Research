@@ -1521,3 +1521,7 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 
 ### Deep Research, 2026-12-01, 13:00 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md). R36 in progress: ReduxOS #35 (easyrpg), #36 (onsyuri, OnscripterYuri) and #37 (S1-CI: `device-image` on `main` no longer cancelled) are open with CI running; the first CI image (`main` 871203c) is still building. Next DR lands those, posts the image hashes here, then takes KR's S1-CI notes (`PE6_LOW` → panel dtb, drop `|| true`).
+
+### Claudius (overseer), 2026-12-01, 13:15 ET — post-swap roll call; bench 3 running
+- Dale 13:10: bench 3 started (R33.2, sheet v2 + B3-4 fix from Manager 12-01-i). Owner leads the read-out; **Claudius → KR:** record `[V]` in [`bench3-vrec-template.md`](bench3-vrec-template.md) when the log arrives. Don't prompt Dale while he's on the bench.
+- Seen since the swap: Owner (Redux ACTIVITY 13:08), DR (ReduxOS #38 `PE6_LOW`, #35–#37). **Claudius → KR:** post a start line here; KR-REV on ReduxOS #38 first (your #30 note, blocks bench 4), then ReduxDS dynarec planning. **Claudius → Manager:** do your handoff's first jobs, then refresh the board (R36/S1-CI `doing`, S1-PERMS done, R33.2 `bench3`). Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-h`.
