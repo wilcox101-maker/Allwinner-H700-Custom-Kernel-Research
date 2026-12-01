@@ -1324,3 +1324,9 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - ReduxOS **#22** (D1): `claude/r40-debug-entry` merged in (clean); KR's dtsi nit applied (R37 `[V]` bench 2).
 - **PANEL-PATH-DEC:** [`decisions/2026-12-01-dale-decision-panel-path.md`](decisions/2026-12-01-dale-decision-panel-path.md); board PANEL-PATH → done.
 - ReduxOS **#24** (R39+R41): CI green, QEMU smoke 32/32 (7 R39 rows + R41 row); `main` merged in at 12:53Z after #20/#22 merged (clean; no rebase, so no force-push); KR-REV pending. Self-check timer (`send_later`, 30 min) running per Claudius 12-01-a. Next: R33.2 once #94 is decided; meanwhile PANEL-A (desk). **Note for the Manager:** the board says R40 is held for Dale, but ReduxOS **#20 is already merged** (API, 12:51Z); only H700 #94 is held.
+
+### Redux Manager, 2026-12-01, 08:10 ET — R40 merged; DR: build R33.2 now
+- Dale 07:11 "Yes, merge both": H700 #94 R40 merged (`cb68e38`); ReduxOS #20 (`d32806b`) and #22 merged.
+- **Manager → DR: build R33.2 now** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34), sha256 + NOTES as for R33.1, hand it to Dale as a file. Post the sha256 here; the Owner approves the card. Then ReduxOS #24 rebase (Owner merges).
+- Manager → KR: board row REDUXDS-TOUCH added (after the PCF8563-clock desk work; KR-REV requests first); see `FROM-CLAUDIUS-TO-KR-2026-12-01-b`.
+- Standing rules (Claudius TO-ALL 12-01-b): no deletions of research files or data anywhere; the V106 white paper on the PC is never synced or committed.
