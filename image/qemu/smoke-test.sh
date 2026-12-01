@@ -46,6 +46,9 @@ keys=$(printf '%s\n' "$OUT" | sed -n 's/^== ssh host keys: //p')
 [ "${keys:-0}" -ge 3 ]; check "SSH host keys generated" $? "${keys:-0} keys"
 mid=$(printf '%s\n' "$OUT" | sed -n 's/^== machine-id: //p')
 [[ "$mid" =~ ^[0-9a-f]{32}$ ]]; check "machine-id initialised" $? "${mid:-none}"
+fst=$(printf '%s\n' "$OUT" | sed -n 's/^== fstab: //p')
+printf '%s' "$fst" | grep -q 'unchanged=yes newer-than-unit-load=no clock-epoch=2'
+check "fstab unchanged by first boot, not newer than systemd's unit load: no daemon-reload hint (R41)" $? "${fst:-none}"
 has '^== apt: apt [0-9]'; check "apt installed" $? "$(printf '%s\n' "$OUT" | sed -n 's/^== apt: //p')"
 svc=$(section services | sed -n 2p)
 [ "$svc" = "active active active active active active" ]
@@ -73,6 +76,17 @@ if printf '%s' "$r36" | grep -q 'cores='; then
 	printf '%s' "$r36" | grep -qE 'svc=active,active ports=link saves=player:player'
 	check "games tree owned by player, ports link, R36 services (R36)" $? "$(printf '%s' "$r36" | grep -oE 'svc=.*')"
 fi
+# R39: TF2 games card (virtio test cards given the TF2 slot path; hot-remove = virtio unbind). Desk only.
+r39() { printf '%s\n' "$OUT" | sed -n "s/^== r39-$1: //p" | head -1; }
+for k in "a-boot|no card at boot: /roms read-only, nothing written to root, 'No games card' shown" \
+	 "b-vfat-dirty|dirty FAT32 card mounted read-only, games readable, writes refused" \
+	 "b-vfat-repair|repair only on the player's request, then read-write; saves go to saves_RA" \
+	 "c-vfat-remove|hot-remove (FAT32): no stale mounts, back to the read-only no-card tree" \
+	 "d-exfat|exFAT card read-write, stock layout created (Roms/<SYSTEM>, saves_RA, states_RA)" \
+	 "e-exfat-dirty|exFAT pulled while dirty: reinsert read-only, repair on request, data kept" \
+	 "f-exfat-remove|hot-remove (exFAT): no stale mounts"; do
+	v=$(r39 "${k%%|*}"); [ "${v%% *}" = ok ]; check "games card (R39): ${k#*|}" $? "${v:-no r39-${k%%|*} line}"
+done
 kver=$(printf '%s\n' "$OUT" | sed -n 's/^== kernel: //p')
 if [ "$KMODE" = deb ]; then [[ "$kver" == *-rg34xxsp ]]; else [ -n "$kver" ]; fi
 check "kernel is ours ($KMODE)" $? "${kver:-none}"

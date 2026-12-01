@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Team-board watchdog (Dale, 2026-11-30 23:03: "Yes"). Every 4 h in the daytime (US Eastern) it runs the read-only
+# scripts/team_watch.py against docs/team-board.md. If any open row has had no commit/PR naming its id for 6 h, it posts
+# the paste-ready nudges as a comment on the "Team board" issue (created on first use). Silent when nothing is stalled,
+# and skips a comment if the same rows were already reported in the last 12 h. Changes no code, no files, no PRs.
+# Limits: GITHUB_TOKEN can't read private repos, so activity in a private ReduxOS repo isn't seen.
+name: team-watch
+
+on:
+  schedule:
+    - cron: "43 14,18,22,2 * * *"   # 09:43, 13:43, 17:43, 21:43 EST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: team-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the watchdog
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/team_watch.py --hours 6 > watch.txt
+          code=$?
+          set -e
+          cat watch.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+      - name: Post nudges to the Team board issue
+        if: steps.run.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title="Team board"
+          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$title\" and (.pull_request|not)) | .number" | head -1)
+          if [ -z "$num" ]; then
+            num=$(gh api "repos/$REPO/issues" -f title="$title" \
+              -f body="Nudges from the team-board watchdog ([docs/team-board.md](../blob/main/docs/team-board.md)). The Redux Manager reads this and relays; agents may read it too. Never closed." \
+              --jq .number)
+          fi
+          ids=$(sed -n 's/^STALLED: //p' watch.txt)
+          last=$(gh api "repos/$REPO/issues/$num/comments?per_page=100" --jq 'map(select(.body|contains("<!-- team-watch ids:"))) | last | "\(.created_at)|\(.body)"' || true)
+          if [ -n "$last" ] && [ "$last" != "null|null" ]; then
+            when=${last%%|*}
+            prev=$(printf '%s' "$last" | grep -oE '<!-- team-watch ids: [^>]*-->' | sed 's/<!-- team-watch ids: //; s/ -->//')
+            age=$(( $(date -u +%s) - $(date -u -d "$when" +%s) ))
+            if [ "$prev" = "$ids" ] && [ "$age" -lt 43200 ]; then
+              echo "Same stalled rows reported $((age/3600)) h ago; not posting again."
+              exit 0
+            fi
+          fi
+          {
+            echo "**Stalled rows** ($(TZ=America/New_York date '+%Y-%m-%d %H:%M %Z')). Manager: paste each nudge into that agent's chat."
+            echo
+            echo '```'
+            cat watch.txt
+            echo '```'
+            echo "<!-- team-watch ids: $ids -->"
+          } > body.md
+          gh api "repos/$REPO/issues/$num/comments" -F body=@body.md --jq .html_url
