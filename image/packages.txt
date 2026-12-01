@@ -37,6 +37,8 @@ fdisk
 zstd
 # Game storage cards (exFAT, kernel support from R17)
 exfatprogs
+# One pad for player 1: buttons + both sticks merged by udevmon (R34; Ubuntu universe, GPL-3.0)
+interception-tools
 # GPU, GL only (R6): never mesa-vulkan-drivers
 libegl1
 libgles2
