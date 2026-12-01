@@ -77,4 +77,8 @@ dl=$(sed -n 's/^default //p' "$X" 2>/dev/null | head -1)
 da=$(awk -v l="${dl:-l0}" '$1=="label"{f=($2==l)} f&&$1=="append"{sub(/^[ \t]*append /,""); print; exit}' "$X" 2>/dev/null)
 t "default entry is quiet: no earlycon, no loglevel=8/ignore_loglevel ($dl)" bash -c "printf '%s' '$da' | grep -qw quiet && ! printf '%s' '$da' | grep -qE 'earlycon|ignore_loglevel|loglevel=8'"
 t "separate debug entry keeps the bench line (earlycon, loglevel=8, fdtdir)" bash -c "awk '\$1==\"label\"{f=(\$2==\"debug\")} f' '$X' | grep -q 'earlycon=uart8250,mmio32,0x05000000 loglevel=8 ignore_loglevel' && awk '\$1==\"label\"{f=(\$2==\"debug\")} f' '$X' | grep -q fdtdir"
+echo "== one pad for player 1 (R34)"
+t "udevmon (interception-tools) present and enabled" bash -c "test -x '$R/usr/bin/udevmon' && test -x '$R/usr/bin/interception' && test -L '$R/etc/systemd/system/multi-user.target.wants/udevmon.service'"
+t "udevmon merges exactly gpio-keys-gamepad + adc-joystick into the ReduxOS Gamepad" bash -c "grep -qx '    NAME: gpio-keys-gamepad' '$R/etc/interception/udevmon.yaml' && grep -qx '    NAME: adc-joystick' '$R/etc/interception/udevmon.yaml' && [ \$(grep -c '^    NAME:' '$R/etc/interception/udevmon.yaml') = 2 ] && grep -qx 'NAME: ReduxOS Gamepad' '$R/etc/interception/reduxos-gamepad.yaml'"
+t "RetroArch autoconfig for the combined pad binds both sticks" bash -c "grep -q 'input_device = \"ReduxOS Gamepad\"' '$R/etc/retroarch/autoconfig/ReduxOS_Gamepad.cfg' && grep -q 'input_r_y_minus_axis = \"-3\"' '$R/etc/retroarch/autoconfig/ReduxOS_Gamepad.cfg'"
 [ "$FAIL" = 0 ] && echo "hardening check: PASS" || { echo "hardening check: FAIL"; exit 1; }

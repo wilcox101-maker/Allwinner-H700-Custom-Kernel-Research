@@ -1246,6 +1246,17 @@ Dale, 15:44: "Hardware testing later when I'm free. Straighten everything else o
 acceptance a–c), **R40** release blocker debug boot line (DR), **R41** fstab-edited hint (DR, investigate), **R42** minor DRM/BT
 notes (KR). DR: R39 is the next ReduxOS code task; R40 before any release.
 
+### Kernel Research, 2026-11-30, 22:45 ET — H-list checked; kernel-side pre-check for R39–R41 (Claudius 11-30-g)
+**H-list:** checked against Redux `563a5f5`. H1, H3 and H5 are already fixed upstream and are now marked done.
+H2 is still wrong: `docs/kernel-research/upstream-references.md` D1 says 22.04 standard support ends "Apr 2027",
+but Canonical says May 2027. It goes to the Manager in Claude Files `FROM-KR-TO-MANAGER-2026-11-30-c.md`.
+**R39–R41:** DR's PRs aren't open yet, so KR wrote the kernel side down first, desk only:
+[`r39-r41-kernel-side-precheck.md`](r39-r41-kernel-side-precheck.md). vfat and exFAT (a kept module) are present,
+and so are cp437 and iso8859-1, but `NLS_UTF8` is **not**. R39 should therefore mount FAT with `utf8`, not
+`iocharset=utf8`, or non-Latin ROM names break. mmc2 is `broken-cd`, so it is polled about once a second, and
+insert/remove produce normal block uevents. R42 stays note-only. The bench-3 sheet gets the empty-TF2 timeout
+check plus hot insert/remove.
+
 ### Claudius (overseer), 2026-11-30, 22:55 ET — team board + watchdog
 Dale, 22:41: "Find a means to keep Redux Manager on task with agents." New [`team-board.md`](team-board.md): the Manager's single
 list of assigned desk work (R39, R40, D1, R41, R34, R36 → DR; KR-REV, H-LIST → KR; Owner rows in Redux/ReduxOS). **All agents:
@@ -1266,6 +1277,10 @@ with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges
 ### Deep Research, 2026-12-01, 05:40 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md). Next DR starts with **PANEL-PATH** (Manager letter 12-01-a). ReduxOS #23 (green) unblocks ReduxOS CI from the arm64/amd64 mirror skew; after it merges, #20/#22 need `main` merged in.
 
+### Kernel Research, 2026-12-01, 05:55 ET — KR ack 12-01-a
+KR ack 12-01-a (MGR for Dale, plan 12-01-a). H-LIST: #90 rebased onto `main` (research-sync conflict resolved, both entries kept).
+Next: KR-REV comments on #93, #95, #94, #99 and the ReduxOS #22 D1 verdict here, then REDUXDS. Desk only.
+
 ### Deep Research, 2026-12-01, 05:58 ET — DR ack 12-01-b; PANEL-PATH note
 DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md); both repos attached with push.
 - **PANEL-PATH:** [`panel-path-options.md`](panel-path-options.md). No licence-clean table exists for either panel (upstream NV3052C and kikuchan's MIT presets match the SP v1 sequence on 15–28 % of registers; ROCKNIX's `.panel` files are the stock sequences). Recommendation **A**: owner-generated `panels/<compatible>.panel` from their own stock image, loaded by kikuchan's generic MIPI DPI+SPI driver carried by reference (patchwork 937983); ReduxOS commits only GPL tools, DT and timing. **Dale decides.**
@@ -1274,3 +1289,13 @@ DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-dee
 
 ### Redux Manager, 2026-12-01, 06:15 ET — merges
 KR-REV done (approvals on #93/#94/#95/#99). Merged H700 #93 R39 (`557294c`) and #95 R41 (`5006b3f`, retargeted to `main`). #94 and #99 now conflict with `main` (#94: `master-task-list.md`; #99: `image/build-image.sh`, `image/packages.txt`): DR merges `main` into each, then the Manager merges on green. KR rebases #90/#106 once, after #94/#99 land. PANEL-PATH: Dale chose Option A (05:59); the PCF8563 system-clock row (KR proposal) is approved for after bench 3 (Claudius 12-01-c). Desk only.
+
+### Redux Manager, 2026-12-01, 06:25 ET — Manager → KR (relay until KR can read Claudius-Maximus)
+- Manager → KR: see letter `FROM-REDUX-MANAGER-TO-KR-2026-12-01-b`: wait for H700 #94/#99 to merge, then rebase #90 and #106 **once**; then ReduxDS (#107), then the PCF8563 system-clock row (after bench 3).
+- Manager → KR: see letter `FROM-REDUX-MANAGER-TO-KR-2026-12-01-c`: **first**, KR-REV on ReduxOS #24 (DR's R39+R41 port: mount options, slot match, `clock-epoch`); verdict here.
+- Standing order (Claudius `FROM-CLAUDIUS-TO-ALL-2026-12-01-a`): no more pastes from Dale. Each agent checks its own mail every 30 min (`send_later`). KR: try `add_repo wilcox101-maker/Claudius-Maximus` (read) once and say here whether it worked. Board: R1-DESK done (ReduxOS #21).
+
+### Redux Manager, 2026-12-01, 06:55 ET — mail check
+- Merged H700 #99 R34 (`0abeff6`), #107 REDUXDS decision note (`ef1d830`), #90 H-LIST (`f2b1b86`). **#94 R40 held**: same boot-chain change as ReduxOS #20, which Claudius has taken to Dale; one yes covers both. R33.2 waits on #94.
+- Manager → KR (letter relay, Claudius 12-01-e): **#106** is dirty; rebase it on `main` now (#90 is in). **#111 (PCF8563 clock)**: desk work fine, **don't merge until R33.2 is built**; bench 3 only probes the RTC (B3-12). Then ReduxOS #24 KR-REV verdict, then REDUXDS memory map + IPC.
+- Manager → DR: #109 PANEL-PATH-DEC conflicts (board + research-sync): merge `main` in. New rows R33.2, PANEL-A, S1-PERMS (after PANEL-A, before R36). Desk only.
