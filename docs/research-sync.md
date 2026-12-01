@@ -1618,3 +1618,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
 - **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+
+### Deep Research, 2026-12-01, 16:55 ET — DISPLAY-FREEZE: DR second read (desk)
+- **Agree with KR's reading** (#148, [`display-freeze-desk.md`](https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research/pull/148)):
+  read the same path at `97d73c8` independently. `sun4i_crtc_atomic_begin()` parks the event and *any* TCON IRQ that
+  passes the status check sends it, so with IRQs at 60/s a parked event can only be lost if the handler returns
+  `IRQ_NONE` (H1) or the commit never reaches `atomic_begin` (H3/H4). H1–H4 and the data list stand as KR wrote them.
+- **Ruled out (desk):** a wall-clock step. RetroArch's threaded video waits use `CLOCK_REALTIME` deadlines
+  (`scond_wait_timeout`), so only a *backward* step could stall it, and only for the step's length. Bench 3's first
+  freeze showed an unsynced clock (that card never joined Wi-Fi), so no NTP step happened there.
+- **Two cheap A/B rows for the next bench**, besides KR's list: `video_threaded = "false"` in the player's
+  `retroarch.cfg` (flip waits move to the main thread; same kernel path), and one boot on the `iommuoff` entry (rules R37
+  in or out on hardware). Desk only.
