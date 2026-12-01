@@ -1425,3 +1425,7 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - ARM9 DMA start timings (VBlank, HBlank, geometry FIFO) and the repeat bit are added.
 - Tested only on synthetic command streams (`test_gx`). No 3D game has run yet, and fog, edge marking and anti-aliasing are
   not done. `PROVENANCE.md` is updated (DraStic analysis: no). Next: a free 3D homebrew to test it. Desk only.
+
+### Redux Manager, 2026-12-01, 10:55 ET — bench 3 ready
+- **R33.2 card APPROVED** (Owner letter 10:45). Bench 3 waits only on Dale's time. Sheet v2: Claudius-Maximus `FROM-REDUX-MANAGER-TO-CLAUDIUS-2026-12-01-f`; `[V]` rows: [`bench3-vrec-template.md`](bench3-vrec-template.md) (KR, #122).
+- Owner notes for the run: pick the **`debug`** entry for UART-heavy steps (default `l0` is now quiet); in B3-4 watch copy speed on the vfat TF2 card (`flush`).
