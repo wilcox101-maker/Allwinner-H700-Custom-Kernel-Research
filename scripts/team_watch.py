@@ -77,16 +77,30 @@ def ts(s):
 
 
 def activity():
-    """Return list of (text, time, label) for recent commits and PRs across the repos."""
-    out = []
+    """Return (list of (text, time, label), set of unreachable repo names) for recent commits and PRs."""
+    out, unreachable = [], set()
     for repo in REPOS:
-        for c in api(f"repos/{OWNER}/{repo}/commits?per_page=100") or []:
+        commits = api(f"repos/{OWNER}/{repo}/commits?per_page=100")
+        if commits is None:
+            unreachable.add(repo)
+            continue
+        for c in commits:
             out.append((c["commit"]["message"], ts(c["commit"]["committer"]["date"]),
                         f"{repo.split('-')[0]} {c['sha'][:7]}"))
         for p in api(f"repos/{OWNER}/{repo}/pulls?state=all&sort=updated&direction=desc&per_page=50") or []:
             text = " ".join([p.get("title") or "", p.get("body") or "", p["head"]["ref"]])
             out.append((text, ts(p["updated_at"]), f"{repo.split('-')[0]} #{p['number']}"))
-    return out
+    return out, unreachable
+
+
+SHORT = {"H700": REPOS[0], "ReduxOS": REPOS[1], "Redux": REPOS[2]}
+
+
+def row_repos(field):
+    """Board 'Repo' column -> repo names ('all' = every repo)."""
+    if field.strip().lower() == "all":
+        return set(REPOS)
+    return {SHORT[w] for w in re.findall(r"ReduxOS|Redux|H700", field)}
 
 
 def mentions(text, rid):
@@ -104,7 +118,8 @@ def main():
     now = dt.datetime.fromisoformat(args.now) if args.now else dt.datetime.now(dt.timezone.utc)
     limit = dt.timedelta(hours=args.hours)
     rows = [r for r in parse_rows(read_board(args)) if r["status"] in OPEN]
-    acts = activity() if rows else []
+    acts, unreachable = activity() if rows else ([], set())
+    unknown = []
 
     stalled = {}
     stalled_ids = []
@@ -113,12 +128,18 @@ def main():
         last, where = max(hits, default=(r["updated"], "board"))
         if r["updated"] > last:
             last, where = r["updated"], "board"
+        if now - last > limit and where == "board" and row_repos(r["repo"]) & unreachable:
+            # Can't see the repo the work lives in: say so, never nudge on missing data.
+            unknown.append(f"{r['id']} ({r['agent']}; {', '.join(sorted(row_repos(r['repo']) & unreachable))} unreadable)")
+            continue
         if now - last > limit:
             age = (now - last).total_seconds() / 3600
             short = r["task"] if len(r["task"]) <= 50 else r["task"][:47].rstrip() + "..."
             stalled.setdefault(r["agent"], []).append(f"{r['id']} ({short}; {age:.0f} h, last: {where})")
             stalled_ids.append(r["id"])
 
+    if unknown:
+        print("UNKNOWN (repo unreadable, not nudged): " + "; ".join(unknown))
     if not stalled:
         print(f"OK: nothing stalled ({len(rows)} open rows, limit {args.hours:g} h)")
         return 0
