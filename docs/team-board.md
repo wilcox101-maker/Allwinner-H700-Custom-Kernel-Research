@@ -20,20 +20,20 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 <!-- team-board:start (team_watch.py parses this table; keep the columns) -->
 | Id | Agent | Repo | Task | Status | Updated (ET) |
 |---|---|---|---|---|---|
-| R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | todo | 2026-11-30 16:20 |
-| R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | todo | 2026-11-30 16:20 |
-| D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | todo | 2026-11-30 16:25 |
-| R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | todo | 2026-11-30 16:20 |
-| R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | todo | 2026-11-30 16:20 |
-| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | todo | 2026-11-30 16:20 |
-| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | todo | 2026-11-30 22:50 |
-| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | todo | 2026-11-30 16:20 |
-| REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | todo | 2026-11-30 22:55 |
-| H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | todo | 2026-11-30 16:20 |
-| F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | todo | 2026-11-30 16:20 |
-| CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | todo | 2026-11-30 16:20 |
-| S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | todo | 2026-11-30 16:20 |
-| STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | todo | 2026-11-30 22:50 |
-| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | todo | 2026-11-30 16:20 |
+| R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | todo | 2026-11-30 22:42 |
+| R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | todo | 2026-11-30 22:42 |
+| D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | todo | 2026-11-30 22:42 |
+| R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | todo | 2026-11-30 22:42 |
+| R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | todo | 2026-11-30 22:42 |
+| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | todo | 2026-11-30 22:42 |
+| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | todo | 2026-11-30 22:42 |
+| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | blocked: waits on DR PRs for R39/R40/R41/D1 | 2026-11-30 23:10 |
+| REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | todo | 2026-11-30 22:42 |
+| H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | todo | 2026-11-30 22:42 |
+| F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | todo | 2026-11-30 22:42 |
+| CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | todo | 2026-11-30 22:42 |
+| S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | todo | 2026-11-30 22:42 |
+| STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | todo | 2026-11-30 22:42 |
+| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | todo | 2026-11-30 22:42 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
 <!-- team-board:end -->
