@@ -1510,3 +1510,11 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Gate:** K18 rows wait for ReduxOS `PE6_LOW` → `-redux-panel.dtb` (KR-REV #30, #129). Without it the card boots
   panel-less and only the UART/SSH rows can run. The card prep is Dale's manual step, using his own stock image for the
   panel file; it is never committed. Next: R42-DESK.
+### Kernel Research, 2026-12-01, 12:37 ET — R42-DESK: both bench-2 kernel notes are benign as seen (desk)
+- [`r42-desk-notes.md`](r42-desk-notes.md). **DE33 blend-mode warning:** a probe-time DRM lint. sun8i planes expose ARGB
+  but create no `pixel blend mode` property, and the hardware blends as coverage while DRM assumes premultiplied. No
+  effect on opaque output. Prior patches (Stratiienko 2020/2022) were never merged. No patch now; revisit if B4-7 shows
+  wrong translucent edges.
+- **btrtl out-of-order:** H5 recovered retransmissions, usual around the firmware load and baud switch. A count that
+  grows during use points at the `rtl8821cs_config.bin` baud/flow entry (K16). Bench 4 row B4-6 measures it.
+- Next: ReduxDS dynarec planning (background); KR-REV first if a DR kernel/DT PR arrives.
