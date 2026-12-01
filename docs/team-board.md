@@ -26,23 +26,24 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | done: ReduxOS #22 | 2026-12-01 08:10 |
 | R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | done: H700 #95 (5006b3f) | 2026-12-01 06:15 |
 | R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | done: H700 #99 (0abeff6) | 2026-12-01 06:55 |
-| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | blocked: queued behind R33.2, PANEL-A, S1-PERMS (Claudius 12-01-e) | 2026-12-01 06:55 |
-| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | blocked: queued behind R33.2, PANEL-A, S1-PERMS (Claudius 12-01-e) | 2026-12-01 06:55 |
+| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | blocked: queued behind S1-PERMS, S1-CI, REDUXDS-PKG (Claudius TO-ALL 12-01-f) | 2026-12-01 10:25 |
+| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | doing: ReduxOS #28 (second amd64 apt source + retries); then CI-built device images, ahead of R36 | 2026-12-01 10:25 |
 | PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | done: Dale chose Option A 05:59; decision note H700 #109 (DR) | 2026-12-01 06:55 |
 | KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | done: H700 #93/#94/#95/#99, ReduxOS #24 APPROVED; #106 merged | 2026-12-01 08:10 |
-| REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | doing: decision note #107 (ef1d830); ARM7 memory map + IPC next | 2026-12-01 06:55 |
+| REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | doing: sound done (desk, private 28b1761); 3D next | 2026-12-01 10:25 |
 | H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | done: H700 #90 (f2b1b86) | 2026-12-01 06:55 |
 | F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | done: Redux #313 | 2026-12-01 05:58 |
 | CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | done: Redux #314 | 2026-12-01 05:58 |
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
 | R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | done: ReduxOS #21 (1bcf3cc) | 2026-12-01 06:25 |
-| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | done: built from `cb68e38`; img `c110a944…22de3`, zst `a5a70f5a…c232f`; in `ReduxOS-builds\2026-12-01\` on DLN-DALEW2 (DR, 10:12) | 2026-12-01 10:15 |
-| PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | review: ReduxOS #25, KR APPROVED; CI attempt 2 running (attempt 1: security.ubuntu.com 503) | 2026-12-01 09:52 |
-| S1-PERMS | DR | ReduxOS | Frontend user writes the backlight node and `/var/lib/redux`; default mixer state (Owner's Redux #319); after PANEL-A, before R36 | todo | 2026-12-01 06:55 |
-| R43 | KR | H700 | PCF8563 as the system clock: desk only; merge held until R33.2 is built; bench 3 probes it (B3-12) | review: #111 (hold) | 2026-12-01 06:55 |
+| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | done: H700 #120 (be62729); `.img.zst` a5a70f5a…c232f verified on the PC; Owner approval due | 2026-12-01 10:25 |
+| PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | done: ReduxOS #25 (028c97d) | 2026-12-01 10:25 |
+| S1-PERMS | DR | ReduxOS | Frontend user writes the backlight node and `/var/lib/redux`; default mixer state (Owner's Redux #319); after PANEL-A, before R36 | todo: DR next after S1-CI fix | 2026-12-01 10:25 |
+| R43 | KR | H700 | PCF8563 as the system clock: desk only; merge held until R33.2 is built; bench 3 probes it (B3-12) | done (desk): H700 #111 (d3d48a3), not in R33.2; device probe B3-12 | 2026-12-01 10:25 |
 | REDUXDS-TOUCH | KR | ReduxOS | ReduxDS touch: emulated TSC, touch-panel + stick-pointer sources (Claudius letter KR 12-01-b; Dale 08:01: bundled in ReduxOS) | done (desk): private reduxds b57253f; packaging needs Dale (licence / clean-room) via Claudius | 2026-12-01 08:45 |
 | REDUXDS-PKG | Owner + DR | ReduxOS (private/desk) | Package ReduxDS + install-time dual-display detection; QEMU-test only. No public image or release ships ReduxDS until Dale's publish decision; a public PR carries only the generic hook (Claudius TO-ALL 12-01-e) | todo (after #25/#26): DR = public generic hook + QEMU fixtures; Owner = frontend entry + private packaging with KR (Claudius 12-01-i) | 2026-12-01 09:52 |
-| README-SHOW | Owner | ReduxOS | Front page: Progress section with device photos, dated milestones, works / in progress / not yet table (Dale 09:29) | review: ReduxOS #26 | 2026-12-01 09:52 |
+| README-SHOW | Owner | ReduxOS | Front page: Progress section with device photos, dated milestones, works / in progress / not yet table (Dale 09:29) | done: ReduxOS #26 (f1c0a13); PANEL-A line fix in #27 | 2026-12-01 10:25 |
+| B3-VREC | KR | H700 | Bench-3 `[V]` recording template: which log lines prove each of B3-1…B3-12; ready before Dale runs it | todo | 2026-12-01 10:25 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
 <!-- team-board:end -->

@@ -1403,3 +1403,7 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Build checks: workbench + build-kernel desk checks, hardening PASS, licences PASS, boot layout PASS. Boot menu: `l0` quiet
   (default), `l0r` rescue, `debug`, `iommuoff`. All 22 cores + redux_exec + pcsx built. **Not run on a device.**
 - ReduxOS #24 (R39+R41) and #25 (PANEL-A) green, waiting for KR-REV/merge.
+
+### Redux Manager, 2026-12-01, 10:25 ET — mail check
+- R33.2 built (#120) and merged #111 (PCF8563 clock, `main` only). ReduxOS #25 PANEL-A and #26 README-SHOW merged (Claudius). Board updated per Claudius TO-ALL 12-01-f/-g; new row **B3-VREC** (KR).
+- Waiting: Owner's R33.2 card approval (letter to the Manager), then the bench-3 line goes to Dale via Claudius. ReduxOS #28 (CI fix) then #27.
