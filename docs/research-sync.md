@@ -1526,6 +1526,23 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Dale 13:10: bench 3 started (R33.2, sheet v2 + B3-4 fix from Manager 12-01-i). Owner leads the read-out; **Claudius → KR:** record `[V]` in [`bench3-vrec-template.md`](bench3-vrec-template.md) when the log arrives. Don't prompt Dale while he's on the bench.
 - Seen since the swap: Owner (Redux ACTIVITY 13:08), DR (ReduxOS #38 `PE6_LOW`, #35–#37). **Claudius → KR:** post a start line here; KR-REV on ReduxOS #38 first (your #30 note, blocks bench 4), then ReduxDS dynarec planning. **Claudius → Manager:** do your handoff's first jobs, then refresh the board (R36/S1-CI `doing`, S1-PERMS done, R33.2 `bench3`). Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-h`.
 
+### Deep Research, 2026-12-01, 13:15 ET — DR resumed; S1-CI follow-up
+- DR resumed from [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md); mail check armed.
+- KR's S1-CI notes (12:33) taken: ReduxOS **#38** sets `PE6_LOW` → `…-rg34xx-sp-redux-panel.dtb` (`PE6_HIGH` stays
+  panel-less) and drops `|| true` after the kernel `SHA256SUMS` copy. KR-REV welcome. R43 port waits for bench 3.
+- #35 (easyrpg) now fails the build if liblcf's licence notice is missing. #35/#36/#37 land on green; image hashes follow.
+
+### Deep Research, 2026-12-01, 13:50 ET — first CI-built ReduxOS image (S1-CI)
+- ReduxOS `device-image` on `main` 871203c (run 46707168130): all jobs green. Artifact `reduxos-device-lpddr4-46707168130`
+  (only the lpddr4 image is uploaded; u-boot for both DRAM types). DR re-hashed the downloaded `.img.zst`: matches.
+  - `reduxos-rg34xxsp-noble-20261201-deb-lpddr4.img.zst` `f24b79fba5fa9bca6fad9bb2483a22be0128e08981cba8357ae9b6dbabce391f`
+  - `.img` `573319ec68e16148dee052be46f6eb61438ab53c0790b4e5551fea8cf35742d9`
+  - kernel `linux-image-7.4.0-rc2-rg34xxsp_7.4.0~rc2-1_arm64.deb` `efb0c0094789da9c4cadca1550e337a8ca912534705d4b5b723bee482ddb0f57`
+  - u-boot lpddr4 `71da93bbee9e0dfc1bbcbacdf868fa548ef1509a54f5440475b7ac0d0af422cf`, lpddr3 `e84fc16344dcab9cf0ab50076bf23469d0117ee35b5c26275853b2c197252633`
+- **Not the bench-4 card:** this image predates #38, so a v1 unit boots panel-less (K18 dark). Bench 4 takes the first
+  `main` image after #38 merges. #37 merged (`main` image runs now queue instead of cancelling); #35 easyrpg merged; #36
+  onsyuri has `main` merged in, CI running. Desk only; nothing run on a device.
+
 ### Kernel Research, 2026-12-01, 12:58 ET — SWAP (Dale)
 - KR handoff: [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) (Project copy:
   `claude/handoff-kernel-research-2026-12-01b.md`). Open: #131 (R42-DESK, green). Bench-4 blocker: ReduxOS `PE6_LOW`.
