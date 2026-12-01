@@ -36,6 +36,6 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | done: Redux #314 | 2026-12-01 05:58 |
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
-| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | review: ReduxOS #21 | 2026-11-30 23:15 |
+| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | done: ReduxOS #21 (1bcf3cc) | 2026-12-01 06:25 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
 <!-- team-board:end -->
