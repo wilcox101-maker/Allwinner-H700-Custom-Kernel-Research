@@ -32,9 +32,9 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | todo | 2026-11-30 23:15 |
 | REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | todo | 2026-11-30 22:42 |
 | H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | review: #90 (rebase needed) | 2026-11-30 23:15 |
-| F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | todo | 2026-11-30 22:42 |
-| CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | todo | 2026-11-30 22:42 |
-| S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | todo | 2026-11-30 22:42 |
+| F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | done: Redux #313 | 2026-12-01 05:58 |
+| CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | done: Redux #314 | 2026-12-01 05:58 |
+| S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
 | R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | review: ReduxOS #21 | 2026-11-30 23:15 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
