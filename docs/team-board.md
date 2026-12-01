@@ -22,8 +22,8 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | Id | Agent | Repo | Task | Status | Updated (ET) |
 |---|---|---|---|---|---|
 | R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | review: #93 (smoke red) | 2026-11-30 23:15 |
-| R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | review: #94 | 2026-11-30 23:15 |
-| D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | todo | 2026-11-30 22:42 |
+| R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | review: H700 #94 (green), ReduxOS #20 | 2026-11-30 23:15 |
+| D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | review: ReduxOS #22 | 2026-11-30 23:15 |
 | R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | review: #95 | 2026-11-30 23:15 |
 | R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | todo | 2026-11-30 22:42 |
 | R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | todo | 2026-11-30 22:42 |
@@ -34,7 +34,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | todo | 2026-11-30 22:42 |
 | CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | todo | 2026-11-30 22:42 |
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | todo | 2026-11-30 22:42 |
-| STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | todo | 2026-11-30 22:42 |
-| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | todo | 2026-11-30 22:42 |
+| STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
+| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | review: ReduxOS #21 | 2026-11-30 23:15 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
 <!-- team-board:end -->
