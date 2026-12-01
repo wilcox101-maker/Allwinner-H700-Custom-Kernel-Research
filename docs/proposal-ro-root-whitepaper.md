@@ -1,6 +1,6 @@
 <!-- Submitted by Dale to Claudius, 2026-12-01 18:37 ET: "For your Consideration for future development". Filed by Claudius as a proposal; not adopted. -->
 
-## Claudius review (2026-12-01) — status: **proposal, queued (R44)**; nothing here is adopted yet
+## Claudius review (2026-12-01) — status: **deferred to after v1** (Dale 18:41: "No effort to develop RAM based boot for ResuxOS v1"); kept for reference
 
 - **Verdict:** sound direction; Phase 1 (ro ext4 root + tmpfs overlay + journaled `data` p3) is the right size of step. Phase 2 stays "later".
 - **Timing:** not before DISPLAY-FREEZE is understood and bench 4 is done. Desk/QEMU work (R44) may start when DR/KR have capacity.
