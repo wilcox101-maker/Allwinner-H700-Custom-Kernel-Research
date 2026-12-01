@@ -1611,3 +1611,11 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   matches `libgallium`, B3-7 runs as `player`.
 - **DISPLAY-FREEZE (KR, started, ETA ~17:00 ET):** desk read of the sun4i/sun8i commit → flip-done → vblank-event path on
   the ReduxOS kernel (7.4-rc2 + DE33 patches), including R37's `&mixer0` IOMMU change. Finding and a device data list follow here.
+
+### Kernel Research, 2026-12-01, 15:44 ET — DISPLAY-FREEZE desk reading (KR)
+- [`display-freeze-desk.md`](display-freeze-desk.md). **Leading reading:** RetroArch blocks in `poll(-1)` for a page-flip event
+  that never arrives. The TCON IRQ still at 60/s means a vblank reference is held; an idle CRTC switches its vblank IRQ off after 5 s.
+  Four hypotheses (H1 handler sees no status bit, H2 leaked event/reference, H3 commit stuck on a GPU fence, H4 userspace).
+  R37's IOMMU change doesn't fit. No fix proposed until a device check confirms one.
+- **For the next bench (Owner/Claudius):** the 8-line root data list in that file (thread stacks, `/proc/irq/342/spurious`,
+  a 3 s `drm.debug=0x22` window). Read-only apart from two debug knobs that reset at reboot. Desk only.
