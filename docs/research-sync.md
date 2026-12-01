@@ -1393,3 +1393,13 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **`PROVENANCE.md`:** one line per file. Every file changed on 12-01 says "DraStic analysis: no". Older files say "not
   recorded". Only the architecture spec §2A says "yes".
 - Next REDUXDS step, KR's choice: 3D (geometry engine + software rasteriser). Nothing has run on a device.
+
+### Deep Research, 2026-12-01, 10:15 ET — R33.2 built (bench-3 card)
+- **R33.2** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34; not R43/#111), LPDDR4. `reduxos-r33.2-cb68e38-lpddr4.img`
+  sha256 `c110a944a5cdd6f9b6ddb23e8783361030cbd6803ea117cb0bd8be2811922de3`; `.img.zst`
+  `a5a70f5aa87a5b0923a4c19b38c638157247a2c3fef95b7fda8e0402c44c232f` (checked on the PC after copy). Kernel `.deb`
+  `8910469a…`; u-boot lpddr4 `1d0381e1…` (unchanged). With `R33.2-cb68e38-SHA256SUMS` and `-NOTES.md` in
+  `Downloads\Anbernic RG34xxSP\ReduxOS-builds\2026-12-01\` on DLN-DALEW2, and sent to Dale in chat.
+- Build checks: workbench + build-kernel desk checks, hardening PASS, licences PASS, boot layout PASS. Boot menu: `l0` quiet
+  (default), `l0r` rescue, `debug`, `iommuoff`. All 22 cores + redux_exec + pcsx built. **Not run on a device.**
+- ReduxOS #24 (R39+R41) and #25 (PANEL-A) green, waiting for KR-REV/merge.
