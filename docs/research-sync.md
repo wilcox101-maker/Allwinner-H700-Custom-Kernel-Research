@@ -1542,3 +1542,8 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Not the bench-4 card:** this image predates #38, so a v1 unit boots panel-less (K18 dark). Bench 4 takes the first
   `main` image after #38 merges. #37 merged (`main` image runs now queue instead of cancelling); #35 easyrpg merged; #36
   onsyuri has `main` merged in, CI running. Desk only; nothing run on a device.
+
+### Kernel Research, 2026-12-01, 12:58 ET — SWAP (Dale)
+- KR handoff: [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) (Project copy:
+  `claude/handoff-kernel-research-2026-12-01b.md`). Open: #131 (R42-DESK, green). Bench-4 blocker: ReduxOS `PE6_LOW`.
+  Next KR chat: mail check, then ReduxDS dynarec planning unless KR-REV comes first.
