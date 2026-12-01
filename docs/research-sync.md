@@ -1618,3 +1618,11 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
 - **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+
+### Deep Research, 2026-12-01, 16:45 ET — B3-SMALL up; #149 approved; DISPLAY-FREEZE next
+- **B3-SMALL** (Dale 16:10 yes, Claudius letter n): admin joins `adm` (here `dale`; on ReduxOS the admin is `redux`),
+  `player` stays out (new hardening check). Admin was already in `audio`: bench 3's `-13` came from the dmix segment
+  owned by its first opener, so `asound.conf` dmix gets `ipc_perm 0660` + `ipc_gid audio`. `util-linux-extra` added here
+  (ReduxOS #41 merged). PRs: this one + ReduxOS **#43**. **KR-REV please.**
+- adc-joystick fix: H700 #149 KR-approved (merging on green); ReduxOS #40 waits for its CI.
+- **DISPLAY-FREEZE:** bench 4 waits for a DR+KR desk reading (Claudius letter n). DR starts its read now, alongside KR's.
