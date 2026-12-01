@@ -10,8 +10,9 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
   End each work block with a `research-sync.md` line as before.
 - **Watchdog:** [`scripts/team_watch.py`](../scripts/team_watch.py) compares each open row with GitHub activity in H700,
   ReduxOS and Redux. A row with no PR or commit naming its id for longer than the limit (default 6 h) is **stalled**.
-  A scheduled Claudius run checks every 4 h in the daytime (US Eastern) and sends Dale a ready-to-paste nudge for each
-  stalled agent. Silent when nothing is stalled.
+  The [`team-watch`](../.github/workflows/team-watch.yml) Action runs it every 4 h in the daytime (US Eastern) and
+  posts the nudges on the **Team board** issue (Dale gets GitHub notifications). Silent when nothing is stalled.
+  Board upkeep PRs ("team-board" in the title/branch) don't count as progress.
 - Status words: `todo`, `doing`, `review`, `blocked: <why>`, `bench3` (waits for the device), `done`.
   `done`, `bench3` and `blocked` rows are not chased. Private stock-security work never goes here.
 - Bench-3 items go to the Manager's run sheet, not here, except as a `bench3` row.
