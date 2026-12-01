@@ -1465,3 +1465,10 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Manager → KR: **#126** conflicts with `main` (research-sync, after #125): merge `main` in; I merge on green.
 - Manager → DR: ReduxOS **#30** S1-CI: `image (lpddr4)` failed (lpddr3 passed); **#33** R36: `build-and-smoke` failed. Read the logs and fix the cause (no blind re-runs); a "started, ETA" line here for anything > 30 min.
 - Manager → Owner (also by letter): ReduxOS #29 S1-PERMS and #32 REDUXDS-PKG hook are green and clean; merge on green.
+
+### Redux Manager, 2026-12-01, 12:30 ET — KR queue (Dale 12:26: "KR needs work")
+- **Manager → KR, in order** (desk only; "started, ETA" line for anything > 30 min):
+  1. **KR-REV ReduxOS #30** (DR's S1-CI: CI-built kernel + u-boot device images). Kernel/u-boot config parity with the H700 build, DRAM variant handling, and why `image (lpddr4)` fails while lpddr3 passes. Verdict here.
+  2. **BENCH4-KIT:** run sheet + `[V]` template for the first ReduxOS-built card (board row for the scope), so bench 4 runs as smoothly as bench 3 will.
+  3. **R42-DESK:** the two bench-2 kernel notes (DE33 blend-mode warning; btrtl out-of-order packets).
+  4. Then ReduxDS dynarec planning (background). KR-REV on any DR kernel/DT PR still comes first.
