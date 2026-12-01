@@ -34,6 +34,22 @@
 	compatible = "anbernic,rg34xx-sp", "allwinner,sun50i-h700";
 
 	/*
+	 * R43: the board's external PCF8563 (rtc_ext, 0x51 on r_i2c) is the system clock, not the
+	 * SoC's internal RTC, which starts at 1970 on every boot (bench 1). Stock does the same: its
+	 * launcher saves and reads the time with hwclock on rtc1 (the PCF8563 there). Both aliases are
+	 * needed: rtc_device_get_id() gives an unaliased RTC the lowest free id, so the internal RTC,
+	 * which probes first, would otherwise take 0. RTC_HCTOSYS (rtc0) and /dev/rtc then use the
+	 * PCF8563. Its driver must be built in (config/rg34xxsp.config) to be there for hctosys.
+	 * If the PCF8563 lost power, the driver rejects its time (VL bit) and the clock-epoch floor
+	 * (R41) still applies. Desk only: whether the PCF8563 keeps time while the device is off is
+	 * bench 3 row B3-12.
+	 */
+	aliases {
+		rtc0 = &rtc_ext;
+		rtc1 = &rtc;
+	};
+
+	/*
 	 * Sticks. Stock: GPADC channel 0 behind a 4-way analog mux; mux select A0/A1 = PI1/PI2,
 	 * mux enable PI0 (stock amux-en-gpios <bank 8, pin 0>, driven high). Same wiring as the
 	 * upstream RG35XX-H tree. Axis order and signs below are UNVERIFIED: confirm with evtest
