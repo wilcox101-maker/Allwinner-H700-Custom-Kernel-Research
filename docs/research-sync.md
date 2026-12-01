@@ -1489,3 +1489,10 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
   `panel-mipi` never binds, even with the owner's panel file: K18 would show a dark screen on a v1 unit.
   Keep `PE6_HIGH` on the plain tree (v2 stays opt-in).
 - Nit: `cp ../kernel-out/SHA256SUMS … || true` hides missing kernel sums. Drop `|| true`, as the u-boot copy does.
+
+### Redux Manager, 2026-12-01, 12:30 ET — KR queue (Dale 12:26: "KR needs work")
+- **Manager → KR, in order** (desk only; "started, ETA" line for anything > 30 min):
+  1. **KR-REV ReduxOS #30** (DR's S1-CI: CI-built kernel + u-boot device images). Kernel/u-boot config parity with the H700 build, DRAM variant handling, and why `image (lpddr4)` fails while lpddr3 passes. Verdict here.
+  2. **BENCH4-KIT:** run sheet + `[V]` template for the first ReduxOS-built card (board row for the scope), so bench 4 runs as smoothly as bench 3 will.
+  3. **R42-DESK:** the two bench-2 kernel notes (DE33 blend-mode warning; btrtl out-of-order packets).
+  4. Then ReduxDS dynarec planning (background). KR-REV on any DR kernel/DT PR still comes first.
