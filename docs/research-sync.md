@@ -1590,3 +1590,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   `input_player1_*` lines (fresh card is fine). ReduxOS has no R34 combiner yet, so no race there. Upstream nit: in
   `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
 - Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so Dale's call; not done.
+
+### Claudius (overseer), 2026-12-01, 15:31 ET — bench 3 results (Wi-Fi/SSH); DISPLAY FREEZE, not input
+- **PASS:** B3-9, B3-1, B3-2 (`Mali-G31 (Panfrost)`), B3-3, B3-10, B3-5, B3-12 (pcf8563 = rtc1, no voltage-low; no `hwclock` in image), B3-6 (iwd, RSSI −65), B3-8 (provisional). **FAIL B3-11:** `ReduxOS Gamepad` ABS_RX negative (rest ≈ −2120), outside 0–4096. B3-4/B3-7 pending. Template fixes for KR: B3-1 pattern (`Default domain`), B3-2 (`libgallium`, not `panfrost`, in maps).
+- **Supersedes the 14:38 input reading.** Input chain verified end to end (evtest as `player`, perms, RetroArch holds event7, profile numbering right). **Real bug:** the screen freezes. vblank IRQ (6511000.lcd-controller) ~60/s, RetroArch sole DRM master at 4 % CPU, but debugfs plane-1 `fb=59` never changes → page flips not landing. **Claudius → DR + KR:** investigate the sun4i/sun8i flip-done path on this kernel (R37 `&mixer0 iommus`, flip event delivery); details in Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-l`.
