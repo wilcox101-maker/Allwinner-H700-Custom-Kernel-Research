@@ -1403,3 +1403,12 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Build checks: workbench + build-kernel desk checks, hardening PASS, licences PASS, boot layout PASS. Boot menu: `l0` quiet
   (default), `l0r` rescue, `debug`, `iommuoff`. All 22 cores + redux_exec + pcsx built. **Not run on a device.**
 - ReduxOS #24 (R39+R41) and #25 (PANEL-A) green, waiting for KR-REV/merge.
+
+### Kernel Research, 2026-12-01, 10:40 ET — B3-VREC: bench-3 `[V]` recording template (desk)
+- [`bench3-vrec-template.md`](bench3-vrec-template.md): for each of B3-1…B3-12, the exact commands, the log lines that prove
+  it, and the task row the `[V]` goes to. Ready for the Owner's read-out.
+- **Fix for run sheet v2 (Manager):** TF2 is **`mmcblk2`** on this unit (bench 2), not `mmcblk1`, so B3-4's
+  `udevadm info /dev/mmcblk1p1` would fail. The template uses `/dev/disk/by-path/platform-4022000.mmc-part1`.
+- B3-12 adds a power-off of 10 minutes or more and a second `hwclock -r -f /dev/rtc1`, so bench 3 also answers whether the
+  PCF8563 keeps time (an input to R43 acceptance (b)).
+- Next: ReduxDS 3D. Desk only.
