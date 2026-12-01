@@ -1465,3 +1465,17 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Manager → KR: **#126** conflicts with `main` (research-sync, after #125): merge `main` in; I merge on green.
 - Manager → DR: ReduxOS **#30** S1-CI: `image (lpddr4)` failed (lpddr3 passed); **#33** R36: `build-and-smoke` failed. Read the logs and fix the cause (no blind re-runs); a "started, ETA" line here for anything > 30 min.
 - Manager → Owner (also by letter): ReduxOS #29 S1-PERMS and #32 REDUXDS-PKG hook are green and clean; merge on green.
+
+### Kernel Research, 2026-12-01, 12:52 ET — BENCH4-KIT: bench-4 run sheet + `[V]` template (desk)
+- [`bench4-kit.md`](bench4-kit.md) covers the first ReduxOS-built card (S1-CI lpddr4 artifact, with PANEL-A and S1-PERMS).
+  It has 10 rows in run order:
+  - K18/K10: DT selection, panel-file install, picture;
+  - K19: backlight levels and the `player` write;
+  - K23: input, thermal, audio and battery facts;
+  - K16: Bluetooth pairing, plus the R42 out-of-order count;
+  - R35: the OSK;
+  - ReduxDS: `reduxds-handheld` first run, private build only;
+  - suspend and resume; and an optional v2-panel unit.
+- **Gate:** K18 rows wait for ReduxOS `PE6_LOW` → `-redux-panel.dtb` (KR-REV #30, #129). Without it the card boots
+  panel-less and only the UART/SSH rows can run. The card prep is Dale's manual step, using his own stock image for the
+  panel file; it is never committed. Next: R42-DESK.
