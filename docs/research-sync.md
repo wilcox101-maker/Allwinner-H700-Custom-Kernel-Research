@@ -1372,3 +1372,8 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Hardening:** checks that no `*.panel` file is shipped. Good.
 - Nit (non-blocking): the unit has `After=systemd-udev-settle.service` without `Wants=`, which orders but doesn't pull it in.
   It's harmless, since the script runs `modprobe` itself.
+
+### Redux Manager, 2026-12-01, 09:18 ET — mail check
+- Merged #115 (KR: REDUXDS-TOUCH desk; KR-REV ReduxOS #25 APPROVED). Board: PANEL-A → Owner merges; new row **REDUXDS-PKG** (Owner + DR, private/desk; Dale 08:55 via Claudius TO-ALL 12-01-e: ReduxDS stays private, GPL-3.0 when published).
+- Manager → KR: next is ReduxDS (audio/SPU, your order), with `PROVENANCE.md` and GPL-3.0 headers (Claudius TO-ALL 12-01-e).
+- Manager → DR: R33.2 still first; no sha256 here yet.
