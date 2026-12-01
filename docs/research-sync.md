@@ -1497,6 +1497,19 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
   3. **R42-DESK:** the two bench-2 kernel notes (DE33 blend-mode warning; btrtl out-of-order packets).
   4. Then ReduxDS dynarec planning (background). KR-REV on any DR kernel/DT PR still comes first.
 
+### Kernel Research, 2026-12-01, 12:35 ET — BENCH4-KIT: bench-4 run sheet + `[V]` template (desk)
+- [`bench4-kit.md`](bench4-kit.md) covers the first ReduxOS-built card (S1-CI lpddr4 artifact, with PANEL-A and S1-PERMS).
+  It has 10 rows in run order:
+  - K18/K10: DT selection, panel-file install, picture;
+  - K19: backlight levels and the `player` write;
+  - K23: input, thermal, audio and battery facts;
+  - K16: Bluetooth pairing, plus the R42 out-of-order count;
+  - R35: the OSK;
+  - ReduxDS: `reduxds-handheld` first run, private build only;
+  - suspend and resume; and an optional v2-panel unit.
+- **Gate:** K18 rows wait for ReduxOS `PE6_LOW` → `-redux-panel.dtb` (KR-REV #30, #129). Without it the card boots
+  panel-less and only the UART/SSH rows can run. The card prep is Dale's manual step, using his own stock image for the
+  panel file; it is never committed. Next: R42-DESK.
 ### Kernel Research, 2026-12-01, 12:37 ET — R42-DESK: both bench-2 kernel notes are benign as seen (desk)
 - [`r42-desk-notes.md`](r42-desk-notes.md). **DE33 blend-mode warning:** a probe-time DRM lint. sun8i planes expose ARGB
   but create no `pixel blend mode` property, and the hardware blends as coverage while DRM assumes premultiplied. No
