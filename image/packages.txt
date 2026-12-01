@@ -35,8 +35,9 @@ rsync
 
 fdisk
 zstd
-# Game storage cards (exFAT, kernel support from R17)
+# Game storage cards (exFAT, kernel support from R17); dosfstools for the FAT32 games-card check (R39)
 exfatprogs
+dosfstools
 # GPU, GL only (R6): never mesa-vulkan-drivers
 libegl1
 libgles2

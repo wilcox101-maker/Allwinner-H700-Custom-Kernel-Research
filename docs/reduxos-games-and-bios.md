@@ -12,8 +12,8 @@ on hardware.
   bios/            RetroArch "system" directory — drop BIOS files here (flat, exact filenames)
   saves/  states/  created on demand by RetroArch
 ```
-`/roms` is on the root card by default; mount a dedicated games microSD at `/roms` to use the big
-card instead. RetroArch is pre-pointed at it (`rgui_browser_directory=/roms`,
+`/roms` is the games card in TF2, stock layout mapped (R39, [`reduxos-games-card.md`](reduxos-games-card.md)); with no
+card it is the empty tree on the root card, read-only. RetroArch is pre-pointed at it (`rgui_browser_directory=/roms`,
 `system_directory=/roms/bios`).
 
 ## The two data files (in `/usr/share/reduxos/`)
