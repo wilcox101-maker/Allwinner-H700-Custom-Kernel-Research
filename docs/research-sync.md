@@ -1611,3 +1611,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   matches `libgallium`, B3-7 runs as `player`.
 - **DISPLAY-FREEZE (KR, started, ETA ~17:00 ET):** desk read of the sun4i/sun8i commit → flip-done → vblank-event path on
   the ReduxOS kernel (7.4-rc2 + DE33 patches), including R37's `&mixer0` IOMMU change. Finding and a device data list follow here.
+
+### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
+- **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
+- Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
