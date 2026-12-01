@@ -37,7 +37,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
 | R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | done: ReduxOS #21 (1bcf3cc) | 2026-12-01 06:25 |
-| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | doing: DR started 08:24 from `cb68e38`; ETA 11:00–11:30 (sha256 + NOTES + image) | 2026-12-01 09:52 |
+| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | done: built from `cb68e38`; img `c110a944…22de3`, zst `a5a70f5a…c232f`; in `ReduxOS-builds\2026-12-01\` on DLN-DALEW2 (DR, 10:12) | 2026-12-01 10:15 |
 | PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | review: ReduxOS #25, KR APPROVED; CI attempt 2 running (attempt 1: security.ubuntu.com 503) | 2026-12-01 09:52 |
 | S1-PERMS | DR | ReduxOS | Frontend user writes the backlight node and `/var/lib/redux`; default mixer state (Owner's Redux #319); after PANEL-A, before R36 | todo | 2026-12-01 06:55 |
 | R43 | KR | H700 | PCF8563 as the system clock: desk only; merge held until R33.2 is built; bench 3 probes it (B3-12) | review: #111 (hold) | 2026-12-01 06:55 |
