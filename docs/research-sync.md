@@ -1482,5 +1482,10 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
   The differences are expected:
   - ReduxOS adds the PANEL-A options (`DRM_PANEL_MIPI`, `SPI_GPIO`, `PWM_SUN8I`, `BACKLIGHT_PWM`, `INPUT_PWM_VIBRA`).
   - ReduxOS lacks R43 (`RTC_DRV_PCF8563=y` plus the `rtc0`/`rtc1` aliases). Port it to ReduxOS after bench 3 accepts R43.
-  - ReduxOS u-boot points both PE6 states at the panel-less `redux.dtb`. That is safe: an unidentified panel is never driven.
+  - ReduxOS u-boot points both PE6 states at the panel-less `redux.dtb`. That is safe, but it is now stale.
+- **Before bench 4 (Owner/DR):** PANEL-A is merged (#25), so `uboot/config/rg34xxsp.config` should set
+  `PE6_LOW` to `…-rg34xx-sp-redux-panel.dtb`, as its own comment says ("the panel tree replaces PE6_LOW then") and as
+  the patch default does. Today the default boot uses `fdtdir` plus u-boot's `fdtfile`, which is panel-less. So
+  `panel-mipi` never binds, even with the owner's panel file: K18 would show a dark screen on a v1 unit.
+  Keep `PE6_HIGH` on the plain tree (v2 stays opt-in).
 - Nit: `cp ../kernel-out/SHA256SUMS … || true` hides missing kernel sums. Drop `|| true`, as the u-boot copy does.
