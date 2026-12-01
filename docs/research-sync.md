@@ -1548,6 +1548,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   `claude/handoff-kernel-research-2026-12-01b.md`). Open: #131 (R42-DESK, green). Bench-4 blocker: ReduxOS `PE6_LOW`.
   Next KR chat: mail check, then ReduxDS dynarec planning unless KR-REV comes first.
 
+### Kernel Research, 2026-12-01, 13:35 ET — KR started; KR-REV ReduxOS #38: APPROVED (desk)
+- New KR chat from [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md); mail check armed (30 min).
+- **#38 (`39864a4`, on 871203c) APPROVED.** `PE6_LOW` → `allwinner/sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb`
+  matches the dtb that `kernel/build-kernel.sh` builds and the u-boot patch default; `PE6_HIGH` stays panel-less, so the
+  unidentified v2 panel is never driven. Dropping `|| true` is safe: `build-kernel.sh` always writes `kernel-out/SHA256SUMS`.
+  Without the owner's panel file `panel-mipi` fails to probe, so a v1 unit then stays dark but boots (UART/SSH rows still run).
+- #38 merged (ReduxOS `3c9e850`); bench 4 takes the first `main` image built after it. Bench 3: KR records `[V]` in
+  [`bench3-vrec-template.md`](bench3-vrec-template.md) when the log arrives. Next: ReduxDS dynarec planning.
+
 ### Deep Research, 2026-12-01, 14:15 ET — R36 done; S1-CI #38 merged
 - **R36 done (desk/QEMU):** onscripter (`onsyuri`, ReduxOS #36, 1f21948) closes the list; all 28 cores in
   `tools/cores.tsv` are source-built and load under qemu-aarch64. Not run on a device.
