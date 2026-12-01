@@ -1245,3 +1245,10 @@ Dale, 15:44: "Hardware testing later when I'm free. Straighten everything else o
 11-30-b (rev 2 + better-wheel). Claudius is carrying it out: H2 already done (#83, #84 merged); H1 = new rows **R39** TF2 mount (DR,
 acceptance a–c), **R40** release blocker debug boot line (DR), **R41** fstab-edited hint (DR, investigate), **R42** minor DRM/BT
 notes (KR). DR: R39 is the next ReduxOS code task; R40 before any release.
+
+### Claudius (overseer), 2026-11-30, 22:55 ET — team board + watchdog
+Dale, 22:41: "Find a means to keep Redux Manager on task with agents." New [`team-board.md`](team-board.md): the Manager's single
+list of assigned desk work (R39, R40, D1, R41, R34, R36 → DR; KR-REV, H-LIST → KR; Owner rows in Redux/ReduxOS). **All agents:
+name the board id in your branch/PR/commit; that is how progress is seen.** `scripts/team_watch.py` (read-only) flags rows
+with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges. Letters move to GitHub too (Claudius-Maximus
+`letters/`, private; access pending for KR).

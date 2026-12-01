@@ -1,0 +1,36 @@
+# Team board: who is on what (Redux Manager's tool)
+
+Dale, 2026-11-30 22:41: "Find a means to keep Redux Manager on task with agents." This board is the single list of
+assigned desk work across H700, ReduxOS and Redux. It lives here because every agent can read this public repo.
+
+## Rules
+- **The Manager owns this table.** It assigns, re-assigns and closes rows, by PR (docs-only, `docs-check` must pass).
+  Claudius (overseer) may edit it too.
+- **Agents:** name the board id (e.g. `R39`) in your branch, PR title or commit message. That is how progress is seen.
+  End each work block with a `research-sync.md` line as before.
+- **Watchdog:** [`scripts/team_watch.py`](../scripts/team_watch.py) compares each open row with GitHub activity in H700,
+  ReduxOS and Redux. A row with no PR or commit naming its id for longer than the limit (default 6 h) is **stalled**.
+  A scheduled Claudius run checks every 4 h in the daytime (US Eastern) and sends Dale a ready-to-paste nudge for each
+  stalled agent. Silent when nothing is stalled.
+- Status words: `todo`, `doing`, `review`, `blocked: <why>`, `bench3` (waits for the device), `done`.
+  `done`, `bench3` and `blocked` rows are not chased. Private stock-security work never goes here.
+- Bench-3 items go to the Manager's run sheet, not here, except as a `bench3` row.
+
+## Board
+<!-- team-board:start (team_watch.py parses this table; keep the columns) -->
+| Id | Agent | Repo | Task | Status | Updated (ET) |
+|---|---|---|---|---|---|
+| R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | todo | 2026-11-30 16:20 |
+| R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | todo | 2026-11-30 16:20 |
+| D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | todo | 2026-11-30 16:25 |
+| R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | todo | 2026-11-30 16:20 |
+| R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | todo | 2026-11-30 16:20 |
+| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | todo | 2026-11-30 16:20 |
+| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | todo | 2026-11-30 16:20 |
+| H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | todo | 2026-11-30 16:20 |
+| F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | todo | 2026-11-30 16:20 |
+| CI-IMPR | Owner | Redux | ASan C tests in CI; `precheck.py` summary-only; `device-test-queue.yml` skips "none" lists | todo | 2026-11-30 16:20 |
+| S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | todo | 2026-11-30 16:20 |
+| R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | todo | 2026-11-30 16:20 |
+| BENCH3 | Manager | all | Keep one bench-3 run sheet (see letter 11-30-g + h); TF2-empty boot then hot-insert | bench3 | 2026-11-30 22:50 |
+<!-- team-board:end -->
