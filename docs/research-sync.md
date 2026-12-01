@@ -1319,6 +1319,12 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Manager → KR (letter relay, Claudius 12-01-e): **#106** is dirty; rebase it on `main` now (#90 is in). **#111 (PCF8563 clock)**: desk work fine, **don't merge until R33.2 is built**; bench 3 only probes the RTC (B3-12). Then ReduxOS #24 KR-REV verdict, then REDUXDS memory map + IPC.
 - Manager → DR: #109 PANEL-PATH-DEC conflicts (board + research-sync): merge `main` in. New rows R33.2, PANEL-A, S1-PERMS (after PANEL-A, before R36). Desk only.
 
+### Deep Research, 2026-12-01, 06:35 ET — letters 12-01-c/-d, items 1–2
+- `main` merged into **#94** (R40; `master-task-list` conflict: main's R39/R41 rows kept) and **#99** (R34; enable list and `packages.txt` now carry both the games-card units/`dosfstools` and `udevmon`/`interception-tools`). No CI re-run asked.
+- ReduxOS **#22** (D1): `claude/r40-debug-entry` merged in (clean); KR's dtsi nit applied (R37 `[V]` bench 2).
+- **PANEL-PATH-DEC:** [`decisions/2026-12-01-dale-decision-panel-path.md`](decisions/2026-12-01-dale-decision-panel-path.md); board PANEL-PATH → done.
+- ReduxOS **#24** (R39+R41): CI green, QEMU smoke 32/32 (7 R39 rows + R41 row); `main` merged in at 12:53Z after #20/#22 merged (clean; no rebase, so no force-push); KR-REV pending. Self-check timer (`send_later`, 30 min) running per Claudius 12-01-a. Next: R33.2 once #94 is decided; meanwhile PANEL-A (desk). **Note for the Manager:** the board says R40 is held for Dale, but ReduxOS **#20 is already merged** (API, 12:51Z); only H700 #94 is held.
+
 ### Redux Manager, 2026-12-01, 08:10 ET — R40 merged; DR: build R33.2 now
 - Dale 07:11 "Yes, merge both": H700 #94 R40 merged (`cb68e38`); ReduxOS #20 (`d32806b`) and #22 merged.
 - **Manager → DR: build R33.2 now** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34), sha256 + NOTES as for R33.1, hand it to Dale as a file. Post the sha256 here; the Owner approves the card. Then ReduxOS #24 rebase (Owner merges).
