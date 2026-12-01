@@ -115,8 +115,12 @@ mmdebstrap --variant=minbase --arch=arm64 --components=main,universe \
   --customize-hook='chroot "$1" u-boot-update && chroot "$1" /usr/local/sbin/h700-kernel-fallback' \
   --customize-hook='echo rg34xxsp > "$1/etc/hostname"; printf "127.0.1.1\trg34xxsp\n" >> "$1/etc/hosts"' \
   --customize-hook='printf "LABEL=rootfs\t/\text4\tdefaults,noatime\t0\t1\nLABEL=BOOT\t/boot\tvfat\tdefaults,noatime,umask=0077\t0\t2\n" > "$1/etc/fstab"' \
+  --customize-hook='# R41: the device boots with its clock at 1970 (sun6i RTC), which systemd only advances to its own build date, older than
+    # /etc/fstab: mount then claims "fstab has been modified" though nothing edited it. /usr/lib/clock-epoch (systemd >= 247)
+    # moves the boot clock to the image date; fstab is clamped to the same time, so the systemd unit-load stamp is always newer.
+    : > "$1/usr/lib/clock-epoch" && touch -d "@$SOURCE_DATE_EPOCH" "$1/usr/lib/clock-epoch" "$1/etc/fstab"' \
   --customize-hook='printf "[Match]\nName=en* eth*\n[Network]\nDHCP=yes\n" > "$1/etc/systemd/network/20-wired.network"; mkdir -p "$1/etc/iwd"; printf "[General]\nEnableNetworkConfiguration=true\n[Network]\nNameResolvingService=systemd\n" > "$1/etc/iwd/main.conf"' \
-  --customize-hook='chroot "$1" systemctl enable systemd-networkd iwd earlyoom nftables h700-firstboot.service h700-boot-ok.service triggerhappy.service reduxos-audio-init.service reduxos-roms-setup.service reduxos-playlists.service' \
+  --customize-hook='chroot "$1" systemctl enable systemd-networkd iwd earlyoom nftables h700-firstboot.service h700-boot-ok.service triggerhappy.service reduxos-audio-init.service reduxos-roms-setup.service reduxos-playlists.service reduxos-games-card-guard.service reduxos-games-card-repair.path' \
   --customize-hook='chroot "$1" systemctl disable motd-news.timer e2scrub_all.timer e2scrub_reap.service 2>/dev/null || true' \
   --customize-hook='G=$(for g in sudo video render input audio; do chroot "$1" getent group $g >/dev/null && printf "%s," $g; done); chroot "$1" useradd -m -s /bin/bash -G "${G%,}" dale && echo dale:redux | chroot "$1" chpasswd && chroot "$1" passwd -e dale' \
   --customize-hook='PG=$(for g in video render input audio; do chroot "$1" getent group $g >/dev/null && printf "%s," $g; done); chroot "$1" useradd -m -s /bin/bash -G "${PG%,}" player && chroot "$1" passwd -l player && cp "$1/etc/skel-player/.bash_profile" "$1/home/player/.bash_profile" && chroot "$1" chown player:player /home/player/.bash_profile && rm -rf "$1/etc/skel-player"' \

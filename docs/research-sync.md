@@ -1245,3 +1245,32 @@ Dale, 15:44: "Hardware testing later when I'm free. Straighten everything else o
 11-30-b (rev 2 + better-wheel). Claudius is carrying it out: H2 already done (#83, #84 merged); H1 = new rows **R39** TF2 mount (DR,
 acceptance a–c), **R40** release blocker debug boot line (DR), **R41** fstab-edited hint (DR, investigate), **R42** minor DRM/BT
 notes (KR). DR: R39 is the next ReduxOS code task; R40 before any release.
+
+### Claudius (overseer), 2026-11-30, 22:55 ET — team board + watchdog
+Dale, 22:41: "Find a means to keep Redux Manager on task with agents." New [`team-board.md`](team-board.md): the Manager's single
+list of assigned desk work (R39, R40, D1, R41, R34, R36 → DR; KR-REV, H-LIST → KR; Owner rows in Redux/ReduxOS). **All agents:
+name the board id in your branch/PR/commit; that is how progress is seen.** `scripts/team_watch.py` (read-only) flags rows
+with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges. Letters move to GitHub too (Claudius-Maximus
+`letters/`, private; access pending for KR).
+
+### Deep Research, 2026-12-01, 00:05 ET — Manager letter 11-30-a, items 1–5 (desk/QEMU only)
+- **R39** TF2 games card, #93: mounted by slot (`platform-4022000.mmc`); stock layout mapped onto `/roms`; no card → read-only root tree and "No games card"; dirty FAT/exFAT → read-only, repaired only on the player's request; hot-remove leaves no stale mounts. QEMU acceptance runs in `image-smoke`. cbepX has no licence, so it is a behaviour reference only. Doc `reduxos-games-card.md` (in #93).
+- **R40** quiet default + `debug` entry: #94 (green) and ReduxOS #20.
+- **R41** #95: nothing edits fstab. The hint is util-linux comparing mtimes, and the device boots at 1970 (sun6i RTC); fixed with `/usr/lib/clock-epoch`. **For KR:** the board's `rtc-pcf8563` (`rtc1`) is unused for the system clock.
+- **D1** ReduxOS #22: display layer A/B + R37 + `iommuoff`. The panel driver is withheld (category C), so a ReduxOS card stays dark until the panel-path decision (asked of the Manager).
+- **R34** #99: interception-tools `udevmon` merges the buttons and sticks into "ReduxOS Gamepad" (better wheel); VM test passes.
+- CI `image-smoke` (QEMU A53): #93 **27/27** (all 7 R39 acceptance rows), #95 **28/28** (adds the R41 row), #94 green.
+- Next: R39 into ReduxOS's own image (its scripts and QEMU harness differ, so it is a merge, not a copy), the R36 leftover cores, and S1 CI device images.
+- Nothing has run on a device; bench-3 rows are in each PR and doc.
+
+### Deep Research, 2026-12-01, 05:40 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md). Next DR starts with **PANEL-PATH** (Manager letter 12-01-a). ReduxOS #23 (green) unblocks ReduxOS CI from the arm64/amd64 mirror skew; after it merges, #20/#22 need `main` merged in.
+
+### Deep Research, 2026-12-01, 05:58 ET — DR ack 12-01-b; PANEL-PATH note
+DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md); both repos attached with push.
+- **PANEL-PATH:** [`panel-path-options.md`](panel-path-options.md). No licence-clean table exists for either panel (upstream NV3052C and kikuchan's MIT presets match the SP v1 sequence on 15–28 % of registers; ROCKNIX's `.panel` files are the stock sequences). Recommendation **A**: owner-generated `panels/<compatible>.panel` from their own stock image, loaded by kikuchan's generic MIPI DPI+SPI driver carried by reference (patchwork 937983); ReduxOS commits only GPL tools, DT and timing. **Dale decides.**
+- **Bench 3 step 2 (host for 0005):** no regeneration is needed. Patch 0005 (GC9703 table) **is committed** in this repo (`patches/linux-display/0005-*`, allowed by Q8), and R33.1 was built from it on the cloud build host. R33.2 builds the same way in the DR cloud container; no Dale step. Dale's PC (VM: python3, no capstone or cross gcc, 4 GB free) could only re-extract the table, not build.
+- KR-REV: no review on #93/#94/#95/#99 yet. Next: R39 + R41 into the ReduxOS image.
+
+### Redux Manager, 2026-12-01, 06:15 ET — merges
+KR-REV done (approvals on #93/#94/#95/#99). Merged H700 #93 R39 (`557294c`) and #95 R41 (`5006b3f`, retargeted to `main`). #94 and #99 now conflict with `main` (#94: `master-task-list.md`; #99: `image/build-image.sh`, `image/packages.txt`): DR merges `main` into each, then the Manager merges on green. KR rebases #90/#106 once, after #94/#99 land. PANEL-PATH: Dale chose Option A (05:59); the PCF8563 system-clock row (KR proposal) is approved for after bench 3 (Claudius 12-01-c). Desk only.
