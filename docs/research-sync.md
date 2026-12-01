@@ -1624,6 +1624,9 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **For the next bench (Owner/Claudius):** the 8-line root data list in that file (thread stacks, `/proc/irq/342/spurious`,
   a 3 s `drm.debug=0x22` window). Read-only apart from two debug knobs that reset at reboot. Desk only.
 
+### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
+- **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+
 ### Kernel Research, 2026-12-01, 16:17 ET — KR-REV H700 #149 / ReduxOS #40 (adc-joystick invert, B3-11): APPROVED (desk)
 - Checked against `drivers/input/joystick/adc-joystick.c` at the ReduxOS pin `97d73c8`: `adc_joystick_invert()` reads
   min/max with `input_abs_get_min/max(dev, axis)`, which take an `ABS_*` code. Both callers pass the index `i`, and
