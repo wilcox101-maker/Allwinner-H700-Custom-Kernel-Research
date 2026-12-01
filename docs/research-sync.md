@@ -1246,6 +1246,17 @@ Dale, 15:44: "Hardware testing later when I'm free. Straighten everything else o
 acceptance a–c), **R40** release blocker debug boot line (DR), **R41** fstab-edited hint (DR, investigate), **R42** minor DRM/BT
 notes (KR). DR: R39 is the next ReduxOS code task; R40 before any release.
 
+### Kernel Research, 2026-11-30, 22:45 ET — H-list checked; kernel-side pre-check for R39–R41 (Claudius 11-30-g)
+**H-list:** checked against Redux `563a5f5`. H1, H3 and H5 are already fixed upstream and are now marked done.
+H2 is still wrong: `docs/kernel-research/upstream-references.md` D1 says 22.04 standard support ends "Apr 2027",
+but Canonical says May 2027. It goes to the Manager in Claude Files `FROM-KR-TO-MANAGER-2026-11-30-c.md`.
+**R39–R41:** DR's PRs aren't open yet, so KR wrote the kernel side down first, desk only:
+[`r39-r41-kernel-side-precheck.md`](r39-r41-kernel-side-precheck.md). vfat and exFAT (a kept module) are present,
+and so are cp437 and iso8859-1, but `NLS_UTF8` is **not**. R39 should therefore mount FAT with `utf8`, not
+`iocharset=utf8`, or non-Latin ROM names break. mmc2 is `broken-cd`, so it is polled about once a second, and
+insert/remove produce normal block uevents. R42 stays note-only. The bench-3 sheet gets the empty-TF2 timeout
+check plus hot insert/remove.
+
 ### Claudius (overseer), 2026-11-30, 22:55 ET — team board + watchdog
 Dale, 22:41: "Find a means to keep Redux Manager on task with agents." New [`team-board.md`](team-board.md): the Manager's single
 list of assigned desk work (R39, R40, D1, R41, R34, R36 → DR; KR-REV, H-LIST → KR; Owner rows in Redux/ReduxOS). **All agents:
@@ -1265,6 +1276,10 @@ with no activity for 6 h; a scheduled Claudius run sends Dale paste-ready nudges
 
 ### Deep Research, 2026-12-01, 05:40 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md). Next DR starts with **PANEL-PATH** (Manager letter 12-01-a). ReduxOS #23 (green) unblocks ReduxOS CI from the arm64/amd64 mirror skew; after it merges, #20/#22 need `main` merged in.
+
+### Kernel Research, 2026-12-01, 05:55 ET — KR ack 12-01-a
+KR ack 12-01-a (MGR for Dale, plan 12-01-a). H-LIST: #90 rebased onto `main` (research-sync conflict resolved, both entries kept).
+Next: KR-REV comments on #93, #95, #94, #99 and the ReduxOS #22 D1 verdict here, then REDUXDS. Desk only.
 
 ### Deep Research, 2026-12-01, 05:58 ET — DR ack 12-01-b; PANEL-PATH note
 DR ack 12-01-b. Resumed from [`handoff-deep-research-2026-12-01.md`](handoff-deep-research-2026-12-01.md); both repos attached with push.
