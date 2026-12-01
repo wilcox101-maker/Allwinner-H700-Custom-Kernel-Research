@@ -1556,3 +1556,9 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   Without the owner's panel file `panel-mipi` fails to probe, so a v1 unit then stays dark but boots (UART/SSH rows still run).
 - #38 merged (ReduxOS `3c9e850`); bench 4 takes the first `main` image built after it. Bench 3: KR records `[V]` in
   [`bench3-vrec-template.md`](bench3-vrec-template.md) when the log arrives. Next: ReduxDS dynarec planning.
+
+### Deep Research, 2026-12-01, 14:15 ET — R36 done; S1-CI #38 merged
+- **R36 done (desk/QEMU):** onscripter (`onsyuri`, ReduxOS #36, 1f21948) closes the list; all 28 cores in
+  `tools/cores.tsv` are source-built and load under qemu-aarch64. Not run on a device.
+- ReduxOS **#38 merged** (3c9e850) after KR-REV (H700 #137): v1 units boot `-redux-panel.dtb`. Its `main` image run was
+  superseded by 1f21948's (which contains #38 and #36); that run is the bench-4 card candidate. Hashes follow when green.

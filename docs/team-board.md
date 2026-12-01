@@ -26,7 +26,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | done: ReduxOS #22 | 2026-12-01 08:10 |
 | R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | done: H700 #95 (5006b3f) | 2026-12-01 06:15 |
 | R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | done: H700 #99 (0abeff6) | 2026-12-01 06:55 |
-| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | doing: ReduxOS #33 (hatarib, yabasanshiro, freej2me) and #35 easyrpg (86674a6) merged; #36 onsyuri CI running | 2026-12-01 13:35 |
+| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | done: ReduxOS #33, #35, #36 (1f21948) merged; every core loads under qemu-aarch64; not run on a device | 2026-12-01 14:15 |
 | S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | doing: ReduxOS #30, #37 merged; first CI image green (run 46707168130, lpddr4, pre-#38, panel-less); #38 `PE6_LOW` → panel tree (KR-REV APPROVED) CI running | 2026-12-01 13:35 |
 | PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | done: Dale chose Option A 05:59; decision note H700 #109 (DR) | 2026-12-01 06:55 |
 | KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | doing: ReduxOS #38 APPROVED (H700 #137); #30 done | 2026-12-01 13:35 |
