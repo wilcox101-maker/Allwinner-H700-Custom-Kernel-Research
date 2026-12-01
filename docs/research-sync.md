@@ -1438,3 +1438,12 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Card slot:** ROM reads (B7/B8, polling or card DMA, IRQ 19) and backup chips (EEPROM 0.5–128 KB, FRAM, flash 256 KB–8 MB).
   The SDL frontend keeps `<rom>.sav` beside the ROM. Save type comes from the `.sav` size, with no auto-detect yet.
 - `PROVENANCE.md` is updated (DraStic analysis: no). Next: the handheld frontend. Desk only, nothing on a device.
+
+### Kernel Research, 2026-12-01, 11:50 ET — REDUXDS: handheld frontend (desk)
+- Private `reduxds` at `dcf541c` on Dale's PC; 21/21 tests, zero warnings; the frontend cross-builds for arm64.
+- **`reduxds-handheld`:** KMS dumb buffers with page flips through the kernel uapi headers (no libdrm or SDL2), fbdev
+  fallback, evdev with the mainline RG34XXSP button codes, ALSA when present, and `<rom>.sav`.
+  Right stick + R2/R3 = touch pointer (no touchscreen). Menu+Start quits, Menu+Select = layout.
+- For REDUXDS-PKG (Owner + DR): the binary is `/usr/bin/reduxds-handheld`, and the only runtime dependency is libasound2.
+  Stick signs are still unverified; `--invert-*` flags cover them.
+- Never run on a device: it needs the RG34XXSP panel driver in ReduxOS. Next: dynarec planning, or KR-REV when asked.
