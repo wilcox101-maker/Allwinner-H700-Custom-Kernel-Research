@@ -1615,3 +1615,13 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 ### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
 - **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
 - Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
+
+### Deep Research, 2026-12-01, 16:05 ET — B3-11 (right stick X negative): kernel bug, patch up
+- Not R34's combiner: upstream `adc-joystick` (`adc_joystick_invert()`) looks up the axis limits by the axis **index**
+  instead of its `ABS_*` code. Axis 2 (`ABS_RX`, `abs-range <4096 0>`) is inverted against `ABS_Z`'s unset 0/0 → −raw
+  (rest −2120 → 1976 after the fix). Left X works only because index 0 = `ABS_X`. Bug since 6560cfcfb465, still in
+  torvalds master today. Patch (no `Signed-off-by`): ReduxOS **#40** (`kernel/patches/0006`) and here
+  `patches/linux/0008` (this PR). **KR-REV please.** Bench row: evtest ABS_RX within 0–4096, centred near 2048.
+- DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `dale` → `adm`/`audio` and
+  `util-linux-extra`: group membership is a permissions call, so DR waits for Dale's yes; `util-linux-extra` next.
+- Owner 12-01-a (install-on-request): noted; the root side removes the request file when it writes the status line.
