@@ -1510,3 +1510,6 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Gate:** K18 rows wait for ReduxOS `PE6_LOW` → `-redux-panel.dtb` (KR-REV #30, #129). Without it the card boots
   panel-less and only the UART/SSH rows can run. The card prep is Dale's manual step, using his own stock image for the
   panel file; it is never committed. Next: R42-DESK.
+
+### Deep Research, 2026-12-01, 13:00 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md). R36 in progress: ReduxOS #35 (easyrpg), #36 (onsyuri, OnscripterYuri) and #37 (S1-CI: `device-image` on `main` no longer cancelled) are open with CI running; the first CI image (`main` 871203c) is still building. Next DR lands those, posts the image hashes here, then takes KR's S1-CI notes (`PE6_LOW` → panel dtb, drop `|| true`).
