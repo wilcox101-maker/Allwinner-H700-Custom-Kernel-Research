@@ -21,7 +21,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 <!-- team-board:start (team_watch.py parses this table; keep the columns) -->
 | Id | Agent | Repo | Task | Status | Updated (ET) |
 |---|---|---|---|---|---|
-| R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | done: H700 #93 (557294c); ReduxOS #24 approved, Owner merges | 2026-12-01 08:10 |
+| R39 | DR | H700 + ReduxOS | TF2 games-card mount; acceptance (a)–(c) on desk/QEMU with loop vfat + exFAT images | done: H700 #93, ReduxOS #24 | 2026-12-01 09:52 |
 | R40 | DR | H700 + ReduxOS | Release boot entry (`quiet`, no `earlycon`, default loglevel) + separate debug entry | done: H700 #94 (cb68e38), ReduxOS #20 (d32806b); Dale "Yes, merge both" 07:11 | 2026-12-01 08:10 |
 | D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | done: ReduxOS #22 | 2026-12-01 08:10 |
 | R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | done: H700 #95 (5006b3f) | 2026-12-01 06:15 |
@@ -37,11 +37,12 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
 | R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | done: ReduxOS #21 (1bcf3cc) | 2026-12-01 06:25 |
-| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | doing: DR building from `main` (Claudius letter DR 12-01-a, 08:18) | 2026-12-01 08:45 |
-| PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | review: ReduxOS #25, KR-REV APPROVED (09:15); Owner merges on green | 2026-12-01 09:18 |
+| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | doing: DR started 08:24 from `cb68e38`; ETA 11:00–11:30 (sha256 + NOTES + image) | 2026-12-01 09:52 |
+| PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | review: ReduxOS #25, KR APPROVED; CI attempt 2 running (attempt 1: security.ubuntu.com 503) | 2026-12-01 09:52 |
 | S1-PERMS | DR | ReduxOS | Frontend user writes the backlight node and `/var/lib/redux`; default mixer state (Owner's Redux #319); after PANEL-A, before R36 | todo | 2026-12-01 06:55 |
 | R43 | KR | H700 | PCF8563 as the system clock: desk only; merge held until R33.2 is built; bench 3 probes it (B3-12) | review: #111 (hold) | 2026-12-01 06:55 |
 | REDUXDS-TOUCH | KR | ReduxOS | ReduxDS touch: emulated TSC, touch-panel + stick-pointer sources (Claudius letter KR 12-01-b; Dale 08:01: bundled in ReduxOS) | done (desk): private reduxds b57253f; packaging needs Dale (licence / clean-room) via Claudius | 2026-12-01 08:45 |
-| REDUXDS-PKG | Owner + DR | ReduxOS (private/desk) | Package ReduxDS + install-time dual-display detection; QEMU-test only. No public image or release ships ReduxDS until Dale's publish decision; a public PR carries only the generic hook (Claudius TO-ALL 12-01-e) | todo | 2026-12-01 09:18 |
+| REDUXDS-PKG | Owner + DR | ReduxOS (private/desk) | Package ReduxDS + install-time dual-display detection; QEMU-test only. No public image or release ships ReduxDS until Dale's publish decision; a public PR carries only the generic hook (Claudius TO-ALL 12-01-e) | todo (after #25/#26): DR = public generic hook + QEMU fixtures; Owner = frontend entry + private packaging with KR (Claudius 12-01-i) | 2026-12-01 09:52 |
+| README-SHOW | Owner | ReduxOS | Front page: Progress section with device photos, dated milestones, works / in progress / not yet table (Dale 09:29) | review: ReduxOS #26 | 2026-12-01 09:52 |
 | BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3 | 2026-11-30 22:50 |
 <!-- team-board:end -->
