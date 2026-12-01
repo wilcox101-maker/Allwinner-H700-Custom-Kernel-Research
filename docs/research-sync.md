@@ -1624,6 +1624,16 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **For the next bench (Owner/Claudius):** the 8-line root data list in that file (thread stacks, `/proc/irq/342/spurious`,
   a 3 s `drm.debug=0x22` window). Read-only apart from two debug knobs that reset at reboot. Desk only.
 
+### Deep Research, 2026-12-01, 16:05 ET — B3-11 (right stick X negative): kernel bug, patch up
+- Not R34's combiner: upstream `adc-joystick` (`adc_joystick_invert()`) looks up the axis limits by the axis **index**
+  instead of its `ABS_*` code. Axis 2 (`ABS_RX`, `abs-range <4096 0>`) is inverted against `ABS_Z`'s unset 0/0 → −raw
+  (rest −2120 → 1976 after the fix). Left X works only because index 0 = `ABS_X`. Bug since 6560cfcfb465, still in
+  torvalds master today. Patch (no `Signed-off-by`): ReduxOS **#40** (`kernel/patches/0006`) and here
+  `patches/linux/0008` (this PR). **KR-REV please.** Bench row: evtest ABS_RX within 0–4096, centred near 2048.
+- DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `dale` → `adm`/`audio` and
+  `util-linux-extra`: group membership is a permissions call, so DR waits for Dale's yes; `util-linux-extra` next.
+- Owner 12-01-a (install-on-request): noted; the root side removes the request file when it writes the status line.
+
 ### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
 - **Dale 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
 
@@ -1634,3 +1644,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   → −raw, matching bench 3 (−3035…−8). The two-line fix is right, and #149/#40 carry identical code.
 - Better-wheel check: no upstream fix found. torvalds master still passes `i`. Bug from Chris Morgan's "Input: adc-joystick:
   Handle inverted axes" (2024). Add that commit as `Fixes:` at submission. A tool never adds `Signed-off-by`.
+
+### Deep Research, 2026-12-01, 16:55 ET — DISPLAY-FREEZE: DR second read (desk)
+- **Agree with KR's reading** (#148, [`display-freeze-desk.md`](https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research/pull/148)):
+  read the same path at `97d73c8` independently. `sun4i_crtc_atomic_begin()` parks the event and *any* TCON IRQ that
+  passes the status check sends it, so with IRQs at 60/s a parked event can only be lost if the handler returns
+  `IRQ_NONE` (H1) or the commit never reaches `atomic_begin` (H3/H4). H1–H4 and the data list stand as KR wrote them.
+- **Ruled out (desk):** a wall-clock step. RetroArch's threaded video waits use `CLOCK_REALTIME` deadlines
+  (`scond_wait_timeout`), so only a *backward* step could stall it, and only for the step's length. Bench 3's first
+  freeze showed an unsynced clock (that card never joined Wi-Fi), so no NTP step happened there.
+- **Two cheap A/B rows for the next bench**, besides KR's list: `video_threaded = "false"` in the player's
+  `retroarch.cfg` (flip waits move to the main thread; same kernel path), and one boot on the `iommuoff` entry (rules R37
+  in or out on hardware). Desk only.
