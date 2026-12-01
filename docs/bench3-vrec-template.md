@@ -18,7 +18,7 @@ Copy this block into the read-out file (`docs/bench3-readout-<date>.md`) and fil
 
 | # | Command(s) on the device | Lines that prove it (what **Pass** looks like) | Got | Verdict | `[V]` goes to |
 |---|---|---|---|---|---|
-| B3-1 | `journalctl -k -b \| grep -ciE 'iommu.*fault'`, then `journalctl -k -b \| grep -i iommu \| head` | The count is **0**. The second command shows only probe lines (`sun50i-iommu … ` attach messages) and no `fault`/`page fault` lines. | | | R37 (full boot, bench 3) |
+| B3-1 | `sudo journalctl -k -b \| grep -i iommu \| grep -ciw fault`, then `sudo journalctl -k -b \| grep -i iommu \| head` (`-w` so `Default domain type` no longer counts; `dale` is not in `adm`, hence `sudo`; KR fix 12-01 after bench 3) | The count is **0**. The second command shows only probe lines (`sun50i-iommu … ` attach messages) and no `fault`/`page fault` lines. | | | R37 (full boot, bench 3) |
 | B3-2 | `pgrep -a retroarch`; `grep -c panfrost /proc/$(pgrep -o retroarch)/maps`; `cat /sys/class/drm/card*/device/driver/module/drivers 2>/dev/null` | The `maps` count is **> 0** (libpanfrost / `panfrost_dri.so` mapped). If retroarch isn't running, start a core first. | | | S2 (GPU) |
 | B3-3 | `sudo nft list ruleset \| head -5` | A `table inet …` line and a chain with `policy drop` or the image's rules. An **empty** output is a FAIL. | | | S2 (firewall) |
 | B3-10 | Boot with TF2 **empty**. At about 60 s: `dmesg \| grep -c 'clk timeout'` = N1. At about 5 min the same = N2. Also `dmesg \| grep -i 'mmc2' \| tail -3` | **N2 == N1** (no new `fatal err update clk timeout` after boot). Write down N1 itself (lines during probe are known and harmless). | | | R39 (kernel side, empty slot) |

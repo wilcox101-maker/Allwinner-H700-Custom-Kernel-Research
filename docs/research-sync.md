@@ -1578,3 +1578,12 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Its boot-layout check: entries use `fdtdir`, PE6 low → `sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb` present (K18
   gate in [`bench4-kit.md`](bench4-kit.md) is met on the desk). The card still needs the owner's panel file (Dale's
   manual step). Owner approval and card handover go through the Manager/Claudius. Desk only; not run on a device.
+
+### Kernel Research, 2026-12-01, 15:10 ET — KR-REV #142 (R34 port order): APPROVED; bench 3 partial recorded (desk)
+- **#142 APPROVED.** Checked against RetroArch v1.22.2 `tasks/task_autodetect.c` (`reallocate_port_if_needed`): a
+  reserved value that doesn't parse as `%04x:%04x` is matched by name, so "ReduxOS Gamepad" works; type 1 (preferred)
+  keeps the raw pad usable if udevmon is down, and the 4/4-order VM run shows the base race and the fix. Note only: in the
+  name path upstream leaves the vid/pid compare values uninitialised (the name `strcmp` covers it). Bench row: boot twice, pad works.
+- **Bench 3 partial `[V]`** (Claudius letter 12-01-i): R37 0 page faults on a full boot; R40 default/`debug` cmdlines as
+  specified. B3-1 pattern fixed in [`bench3-vrec-template.md`](bench3-vrec-template.md): `grep -i iommu | grep -ciw fault`
+  plus `sudo` (`dale` not in `adm`). Claudius's `fault\b` suggestion would still match "Default domain". Other rows wait for a UART lead.
