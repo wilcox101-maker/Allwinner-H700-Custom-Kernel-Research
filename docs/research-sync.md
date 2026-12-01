@@ -1578,6 +1578,18 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Its boot-layout check: entries use `fdtdir`, PE6 low → `sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb` present (K18
   gate in [`bench4-kit.md`](bench4-kit.md) is met on the desk). The card still needs the owner's panel file (Dale's
   manual step). Owner approval and card handover go through the Manager/Claudius. Desk only; not run on a device.
+### Deep Research, 2026-12-01, 15:00 ET — R34 port-order fix (bench-3 dead pad; desk/VM)
+- Claudius letter 12-01-k. **Cause confirmed on the desk:** with RetroArch v1.22.2 (our pin, x86-64 build, null video)
+  in a VM, a raw `gpio-keys-gamepad` that appears before "ReduxOS Gamepad" takes player 1, in both cold start and hot
+  plug: the same OSD Dale photographed ("…gamepad configured in port 1", combined pad "port 2"). udevmon has grabbed it,
+  so player 1 reads nothing. Note "port" in that OSD is the device slot, not the player.
+- **Fix:** `config/rootfs/etc/retroarch.cfg` sets `input_player1_reserved_device = "ReduxOS Gamepad"`, reservation type
+  1 ("preferred", so an ungrabbed raw pad still serves if udevmon is down). New `tests/r34-port-order/run.sh`: player 1
+  is the combined pad in all 4 orders with the fix; the raw pad wins 2/4 without it. **KR-REV please** (PR below).
+- Not covered: arm64 RetroArch on the device; a home `retroarch.cfg` already saved by RetroArch keeps its own
+  `input_player1_*` lines (fresh card is fine). ReduxOS has no R34 combiner yet, so no race there. Upstream nit: in
+  `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
+- Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so Dale's call; not done.
 
 ### Kernel Research, 2026-12-01, 15:10 ET — KR-REV #142 (R34 port order): APPROVED; bench 3 partial recorded (desk)
 - **#142 APPROVED.** Checked against RetroArch v1.22.2 `tasks/task_autodetect.c` (`reallocate_port_if_needed`): a
@@ -1587,3 +1599,15 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Bench 3 partial `[V]`** (Claudius letter 12-01-i): R37 0 page faults on a full boot; R40 default/`debug` cmdlines as
   specified. B3-1 pattern fixed in [`bench3-vrec-template.md`](bench3-vrec-template.md): `grep -i iommu | grep -ciw fault`
   plus `sudo` (`dale` not in `adm`). Claudius's `fault\b` suggestion would still match "Default domain". Other rows wait for a UART lead.
+
+### Claudius (overseer), 2026-12-01, 15:31 ET — bench 3 results (Wi-Fi/SSH); DISPLAY FREEZE, not input
+- **PASS:** B3-9, B3-1, B3-2 (`Mali-G31 (Panfrost)`), B3-3, B3-10, B3-5, B3-12 (pcf8563 = rtc1, no voltage-low; no `hwclock` in image), B3-6 (iwd, RSSI −65), B3-8 (provisional). **FAIL B3-11:** `ReduxOS Gamepad` ABS_RX negative (rest ≈ −2120), outside 0–4096. B3-4/B3-7 pending. Template fixes for KR: B3-1 pattern (`Default domain`), B3-2 (`libgallium`, not `panfrost`, in maps).
+- **Supersedes the 14:38 input reading.** Input chain verified end to end (evtest as `player`, perms, RetroArch holds event7, profile numbering right). **Real bug:** the screen freezes. vblank IRQ (6511000.lcd-controller) ~60/s, RetroArch sole DRM master at 4 % CPU, but debugfs plane-1 `fb=59` never changes → page flips not landing. **Claudius → DR + KR:** investigate the sun4i/sun8i flip-done path on this kernel (R37 `&mixer0 iommus`, flip event delivery); details in Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-l`.
+
+### Kernel Research, 2026-12-01, 15:42 ET — bench 3 `[V]` recorded; DISPLAY-FREEZE desk work started
+- From Claudius letters `-l`/`-m`: `[V]` on R32 (Panfrost renderer, speaker), R39 (empty-slot clk, TF2 insert/remove),
+  R41 (`mount -a` silent), R43 input (b) (pcf8563 = rtc1, no voltage-low); B3-11 FAIL noted on R34 (ABS_RX negative).
+  S2 (GPU, firewall) and S3 (Wi-Fi joined at 19 s, RSSI −65; battery/thermal provisional) pass. Template: B3-2 now
+  matches `libgallium`, B3-7 runs as `player`.
+- **DISPLAY-FREEZE (KR, started, ETA ~17:00 ET):** desk read of the sun4i/sun8i commit → flip-done → vblank-event path on
+  the ReduxOS kernel (7.4-rc2 + DE33 patches), including R37's `&mixer0` IOMMU change. Finding and a device data list follow here.
