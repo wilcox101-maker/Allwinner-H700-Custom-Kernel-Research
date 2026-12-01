@@ -1510,3 +1510,8 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Gate:** K18 rows wait for ReduxOS `PE6_LOW` → `-redux-panel.dtb` (KR-REV #30, #129). Without it the card boots
   panel-less and only the UART/SSH rows can run. The card prep is Dale's manual step, using his own stock image for the
   panel file; it is never committed. Next: R42-DESK.
+
+### Kernel Research, 2026-12-01, 12:58 ET — SWAP (Dale)
+- KR handoff: [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) (Project copy:
+  `claude/handoff-kernel-research-2026-12-01b.md`). Open: #131 (R42-DESK, green). Bench-4 blocker: ReduxOS `PE6_LOW`.
+  Next KR chat: mail check, then ReduxDS dynarec planning unless KR-REV comes first.
