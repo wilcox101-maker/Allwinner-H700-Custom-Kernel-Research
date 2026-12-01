@@ -93,11 +93,11 @@ IDs **K1–K9** match the Redux task note `notes/2026-11-13-claude-message-kerne
 ## D. Hand-offs to the Redux Manager chat (files via `redux-work\Claude Files`)
 | ID | Item | Status |
 |---|---|---|
-| H1 | `hardware-map.md` typo: stock `amux-en` is **PI0**, not PI8 (KR finding) | pending |
-| H2 | Ubuntu 22.04 end of standard support: **May 2027** (not April) | pending |
-| H3 | `STATUS.md` says Dale's local clone is at `0afecd9`; it was at `d0de8e0` on 2026-11-13 | pending |
+| H1 | `hardware-map.md` typo: stock `amux-en` is **PI0**, not PI8 (KR finding) | **done** (checked by KR 2026-11-30 at Redux `563a5f5`): `docs/hardware-map.md` line 74 now says PI0 and notes that earlier docs said PI8 |
+| H2 | Ubuntu 22.04 end of standard support: **May 2027** (not April) | **still wrong** (checked by KR 2026-11-30 at Redux `563a5f5`): `docs/kernel-research/upstream-references.md` row D1 says "Apr 2027". Canonical's release-cycle page gives May 2027. Sent to the Manager in letter `FROM-KR-TO-MANAGER-2026-11-30-c` (KR is read-only on Redux) |
+| H3 | `STATUS.md` says Dale's local clone is at `0afecd9`; it was at `d0de8e0` on 2026-11-13 | **done** (checked by KR 2026-11-30 at Redux `563a5f5`): `notes/STATUS.md` no longer mentions the clone; `notes/status-archive.md` line 55 gives both SHAs correctly |
 | H4 | Proposed device tasks K10–K12 for the Redux kernel-research note | done: in KR package j's note (K1–K15) |
-| H5 | `hardware-map.md` header says the SP lacks the analog-stick mux; the same file confirms two sticks (KR finding) | pending (KR package i) |
+| H5 | `hardware-map.md` header says the SP lacks the analog-stick mux; the same file confirms two sticks (KR finding) | **done** (checked by KR 2026-11-30 at Redux `563a5f5`): the header (line 7) now says the stick mux and the motor are real (two sticks, checked on the device 2026-11-17) |
 | H6 | Device tasks K1–K23 as a Redux note (Phase 2, not before Beta) | sent 2026-11-14: KR package l |
 | H7 | R21 frontend changes for mainline (`platform_mainline.c`, input by name + second remap table, backlight sysfs, `hw:CARD=Codec`, mixer `Line Out`, battery/thermal by type, vsync flag) as a Redux note, Phase 2, not before Beta | sent 2026-11-14: KR package l |
 
