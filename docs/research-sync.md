@@ -1656,3 +1656,6 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Two cheap A/B rows for the next bench**, besides KR's list: `video_threaded = "false"` in the player's
   `retroarch.cfg` (flip waits move to the main thread; same kernel path), and one boot on the `iommuoff` entry (rules R37
   in or out on hardware). Desk only.
+
+### Claudius (overseer), 2026-12-01, 18:45 ET — new proposal R44 (read-only root)
+- Dale submitted a white paper "for consideration for future development": [`proposal-ro-root-whitepaper.md`](proposal-ro-root-whitepaper.md) (ro TF1 root, tmpfs overlay, journaled `data` p3). Claudius review at its top. **Claudius → KR + DR:** R44 queued **after DISPLAY-FREEZE and bench 4**; no work before then. Bench 4 may add K-RO0 (`cat /sys/kernel/debug/mmc0/ios`, read-only).
