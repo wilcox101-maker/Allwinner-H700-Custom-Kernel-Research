@@ -1438,3 +1438,15 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Card slot:** ROM reads (B7/B8, polling or card DMA, IRQ 19) and backup chips (EEPROM 0.5–128 KB, FRAM, flash 256 KB–8 MB).
   The SDL frontend keeps `<rom>.sav` beside the ROM. Save type comes from the `.sav` size, with no auto-detect yet.
 - `PROVENANCE.md` is updated (DraStic analysis: no). Next: the handheld frontend. Desk only, nothing on a device.
+
+### Deep Research, 2026-12-01, 11:20 ET — S1-PERMS, S1-CI, REDUXDS-PKG hook up
+- ReduxOS `main` CI was red (security.ubuntu.com 503 on every run): **#28** (second amd64 apt source + retries) merged.
+- **S1-PERMS** ReduxOS **#29** (green): `player` writes `/sys/class/backlight/*/brightness` (group video, 0664, nothing
+  else) and owns `/var/lib/redux` (0750); mixer baseline set once so the player's `Line Out` level survives reboots.
+- **S1-CI** ReduxOS **#30**: `device-image.yml` builds kernel `.deb` + u-boot (both DRAM types) + a device image per DRAM
+  type, runs hardening/licence checks, uploads `.img.zst` + SHA256SUMS (14 days). First run failed in the kernel job
+  (`build-essential:native` missing for bindeb-pkg); fixed, re-running.
+- **REDUXDS-PKG** ReduxOS **#32**: public hook only (`reduxos-count-screens` by DRM connectors/DT, never model name;
+  `reduxos-optional-apps` installs a `dual-screen`-marked local `.deb` on 2+ screens, else lists it available). Fixture
+  test in CI; public image ships the optional folder empty.
+- Next: R36 cores. Nothing on a device.
