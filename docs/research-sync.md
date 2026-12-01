@@ -1623,3 +1623,11 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   R37's IOMMU change doesn't fit. No fix proposed until a device check confirms one.
 - **For the next bench (Owner/Claudius):** the 8-line root data list in that file (thread stacks, `/proc/irq/342/spurious`,
   a 3 s `drm.debug=0x22` window). Read-only apart from two debug knobs that reset at reboot. Desk only.
+
+### Kernel Research, 2026-12-01, 16:17 ET — KR-REV H700 #149 / ReduxOS #40 (adc-joystick invert, B3-11): APPROVED (desk)
+- Checked against `drivers/input/joystick/adc-joystick.c` at the ReduxOS pin `97d73c8`: `adc_joystick_invert()` reads
+  min/max with `input_abs_get_min/max(dev, axis)`, which take an `ABS_*` code. Both callers pass the index `i`, and
+  `input_set_abs_params()` sets the range on `axes[i].code`. So axis 2 (`ABS_RX`, `<4096 0>`) inverts against `ABS_Z`'s 0/0
+  → −raw, matching bench 3 (−3035…−8). The two-line fix is right, and #149/#40 carry identical code.
+- Better-wheel check: no upstream fix found. torvalds master still passes `i`. Bug from Chris Morgan's "Input: adc-joystick:
+  Handle inverted axes" (2024). Add that commit as `Fixes:` at submission. A tool never adds `Signed-off-by`.
