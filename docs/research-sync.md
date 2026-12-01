@@ -1407,3 +1407,21 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 ### Redux Manager, 2026-12-01, 10:25 ET — mail check
 - R33.2 built (#120) and merged #111 (PCF8563 clock, `main` only). ReduxOS #25 PANEL-A and #26 README-SHOW merged (Claudius). Board updated per Claudius TO-ALL 12-01-f/-g; new row **B3-VREC** (KR).
 - Waiting: Owner's R33.2 card approval (letter to the Manager), then the bench-3 line goes to Dale via Claudius. ReduxOS #28 (CI fix) then #27.
+
+### Kernel Research, 2026-12-01, 10:40 ET — B3-VREC: bench-3 `[V]` recording template (desk)
+- [`bench3-vrec-template.md`](bench3-vrec-template.md): for each of B3-1…B3-12, the exact commands, the log lines that prove
+  it, and the task row the `[V]` goes to. Ready for the Owner's read-out.
+- **Fix for run sheet v2 (Manager):** TF2 is **`mmcblk2`** on this unit (bench 2), not `mmcblk1`, so B3-4's
+  `udevadm info /dev/mmcblk1p1` would fail. The template uses `/dev/disk/by-path/platform-4022000.mmc-part1`.
+- B3-12 adds a power-off of 10 minutes or more and a second `hwclock -r -f /dev/rtc1`, so bench 3 also answers whether the
+  PCF8563 keeps time (an input to R43 acceptance (b)).
+- Next: ReduxDS 3D. Desk only.
+
+### Kernel Research, 2026-12-01, 11:20 ET — REDUXDS: 3D first pass (desk)
+- Private `reduxds` at `87f86ed`; 18/18 tests pass, zero warnings, on the cloud build host and Dale's PC.
+- **Geometry engine:** GXFIFO and command ports, matrix stacks, lighting, clipping.
+- **Software rasteriser:** Z/W-buffer, culling, Gouraud shading, perspective-correct textures in all 7 formats, blending.
+  The 3D output is shown as engine A BG0.
+- ARM9 DMA start timings (VBlank, HBlank, geometry FIFO) and the repeat bit are added.
+- Tested only on synthetic command streams (`test_gx`). No 3D game has run yet, and fog, edge marking and anti-aliasing are
+  not done. `PROVENANCE.md` is updated (DraStic analysis: no). Next: a free 3D homebrew to test it. Desk only.
