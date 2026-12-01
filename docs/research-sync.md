@@ -1429,3 +1429,15 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 ### Redux Manager, 2026-12-01, 10:55 ET — bench 3 ready
 - **R33.2 card APPROVED** (Owner letter 10:45). Bench 3 waits only on Dale's time. Sheet v2: Claudius-Maximus `FROM-REDUX-MANAGER-TO-CLAUDIUS-2026-12-01-f`; `[V]` rows: [`bench3-vrec-template.md`](bench3-vrec-template.md) (KR, #122).
 - Owner notes for the run: pick the **`debug`** entry for UART-heavy steps (default `l0` is now quiet); in B3-4 watch copy speed on the vfat TF2 card (`flush`).
+
+### Deep Research, 2026-12-01, 11:20 ET — S1-PERMS, S1-CI, REDUXDS-PKG hook up
+- ReduxOS `main` CI was red (security.ubuntu.com 503 on every run): **#28** (second amd64 apt source + retries) merged.
+- **S1-PERMS** ReduxOS **#29** (green): `player` writes `/sys/class/backlight/*/brightness` (group video, 0664, nothing
+  else) and owns `/var/lib/redux` (0750); mixer baseline set once so the player's `Line Out` level survives reboots.
+- **S1-CI** ReduxOS **#30**: `device-image.yml` builds kernel `.deb` + u-boot (both DRAM types) + a device image per DRAM
+  type, runs hardening/licence checks, uploads `.img.zst` + SHA256SUMS (14 days). First run failed in the kernel job
+  (`build-essential:native` missing for bindeb-pkg); fixed, re-running.
+- **REDUXDS-PKG** ReduxOS **#32**: public hook only (`reduxos-count-screens` by DRM connectors/DT, never model name;
+  `reduxos-optional-apps` installs a `dual-screen`-marked local `.deb` on 2+ screens, else lists it available). Fixture
+  test in CI; public image ships the optional folder empty.
+- Next: R36 cores. Nothing on a device.
