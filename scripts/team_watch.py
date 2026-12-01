@@ -27,6 +27,8 @@ OWNER = "wilcox101-maker"
 REPOS = ["Allwinner-H700-Custom-Kernel-Research", "ReduxOS-Allwinner-H700", "Anbernic_RG34XXSP_Redux"]
 BOARD_PATH = "docs/team-board.md"
 OPEN = {"todo", "doing", "review"}
+# Board/watchdog upkeep names every id; it is not progress on any of them.
+BOARD_SELF = re.compile(r"team[-_ ]board|team[-_ ]watch", re.I)
 ET = dt.timezone(dt.timedelta(hours=-5))  # US Eastern standard time; board times are ET
 
 
@@ -105,8 +107,9 @@ def main():
     acts = activity() if rows else []
 
     stalled = {}
+    stalled_ids = []
     for r in rows:
-        hits = [(t, label) for text, t, label in acts if mentions(text, r["id"])]
+        hits = [(t, label) for text, t, label in acts if mentions(text, r["id"]) and not BOARD_SELF.search(text)]
         last, where = max(hits, default=(r["updated"], "board"))
         if r["updated"] > last:
             last, where = r["updated"], "board"
@@ -114,6 +117,7 @@ def main():
             age = (now - last).total_seconds() / 3600
             short = r["task"] if len(r["task"]) <= 50 else r["task"][:47].rstrip() + "..."
             stalled.setdefault(r["agent"], []).append(f"{r['id']} ({short}; {age:.0f} h, last: {where})")
+            stalled_ids.append(r["id"])
 
     if not stalled:
         print(f"OK: nothing stalled ({len(rows)} open rows, limit {args.hours:g} h)")
@@ -123,6 +127,7 @@ def main():
         print(f"From the Manager's team board (H700 docs/team-board.md): no GitHub activity on "
               f"{'; '.join(items)}. Pick up the top one now, name its id in your branch/PR, and end the block "
               f"with a research-sync line. If it's blocked, say why so the Manager can mark it.")
+    print("STALLED: " + " ".join(sorted(stalled_ids)))
     return 3
 
 
