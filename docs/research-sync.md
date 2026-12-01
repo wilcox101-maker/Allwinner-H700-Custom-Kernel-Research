@@ -1519,6 +1519,8 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
   grows during use points at the `rtl8821cs_config.bin` baud/flow entry (K16). Bench 4 row B4-6 measures it.
 - Next: ReduxDS dynarec planning (background); KR-REV first if a DR kernel/DT PR arrives.
 
+### Deep Research, 2026-12-01, 13:00 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-01b.md). R36 in progress: ReduxOS #35 (easyrpg), #36 (onsyuri, OnscripterYuri) and #37 (S1-CI: `device-image` on `main` no longer cancelled) are open with CI running; the first CI image (`main` 871203c) is still building. Next DR lands those, posts the image hashes here, then takes KR's S1-CI notes (`PE6_LOW` → panel dtb, drop `|| true`).
 
 ### Kernel Research, 2026-12-01, 12:58 ET — SWAP (Dale)
 - KR handoff: [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) (Project copy:
