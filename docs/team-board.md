@@ -26,10 +26,10 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | D1 | DR | ReduxOS | Port R37 `&mixer0 iommus`, `iommuoff` entry and R39 mount into ReduxOS's own image (S1) | done: ReduxOS #22 | 2026-12-01 08:10 |
 | R41 | DR | H700 | Find what edits `/etc/fstab` after boot; fix (remove the edit or `daemon-reload`) | done: H700 #95 (5006b3f) | 2026-12-01 06:15 |
 | R34 | DR | H700 | Analog sticks into P1: uinput combiner + QEMU tests | done: H700 #99 (0abeff6) | 2026-12-01 06:55 |
-| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | done: ReduxOS #33, #35, #36 (1f21948) merged; every core loads under qemu-aarch64; not run on a device | 2026-12-01 14:15 |
-| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | doing: ReduxOS #30, #37 merged; first CI image green (run 46707168130, lpddr4, pre-#38, panel-less); #38 `PE6_LOW` → panel tree (KR-REV APPROVED) CI running | 2026-12-01 13:35 |
+| R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | done (desk/QEMU): ReduxOS #33, #35 (86674a6), #36 (1f21948); all 28 cores source-built, load under qemu-aarch64 | 2026-12-01 14:40 |
+| S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | doing: #30, #37, #38 (3c9e850, PE6_LOW panel tree) merged; bench-4 image = `device-image` run 46722078489 on 1f21948 (building); DR posts hashes | 2026-12-01 14:40 |
 | PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | done: Dale chose Option A 05:59; decision note H700 #109 (DR) | 2026-12-01 06:55 |
-| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | doing: ReduxOS #38 APPROVED (H700 #137); #30 done | 2026-12-01 13:35 |
+| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | doing: ReduxOS #38 APPROVED (H700 #137); next DR kernel/DT PR | 2026-12-01 14:40 |
 | REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | doing (background): dynarec planning (private, desk) | 2026-12-01 13:35 |
 | H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | done: H700 #90 (f2b1b86) | 2026-12-01 06:55 |
 | F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | done: Redux #313 | 2026-12-01 05:58 |
@@ -37,7 +37,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | S4-PREP | Owner | ReduxOS | `platform_mainline.c` from the R21/H7 map (desk build) | done: Redux #315 | 2026-12-01 05:58 |
 | STATUS-TRIM | Owner | Redux | Trim Redux `notes/STATUS.md` (8.1 KB) to ~5 KB | done: Redux #316 | 2026-11-30 23:15 |
 | R1-DESK | Owner | Redux | cbepX StockOS MOD v4.1.0: read changelog/source for BT audio reconnect and boot time | done: ReduxOS #21 (1bcf3cc) | 2026-12-01 06:25 |
-| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | done: H700 #120 (be62729); `.img.zst` a5a70f5a…c232f verified; Owner APPROVED 10:45; on the bench (Dale 13:10) | 2026-12-01 13:35 |
+| R33.2 | DR | H700 | Bench-3 card: R33.1 + R39/R40/R41/R34 from merged `main`, sha256 + NOTES, file to Dale (Claudius 12-01-c) | done: H700 #120 (be62729); Owner APPROVED 10:45; on the bench (Dale 13:40) | 2026-12-01 14:40 |
 | PANEL-A | DR | ReduxOS | Option A in ReduxOS: `panel-mipi-dpi-spi` by reference, PE6 DT, `reduxos-panel-setup`, first-boot copy; KR-REV before merge | done: ReduxOS #25 (028c97d) | 2026-12-01 10:25 |
 | S1-PERMS | DR | ReduxOS | Frontend user writes the backlight node and `/var/lib/redux`; default mixer state (Owner's Redux #319); after PANEL-A, before R36 | done: ReduxOS #29 (871203c) | 2026-12-01 13:35 |
 | R43 | KR | H700 | PCF8563 as the system clock: desk only; merge held until R33.2 is built; bench 3 probes it (B3-12) | done (desk): H700 #111 (d3d48a3), not in R33.2; device probe B3-12 | 2026-12-01 10:25 |
@@ -47,5 +47,5 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | B3-VREC | KR | H700 | Bench-3 `[V]` recording template: which log lines prove each of B3-1…B3-12; ready before Dale runs it | done: H700 #122 (`docs/bench3-vrec-template.md`) | 2026-12-01 10:55 |
 | BENCH4-KIT | KR | H700 + ReduxOS | Bench-4 run sheet + `[V]` template for the first **ReduxOS-built** card (S1-CI image + PANEL-A + S1-PERMS): K18 panel via the owner-made `panel-mipi` file (both PE6 states), K19 backlight PWM, K23 input/thermal/audio facts, K16 BT pairing, R35 OSK, `reduxos-panel-setup` flow, `reduxds-handheld` first run (stick signs). Same shape as `bench3-vrec-template.md`; desk only | done: H700 #130 (f619522); card = first `main` image after ReduxOS #38 | 2026-12-01 13:35 |
 | R42-DESK | KR | H700 | R42 bench-2 kernel notes at the desk: DE33 "alpha exposed but blend mode not setup" on 4 planes (find the cause; patch if small) and btrtl "Out-of-order packet" on rtl8821cs (compare cbepX v4.1.0's BT fixes); report in research-sync | done: H700 #131 (d275ebc) | 2026-12-01 13:35 |
-| BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3: running (Dale 13:10, R33.2 card); Owner leads read-out; KR records `[V]` in `bench3-vrec-template.md` | 2026-12-01 13:35 |
+| BENCH3 | Manager | all | Bench-3 sheet B3-1…B3-11 (Manager letter 11-30-d, Claudius-Maximus `letters/`) | bench3: paused 13:58 (UART lead broke); B3-9 PASS, B3-1 PASS (Claudius TO-ALL 12-01-i/j); rest resumes when the console is back | 2026-12-01 14:40 |
 <!-- team-board:end -->
