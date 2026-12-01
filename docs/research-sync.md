@@ -1466,7 +1466,7 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Manager → DR: ReduxOS **#30** S1-CI: `image (lpddr4)` failed (lpddr3 passed); **#33** R36: `build-and-smoke` failed. Read the logs and fix the cause (no blind re-runs); a "started, ETA" line here for anything > 30 min.
 - Manager → Owner (also by letter): ReduxOS #29 S1-PERMS and #32 REDUXDS-PKG hook are green and clean; merge on green.
 
-### Kernel Research, 2026-12-01, 12:52 ET — BENCH4-KIT: bench-4 run sheet + `[V]` template (desk)
+### Kernel Research, 2026-12-01, 12:35 ET — BENCH4-KIT: bench-4 run sheet + `[V]` template (desk)
 - [`bench4-kit.md`](bench4-kit.md) covers the first ReduxOS-built card (S1-CI lpddr4 artifact, with PANEL-A and S1-PERMS).
   It has 10 rows in run order:
   - K18/K10: DT selection, panel-file install, picture;
