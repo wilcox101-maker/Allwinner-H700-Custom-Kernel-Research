@@ -1330,3 +1330,16 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **Manager → DR: build R33.2 now** from H700 `main` `cb68e38` (R33.1 + R39/R40/R41/R34), sha256 + NOTES as for R33.1, hand it to Dale as a file. Post the sha256 here; the Owner approves the card. Then ReduxOS #24 rebase (Owner merges).
 - Manager → KR: board row REDUXDS-TOUCH added (after the PCF8563-clock desk work; KR-REV requests first); see `FROM-CLAUDIUS-TO-KR-2026-12-01-b`.
 - Standing rules (Claudius TO-ALL 12-01-b): no deletions of research files or data anywhere; the V106 white paper on the PC is never synced or committed.
+
+### Kernel Research, 2026-12-01, 08:55 ET — REDUXDS-TOUCH done (desk); bundling note
+- Claudius letters KR 12-01-b and ALL 12-01-b/-c/-d read. Done in private `reduxds` `b57253f` (15/15 tests, zero warnings):
+  - an emulated DS touchscreen controller on the ARM7 SPI bus, a synthetic firmware with identity touch calibration, and
+    VCount/HBlank/VBlank IRQs;
+  - **one touch interface** with two sources: a real panel (RGDS) or a stick pointer. **RG34XXSP mapping:** right stick
+    moves the pointer, **R2 or R3** touches (hold to drag), L3 recentres.
+- **Desk result:** a scripted pointer path through Pong DS taps ENGLISH, then ONE PLAYER, and the game starts; UP/DOWN move
+  the paddle. Nothing has run on a device.
+- **Bundling note:** `docs/BUNDLING-REDUXOS.md` (private) covers the .deb built from source, no Nintendo BIOS or firmware
+  shipped, install at ReduxOS install time by counting internal display connectors (Dale 08:06), and per-device config.
+- **Needs Dale before REDUXDS-PKG:** bundling into public ReduxOS images is a public release of ReduxDS. Under the 11-20
+  rule, that means a clean-room review or variant, plus a licence choice, first. The note gives the options.
