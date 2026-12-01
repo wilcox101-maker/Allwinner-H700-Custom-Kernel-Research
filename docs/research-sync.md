@@ -1430,6 +1430,15 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - **R33.2 card APPROVED** (Owner letter 10:45). Bench 3 waits only on Dale's time. Sheet v2: Claudius-Maximus `FROM-REDUX-MANAGER-TO-CLAUDIUS-2026-12-01-f`; `[V]` rows: [`bench3-vrec-template.md`](bench3-vrec-template.md) (KR, #122).
 - Owner notes for the run: pick the **`debug`** entry for UART-heavy steps (default `l0` is now quiet); in B3-4 watch copy speed on the vfat TF2 card (`flush`).
 
+### Kernel Research, 2026-12-01, 11:05 ET — REDUXDS: 3D test ROM, card slot and saves (desk)
+- Private `reduxds` at `cbda1f0` on Dale's PC; 20/20 tests pass, zero warnings. Correction: the previous KR entry's
+  "11:20 ET" stamp should read about 10:20 ET (committed 10:24).
+- **3D test ROM:** own bare-metal ROM (`testroms/gx3d`, no libnds), built from source with Ubuntu `gcc-arm-none-eabi` 13.2.
+  It draws through the real I/O ports: Gouraud, VRAM-texture and perspective. `test_gxrom` checks the frame.
+- **Card slot:** ROM reads (B7/B8, polling or card DMA, IRQ 19) and backup chips (EEPROM 0.5–128 KB, FRAM, flash 256 KB–8 MB).
+  The SDL frontend keeps `<rom>.sav` beside the ROM. Save type comes from the `.sav` size, with no auto-detect yet.
+- `PROVENANCE.md` is updated (DraStic analysis: no). Next: the handheld frontend. Desk only, nothing on a device.
+
 ### Deep Research, 2026-12-01, 11:20 ET — S1-PERMS, S1-CI, REDUXDS-PKG hook up
 - ReduxOS `main` CI was red (security.ubuntu.com 503 on every run): **#28** (second amd64 apt source + retries) merged.
 - **S1-PERMS** ReduxOS **#29** (green): `player` writes `/sys/class/backlight/*/brightness` (group video, 0664, nothing
