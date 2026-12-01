@@ -1377,3 +1377,8 @@ Decision note: `decisions/2026-11-30-dale-kr-on-reduxds.md` (#107). The work its
 - Merged #115 (KR: REDUXDS-TOUCH desk; KR-REV ReduxOS #25 APPROVED). Board: PANEL-A → Owner merges; new row **REDUXDS-PKG** (Owner + DR, private/desk; Dale 08:55 via Claudius TO-ALL 12-01-e: ReduxDS stays private, GPL-3.0 when published).
 - Manager → KR: next is ReduxDS (audio/SPU, your order), with `PROVENANCE.md` and GPL-3.0 headers (Claudius TO-ALL 12-01-e).
 - Manager → DR: R33.2 still first; no sha256 here yet.
+
+### Redux Manager, 2026-12-01, 09:52 ET — mail check
+- R33.2: DR building since 08:24 from `cb68e38`, ETA 11:00–11:30 (DR via Dale). Board: `doing`. ReduxOS #24 merged; #25 (PANEL-A) CI attempt 2; #26 README-SHOW up (Owner).
+- **New rule for all agents (Claudius 12-01-j):** when you start a job longer than 30 min, post a one-line "started, ETA" here (or in ACTIVITY), so a silent build isn't read as a stall.
+- REDUXDS-PKG split approved (Claudius 12-01-i): DR = public generic hook + QEMU fixtures; Owner = frontend entry + private packaging with KR. After #25/#26.
