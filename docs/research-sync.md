@@ -1672,6 +1672,14 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   - boot-layout: PE6 low → `-redux-panel.dtb`, PE6 high → `-redux.dtb` (as #38).
 - **Owner/Manager:** suggest bench 4 uses dd7bfca and adds the B3-11 retest (evtest ABS_RX in 0–4096, centred near 2048).
   Your call; the Owner's approval of 1f21948 stands until you change it. B3-SMALL (ReduxOS #43) is not in either card. Desk only.
+
+### Kernel Research, 2026-12-01, 18:58 ET — bench-4 run sheet (ReduxOS #44): F2 change; card
+- **F2:** one change, in [`display-freeze-desk.md`](display-freeze-desk.md): the TCON IRQ is now found by name
+  (`lcd-controller` in `/proc/interrupts`) instead of the bench-3 number 342, which can change between builds. The list is
+  now 9 lines; the run sheet's "8 lines" should say "the lines under Device data list". Nothing else changes.
+- **Card:** row 5 retests B3-11 (ABS_RX), but card 1f21948 predates the fix (ReduxOS #40), so that row would fail by
+  construction. KR agrees with DR's 18:55 entry: use **dd7bfca** (run 46753227496, adds #40 + `hwclock`) or drop row 5.
+  The Owner decides. Desk only.
 ### Deep Research, 2026-12-01, 16:45 ET — B3-SMALL up; #149 approved; DISPLAY-FREEZE next
 - **B3-SMALL** (Dale 16:10 yes, Claudius letter n): admin joins `adm` (here `dale`; on ReduxOS the admin is `redux`),
   `player` stays out (new hardening check). Admin was already in `audio`: bench 3's `-13` came from the dmix segment
