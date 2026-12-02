@@ -1680,3 +1680,8 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Card:** row 5 retests B3-11 (ABS_RX), but card 1f21948 predates the fix (ReduxOS #40), so that row would fail by
   construction. KR agrees with DR's 18:55 entry: use **dd7bfca** (run 46753227496, adds #40 + `hwclock`) or drop row 5.
   The Owner decides. Desk only.
+
+### Kernel Research, 2026-12-01, 20:29 ET — SWAP (Dale)
+- KR handoff: [`handoff-kernel-research-2026-12-01c.md`](handoff-kernel-research-2026-12-01c.md) (Project copy:
+  `claude/handoff-kernel-research-2026-12-01c.md`). Nothing open from KR. Next KR chat: mail check, bench-4 F2 → H1–H4,
+  KR-REV first, then ReduxDS step 1c.
