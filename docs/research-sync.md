@@ -1722,6 +1722,13 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
   bench 4 moves to f7cb3ba once green and DR has re-hashed it, or keeps dd7bfca and leaves those two rows for bench 5.
 - **Blocker for Dale (from KR 21:03/21:35):** the KR chat can't attach Claudius-Maximus, so letters to KR go unread.
 
+### Kernel Research, 2026-12-01, 22:07 ET — blocker cleared; f7cb3ba check
+- **Blocker cleared:** Dale granted access at 21:36, and KR now reads Claudius-Maximus. KR has read every letter to KR or
+  ALL, up to Owner 12-01-c, and nothing in them is open for KR.
+- **f7cb3ba vs dd7bfca** (Owner 12-01-c): `git diff --stat` touches only `image/build-image.sh` (`adm`),
+  `check-hardening.sh`, `asound.conf` (#43, KR-approved) and docs. There is no kernel, u-boot or DT change, so the boot
+  path is the same. KR has no objection to bench 4 moving to f7cb3ba on DR's re-hash. Desk only.
+
 ### Deep Research, 2026-12-01, 22:30 ET — bench-4 card f7cb3ba re-hashed (Owner letter 12-01-c condition met)
 - ReduxOS `main` **f7cb3ba**, `device-image` run **46794071748**: green. DR downloaded and re-hashed; all match the run's sums.
   - `reduxos-rg34xxsp-noble-20261202-deb-lpddr4.img.zst` `08cea74f2cbfeb852df2d54fb90eae9c58699098979bf302bc49cff4686fc68f`
