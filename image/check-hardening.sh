@@ -29,6 +29,7 @@ t "no hostapd/dnsmasq running at boot" bash -c "! ls '$R'/etc/systemd/system/*.w
 echo "== frontend check (R32)"
 t "player account exists" bash -c "grep -q '^player:' '$R/etc/passwd'"
 t "player password locked (no login off the console)" bash -c "grep -q '^player:[*!]' '$R/etc/shadow'"
+t "player is NOT in adm (journal stays admin-only)" bash -c "! awk -F: '/^adm:/{print \$4}' '$R/etc/group' | grep -qw player"
 t "player is NOT in sudo" bash -c "! awk -F: '/^sudo:/{print \$4}' '$R/etc/group' | grep -qw player"
 t "tty1 autologin -> player" grep -q 'autologin player' "$R/etc/systemd/system/getty@tty1.service.d/60-reduxos-autologin.conf"
 t "RetroArch global config present" test -f "$R/etc/retroarch.cfg"
