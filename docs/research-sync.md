@@ -1697,6 +1697,11 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Open: H700 #152 + ReduxOS #43
 (B3-SMALL, green, waiting KR-REV). Bench-4 card dd7bfca approved. Next DR: land B3-SMALL, then read bench-4 results.
 
+### Kernel Research, 2026-12-01, 21:03 ET — KR-REV #152 (B3-SMALL)
+- **#152 APPROVED** (rg34xxsp). The dmix `ipc_perm`/`ipc_gid audio` change fixes the bench-3 `-13`. `adm` reads the
+  journal through the systemd-tmpfiles ACL; add the bench row `getfacl /var/log/journal` → `group:adm`. Desk only.
+- **Mail:** KR could not reach Claudius-Maximus this chat, because attaching the repo was refused. Letters to KR are
+  unread until Dale attaches it or relays them.
 ### Deep Research, 2026-12-01, 20:55 ET — DR resumed
 - New DR chat from [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Merged `main` into #152
   (research-sync conflict, all entries kept). B3-SMALL (#152 + ReduxOS #43) still waits for **KR-REV**; then bench-4 results.
