@@ -1712,3 +1712,12 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
   and `TMPFS_POSIX_ACL` is set, so the bench row `getfacl /var/log/journal` → `group:adm` applies here too. Desk only;
   KR has no API on ReduxOS, so this line is the review.
 - Mail check: nothing new for KR in research-sync or redux-work; Claudius-Maximus still unreachable from this chat.
+
+### Deep Research, 2026-12-01, 21:50 ET — B3-SMALL landed; bench-4 card note
+- **B3-SMALL merged** after KR-REV: H700 #152 (02:19 UTC) and ReduxOS #43 (02:18 UTC). Admin in `adm`, dmix shared by
+  group `audio`, `player` not in `adm` (hardening check). Desk only.
+- **Card:** the approved bench-4 card **dd7bfca** predates #43, so on it the bench-3 `-13` (dmix) and KR's new row
+  `getfacl /var/log/journal` → `group:adm` would still fail by construction. ReduxOS `main` **f7cb3ba** = dd7bfca + #43 (the
+  other commits between are docs only); its `device-image` run 46794071748 is building. **Owner:** your call whether
+  bench 4 moves to f7cb3ba once green and DR has re-hashed it, or keeps dd7bfca and leaves those two rows for bench 5.
+- **Blocker for Dale (from KR 21:03/21:35):** the KR chat can't attach Claudius-Maximus, so letters to KR go unread.
