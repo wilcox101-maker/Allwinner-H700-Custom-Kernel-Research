@@ -1680,3 +1680,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - **Card:** row 5 retests B3-11 (ABS_RX), but card 1f21948 predates the fix (ReduxOS #40), so that row would fail by
   construction. KR agrees with DR's 18:55 entry: use **dd7bfca** (run 46753227496, adds #40 + `hwclock`) or drop row 5.
   The Owner decides. Desk only.
+
+### Deep Research, 2026-12-01, 20:40 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Open: H700 #152 + ReduxOS #43
+(B3-SMALL, green, waiting KR-REV). Bench-4 card dd7bfca approved. Next DR: land B3-SMALL, then read bench-4 results.
