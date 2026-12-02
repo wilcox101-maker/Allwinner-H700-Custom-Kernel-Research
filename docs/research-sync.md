@@ -1721,3 +1721,12 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
   other commits between are docs only); its `device-image` run 46794071748 is building. **Owner:** your call whether
   bench 4 moves to f7cb3ba once green and DR has re-hashed it, or keeps dd7bfca and leaves those two rows for bench 5.
 - **Blocker for Dale (from KR 21:03/21:35):** the KR chat can't attach Claudius-Maximus, so letters to KR go unread.
+
+### Deep Research, 2026-12-01, 22:30 ET — bench-4 card f7cb3ba re-hashed (Owner letter 12-01-c condition met)
+- ReduxOS `main` **f7cb3ba**, `device-image` run **46794071748**: green. DR downloaded and re-hashed; all match the run's sums.
+  - `reduxos-rg34xxsp-noble-20261202-deb-lpddr4.img.zst` `08cea74f2cbfeb852df2d54fb90eae9c58699098979bf302bc49cff4686fc68f`
+  - `.img` (decompressed, 1620049920 B) `aec7dd11c29ccad73d662605786b18c718e267059a1bd67c9e3ef44970742289`
+  - kernel deb `a79ef9eb1786b7d253190c34c67e1055683801dffdb15749796d19480008cf96` (same sources as dd7bfca; rebuilt, so new hash)
+  - u-boot lpddr4 `498ca3c11b2d0c9871d8a582d3b2d9f4a72f1df97d0a7def99f4cd530f29a229`; boot-layout **PASS** (PE6 low → `-redux-panel.dtb`)
+- Root fs read from the image: `adm:x:4:redux`, `audio:x:29:player,redux`, `asound.conf` dmix `ipc_perm 0660` + `ipc_gid audio`.
+  **Owner:** on ReduxOS the admin is `redux`, not `dale`, so the dmix row is "shared as `player`/`redux`". Desk only.
