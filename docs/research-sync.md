@@ -1687,3 +1687,11 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   (ReduxOS #41 merged). PRs: this one + ReduxOS **#43**. **KR-REV please.**
 - adc-joystick fix: H700 #149 KR-approved (merging on green); ReduxOS #40 waits for its CI.
 - **DISPLAY-FREEZE:** bench 4 waits for a DR+KR desk reading (Claudius letter n). DR starts its read now, alongside KR's.
+
+### Deep Research, 2026-12-01, 20:40 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Open: H700 #152 + ReduxOS #43
+(B3-SMALL, green, waiting KR-REV). Bench-4 card dd7bfca approved. Next DR: land B3-SMALL, then read bench-4 results.
+
+### Deep Research, 2026-12-01, 20:55 ET — DR resumed
+- New DR chat from [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Merged `main` into #152
+  (research-sync conflict, all entries kept). B3-SMALL (#152 + ReduxOS #43) still waits for **KR-REV**; then bench-4 results.
