@@ -29,7 +29,7 @@ assigned desk work across H700, ReduxOS and Redux. It lives here because every a
 | R36 | DR | H700 | Remaining cores: hatarib, yabasanshiro, easyrpg, onscripter, freej2me | done (desk/QEMU): ReduxOS #33, #35 (86674a6), #36 (1f21948); all 28 cores source-built, load under qemu-aarch64 | 2026-12-01 14:40 |
 | S1-CI | DR | ReduxOS | CI device images (`KERNEL_DEB`/`UBOOT_BIN` wiring), if still open | done: ReduxOS #30, #37, #38 (3c9e850); bench-4 image run 46722078489 on 1f21948 (`.img.zst` d2c15221…52c5e), Owner APPROVED 15:20 | 2026-12-01 15:45 |
 | PANEL-PATH | DR | H700 | D1 panel path: one-page options note (licence, what is committed, risk, effort, recommendation); no category-C data; Dale decides | done: Dale chose Option A 05:59; decision note H700 #109 (DR) | 2026-12-01 06:55 |
-| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | doing: ReduxOS #38 APPROVED (#137); H700 #142 R34 port order APPROVED (#144); next: DISPLAY-FREEZE kernel side | 2026-12-01 15:45 |
+| KR-REV | KR | H700 | Kernel-side review of R39/R40/R41/D1 PRs: VFAT, exFAT, NLS in image; mmc2 CD uevents reach udev | idle: nothing open to review; next DR kernel/DT PR (bench-4 F2 read after the bench) | 2026-12-02 06:30 |
 | REDUXDS | KR | H700 | ReduxDS: ARM7 memory map + IPC first (Dale 22:34 "Yes, KR on ReduxDS"); between KR-REV reviews, before H-LIST | doing (background): dynarec planning (private, desk) | 2026-12-01 13:35 |
 | H-LIST | KR | H700 | Fix H1, H2, H3, H5 in `master-task-list.md` after checking each is still wrong | done: H700 #90 (f2b1b86) | 2026-12-01 06:55 |
 | F185-FAV | Owner | Redux | #185: Game Room X = Favorites (placeholder today) | done: Redux #313 | 2026-12-01 05:58 |
