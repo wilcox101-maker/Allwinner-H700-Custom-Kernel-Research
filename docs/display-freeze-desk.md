@@ -41,11 +41,13 @@ bench), not as frozen software state. **DE33** writes no `GLOBAL_DBUFF` latch (`
 updates take effect at once. That can tear, but it can't hold back an event, which the TCON IRQ completes independently.
 
 ## Device data list (next bench, as root over SSH; all read-only apart from two debug knobs that reset at reboot)
+Revised 2026-12-01 19:00 ET for bench 4: the TCON IRQ is found by name, not by its bench-3 number.
 ```
 P=$(pgrep -o retroarch)
 for t in /proc/$P/task/*; do echo "$t $(cat $t/comm) $(cat $t/wchan)"; cat $t/stack; done   # H3/H4 vs H1/H2
 grep -l wait_for_fences /proc/*/stack 2>/dev/null | xargs -r -n1 sh -c 'echo == $0; cat $0'   # H3: stuck commit worker
-grep 342 /proc/interrupts; sleep 10; grep 342 /proc/interrupts; cat /proc/irq/342/spurious    # H1
+I=$(awk -F: '/lcd-controller/{print $1+0; exit}' /proc/interrupts); echo IRQ=$I   # 342 on bench 3; number can change
+grep lcd-controller /proc/interrupts; sleep 10; grep lcd-controller /proc/interrupts; cat /proc/irq/$I/spurious  # H1
 dmesg | grep -iE 'nobody cared|flip_done|commit wait|sched timeout|panfrost'                  # H1/H3
 cat /sys/kernel/debug/dri/1/state > /tmp/s1; sleep 2; cat /sys/kernel/debug/dri/1/state | diff /tmp/s1 -
 echo 0x22 > /sys/module/drm/parameters/debug; sleep 3; echo 0 > /sys/module/drm/parameters/debug
