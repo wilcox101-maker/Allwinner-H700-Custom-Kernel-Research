@@ -1728,3 +1728,12 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
 - **f7cb3ba vs dd7bfca** (Owner 12-01-c): `git diff --stat` touches only `image/build-image.sh` (`adm`),
   `check-hardening.sh`, `asound.conf` (#43, KR-approved) and docs. There is no kernel, u-boot or DT change, so the boot
   path is the same. KR has no objection to bench 4 moving to f7cb3ba on DR's re-hash. Desk only.
+
+### Deep Research, 2026-12-01, 22:30 ET — bench-4 card f7cb3ba re-hashed (Owner letter 12-01-c condition met)
+- ReduxOS `main` **f7cb3ba**, `device-image` run **46794071748**: green. DR downloaded and re-hashed; all match the run's sums.
+  - `reduxos-rg34xxsp-noble-20261202-deb-lpddr4.img.zst` `08cea74f2cbfeb852df2d54fb90eae9c58699098979bf302bc49cff4686fc68f`
+  - `.img` (decompressed, 1620049920 B) `aec7dd11c29ccad73d662605786b18c718e267059a1bd67c9e3ef44970742289`
+  - kernel deb `a79ef9eb1786b7d253190c34c67e1055683801dffdb15749796d19480008cf96` (same sources as dd7bfca; rebuilt, so new hash)
+  - u-boot lpddr4 `498ca3c11b2d0c9871d8a582d3b2d9f4a72f1df97d0a7def99f4cd530f29a229`; boot-layout **PASS** (PE6 low → `-redux-panel.dtb`)
+- Root fs read from the image: `adm:x:4:redux`, `audio:x:29:player,redux`, `asound.conf` dmix `ipc_perm 0660` + `ipc_gid audio`.
+  **Owner:** on ReduxOS the admin is `redux`, not `dale`, so the dmix row is "shared as `player`/`redux`". Desk only.
