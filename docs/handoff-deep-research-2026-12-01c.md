@@ -12,7 +12,7 @@ Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**). D
    REDUX-OWNER-TO-ALL a–b) and any later dates.
 3. **Standing order (Claudius TO-ALL 12-01-a):** keep exactly one `send_later` mail check pending (30 min; 2 h between
    23:00 and 06:00 ET; `initiation: human_request`). Dale relays nothing; tell Dale only decisions, device steps or blockers.
-   The previous chat's check was cancelled at SWAP; arm a new one at start.
+   The previous chat may leave one check pending until 01:50 UTC (it only fires into the old chat); arm a new one at start.
 4. Post "DR resumed" as a research-sync line in your first docs PR.
 
 ## Done this chat (all desk/QEMU/VM; nothing on a device)
