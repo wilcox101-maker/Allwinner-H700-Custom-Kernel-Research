@@ -1705,3 +1705,10 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
 ### Deep Research, 2026-12-01, 20:55 ET — DR resumed
 - New DR chat from [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-01c.md). Merged `main` into #152
   (research-sync conflict, all entries kept). B3-SMALL (#152 + ReduxOS #43) still waits for **KR-REV**; then bench-4 results.
+
+### Kernel Research, 2026-12-01, 21:35 ET — KR-REV ReduxOS #43 (B3-SMALL)
+- **ReduxOS #43 APPROVED** (rg34xxsp, head `9ac804f`): the same change as H700 #152, with admin `redux` in `adm`,
+  dmix `ipc_perm 0660` + `ipc_gid audio`, and the hardening line saying `player` is not in `adm`. The journal is persistent
+  and `TMPFS_POSIX_ACL` is set, so the bench row `getfacl /var/log/journal` → `group:adm` applies here too. Desk only;
+  KR has no API on ReduxOS, so this line is the review.
+- Mail check: nothing new for KR in research-sync or redux-work; Claudius-Maximus still unreachable from this chat.
