@@ -5,11 +5,11 @@
 Items **G3, W3.4, W3.5, W3.6** of the Ghidra plan (Manager files 2026-11-15-e/-f; the plan itself is KR's
 `docs/ghidra-plan.md`). One PR per item; this file is the record.
 
-**Rules:** desk only; **[N]** marks a finding with no public source we know of (Dale, 2026-11-15 02:46); stock files read, never written, never committed; names, addresses, constants, tables and
+**Rules:** desk only; **[N]** marks a finding with no public source we know of (the owner, 2026-11-15 02:46); stock files read, never written, never committed; names, addresses, constants, tables and
 behaviour only, **no decompiled code**. Tags: **[G]** disassembly, **[D]** DT/strings/config, **[V]** device-verified
-(only from a Dale hw-result note). Nothing here is [V].
+(only from a the owner hw-result note). Nothing here is [V].
 
-**Input:** `RG34XXSP-V1.0.6-EN16GB-260526.IMG` (read-only, Dale's PC). Extracts (not committed) in
+**Input:** `RG34XXSP-V1.0.6-EN16GB-260526.IMG` (read-only, the owner's PC). Extracts (not committed) in
 `Downloads\Anbernic RG34xxSP\.FW\re-extracts\`: `boot0.bin` (image 8–128 KiB, SHA-256 `84900f28…`),
 `boot_package.bin` (16,400 KiB + 1,280 KiB, `a636f028…`), `env.img` (partition 2, `8dd964ef…`).
 
@@ -693,12 +693,12 @@ No ioctl is used on `/dev/input` for grabbing (no EVIOCGRAB), on fb0 (mmap only)
 
 ## W3.6. Stock daemons, boot scripts and `/etc`
 
-*Drafted by a DR worker agent from the extracts; DR re-checked `loadapp.sh`'s format conditions and the enabled units. Security findings held privately (Dale).*
+*Drafted by a DR worker agent from the extracts; DR re-checked `loadapp.sh`'s format conditions and the enabled units. Security findings held privately (the owner).*
 
 **Summary (5 lines)**
 1. Init is systemd. The stock app chain is a SysV script: `/etc/init.d/launcher.sh` (S50 only in `rc5.d`, so its generated unit is pulled in by graphical.target). It runs `resize2fs` on `/dev/mmcblk0p6` at every boot, mounts p6 ext4 at `/mnt/vendor`, then backgrounds `loadapp.sh` → endless `dmenu_ln`/`dmenu.bin` loop, all as root with `HOME=/`.
 2. **[D][N]** `loadapp.sh` does all the "system" work at every boot: one-time `resize2fs /dev/mmcblk0p5`, mounts p7 ext4 at `/mnt/data` and p1 (or p8) FAT at `/mnt/mmc`, and **runs `mkfs.ext4`/`mkfs.vfat` on those partitions if blkid finds no filesystem or the mount fails**; it also unmasks and restarts NetworkManager and bluetooth (bluetooth isn't enabled otherwise), or runs the charger UI `charg.dge` when `axp2202-battery/boot_mode`=1.
-3. Enabled at boot: NetworkManager, wpa_supplicant, systemd-resolved, rsyslog, cron, apparmor and the stock timers; hostapd, Bluetooth and timesyncd are not enabled. *Security findings held privately (Dale).*
+3. Enabled at boot: NetworkManager, wpa_supplicant, systemd-resolved, rsyslog, cron, apparmor and the stock timers; hostapd, Bluetooth and timesyncd are not enabled. *Security findings held privately (the owner).*
 4. `logind.conf` sets `HandlePowerKey=ignore` (power key and suspend are owned by the launcher → `pwr_new.sh` → `mem`); `sleep.conf` is all defaults; journald `Storage=none`; `/etc/udev/rules.d` and `hwdb.d` are empty; `modprobe.d` holds only stock Ubuntu blacklists, with no module options.
 5. Kernel 4.9.170: `rc.local` insmods `8821cs.ko` and `/lib/modules/mali_kbase.ko`, and `modules-load.d` → `/etc/modules` loads `rtl_btlpm`; Bluetooth comes up through `rtk_hciattach ttyS1 rtk_h5 115200`. `fstab` is empty; ALSA default is `hw:audiocodec` with the speaker and line-out switches locked on and `digital volume` at 63. Build stamp: `RG34xxSP` / `20260526`.
 
@@ -717,7 +717,7 @@ Tags: **[D]** = from files, strings or the listing; **[G]** = from disassembly (
 | sysinit.target | `apparmor.service`, `systemd-pstore.service` |
 | sockets.target | `uuidd.socket` |
 | network-online.target | `NetworkManager-wait-online.service` |
-| multi-user.target | `NetworkManager`, `wpa_supplicant`, `systemd-resolved`, `networkd-dispatcher`, `rsyslog`, `cron`, `dmesg`, `e2scrub_reap`, `remote-fs.target`  *Security findings held privately (Dale).* |
+| multi-user.target | `NetworkManager`, `wpa_supplicant`, `systemd-resolved`, `networkd-dispatcher`, `rsyslog`, `cron`, `dmesg`, `e2scrub_reap`, `remote-fs.target`  *Security findings held privately (the owner).* |
 | getty.target | `getty@tty1.service` (no autologin drop-in exists). A `serial-getty@ttyS0` is also created automatically by systemd-getty-generator from `console=ttyS0` [I] |
 | timers.target | `dpkg-db-backup`, `e2scrub_all`, `fstrim`, `logrotate`, `man-db`, `motd-news` |
 | Aliases | `syslog.service`→rsyslog, `dbus-fi.w1.wpa_supplicant1`→wpa_supplicant, `dbus-org.freedesktop.nm-dispatcher`→NM-dispatcher, `dbus-org.freedesktop.resolve1`→resolved |
@@ -787,7 +787,7 @@ All of these run as root. "Caller" comes from `strings` of the appfs binaries [D
 | `ntpd.sh` | not found | `ntpdate cn.pool.ntp.org` | `ntpdate` absent; timesyncd not enabled |
 | `setSSH.sh` | dmenu.bin | `systemctl restart ssh` | — |
 | `setBluetooth.sh init/enable/all/restart` | dmenu.bin | Lock `/tmp/.init_bt`; `rtk_hciattach -n -s 115200 ttyS1 rtk_h5 &`; `hciconfig hci0 up`, `lm master`, `auth`; `restart` = stop/start `bluetooth` | — |
-| `setHostapd.sh enable/disable/ssid/password/channel` | dmenu.bin | disable: `kill -9` hostapd, `nmcli networking off`. enable: `ifconfig wlan0 192.168.1.1 up`, `hostapd -B /etc/hostapd/hostapd.conf`. The other actions `sed -i` the ssid, passphrase or channel line in that file | DHCP for clients: held privately (Dale). The `ssid` pattern also matches `ignore_broadcast_ssid` |
+| `setHostapd.sh enable/disable/ssid/password/channel` | dmenu.bin | disable: `kill -9` hostapd, `nmcli networking off`. enable: `ifconfig wlan0 192.168.1.1 up`, `hostapd -B /etc/hostapd/hostapd.conf`. The other actions `sed -i` the ssid, passphrase or channel line in that file | DHCP for clients: held privately (the owner). The `ssid` pattern also matches `ignore_broadcast_ssid` |
 | `setMusic.sh stop` | not found | `kill -9` mplayer (absent) | — |
 | `setNDS.sh run/savedir/stop/recover` | dmenu.bin; ndsCtrl.dge | Runs `/mnt/mmc/ndsCtrl.dge` (FAT override), or `/mnt/mod/ctrl/ndscheat` + the vendor `ndsCtrl.dge`; then `drastic`. Re-links `savestates`/`backup` under `/mnt/vendor/deep/drastic` to `/mnt/{mmc,sdcard}/save_nds/*`; `recover` copies `drastic-back.cfg` → `drastic.cfg` | Writes into p6 |
 | `setPSP.sh language/recover` | dmenu.bin | `sed` of `Language` in `deep/ppsspp/PSP/SYSTEM/ppsspp.ini`; copies `BACK/*` → `SYSTEM` | — |
@@ -882,7 +882,7 @@ No UUIDs or labels are used anywhere; everything goes by the fixed `/dev/mmcblkX
 
 ### 9. Security-relevant facts (stated, not judged)
 
-*Security findings held privately (Dale).*
+*Security findings held privately (the owner).*
 
 ### 10. Version and build identification
 
@@ -943,7 +943,7 @@ cat /usr/lib/os-release
 2. `muos1.bin`/`muos2.bin` are re-skinned builds of `dmenu.bin` ("muOS-style" themes, resources in `/mnt/vendor/res3` and `res4`). Every hardware path, ioctl constant table, the sleep/brightness/volume logic and the `deeplayer` check are identical to dmenu. They differ only in theme/UI, a "Return to old style" item that adds or removes `/mnt/vendor/muos{1,2}.ini`, and (muos2 only) a UI-state file `/tmp/mnos.ini`.
 3. **All 11 stock emulators** (fc, gba ×2, gbc, md, ngp, sfc, sms, pce, wswan, pcsx) carry their own AES-based `deeplayer` check (`checkEncryption`, run once at start). On failure they run `reboot` every 2 s forever. The media and other apps (vp, ap, reader, dinguxCommander, green, xplayerdemo2) and cexpert do not have it.
 4. `vbanext.dge` ships with DWARF macro info that exposes the vendor's platform header. It names every key-mask bit (A/B/X/Y/L1/R1/L2/R2/L3/R3/START/SELECT/MENU/VOL±), lid codes 110/111, `BATTERY_FULL_VAL 4500`, and Actions-Semi leftovers. `asound.state` names the card-0 controls the launchers address by number: id1 `digital volume` 0–63, id2 `lineout volume` 0–31, id4 `SPK Switch`.
-*Security findings held privately (Dale).*
+*Security findings held privately (the owner).*
 
 Tags: **[G]** = from disassembly (addresses are ELF virtual addresses), **[D]** = from strings, config or script text, **[I]** = inference. No code, scripts or configs are reproduced. No keys, passwords or hashes are copied. `stock-gaps/keep.txt` (a 43-line list of the extracted paths) was present but is not an analysis input.
 
@@ -1147,7 +1147,7 @@ Every control has `iface MIXER` and `access 'read write'`, count 1. Three cards:
 
 ### G. ufw
 
-*Security findings held privately (Dale).*
+*Security findings held privately (the owner).*
 
 ---
 
@@ -1195,9 +1195,9 @@ cat /sys/class/extcon/hdmi/state /sys/class/switch/hdmi/state 2>&1   # both HDMI
 
 None. Only the preinstalled python3, strings, file, readelf, arm-linux-gnueabi-objdump and `/home/claude/re-tools/annot.py` were used, plus two helper scripts in `/tmp/gwscripts/` (a feature matrix and an ARM movw/movt resolver; scratch files, not deliverables).
 
-## Device-verified (Redux 2026-11-17, stock, Dale's v1.0 2 GB unit) [V]
+## Device-verified (Redux 2026-11-17, stock, the owner's v1.0 2 GB unit) [V]
 - `/mnt/mod/ctrl/configs/led_exit.cfg` and `led_launch.cfg`, from which stock `dmenu_ln` writes `work_led`, **don't
-  exist** on Dale's unit; `moto` appears only inside emulator binaries (Redux note `2026-11-17-dale-hw-result-7ee31d1.md` #11).
+  exist** on the owner's unit; `moto` appears only inside emulator binaries (Redux note `2026-11-17-dale-hw-result-7ee31d1.md` #11).
 - Filesystem state on the stock card (`fsck -n`, mounted, read-only; `…-2917a5c.md` #2, `…-070427e.md` #4): p5
   `linuxrootfs`, p6 `appfs`, p7 clean. p1 (FAT32) exits 1 only for the dirty/in-use flag (boot-sector offset 65,
   byte 0x41: 01 vs backup 00) while mounted, 29,670 files. TF2's p1 reports "Weird DATE" (rest of the output cut).

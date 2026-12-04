@@ -2,11 +2,11 @@
 
 The build manifest for **ReduxOS**, the mainline-Linux distribution for the Anbernic RG34XX-SP: base, kernel, boot, RAM
 tier, hardware set, app set, security rules and update mechanics. Started by Claudius Maximus on 2026-11-20
-(`REDUXOS-DISTRO-BUILD.md`, Claude Files) and moved here by Deep Research the same day, at Dale's request to begin the
-official distro. **Nothing here has run on an RG34XX-SP**; the gate is K3/K4 on Dale's 2 GB LPDDR4 unit (Q11).
+(`REDUXOS-DISTRO-BUILD.md`, Claude Files) and moved here by Deep Research the same day, at the owner's request to begin the
+official distro. **Nothing here has run on an RG34XX-SP**; the gate is K3/K4 on the owner's 2 GB LPDDR4 unit (Q11).
 Current build results: [`reduxos-beta-build-2026-11-20.md`](reduxos-beta-build-2026-11-20.md). Project state: [`STATUS.md`](STATUS.md).
 
-Rule for this file (Dale, 2026-11-20): it states **what ReduxOS does**. Weaknesses found in Anbernic's stock firmware stay
+Rule for this file (the owner, 2026-11-20): it states **what ReduxOS does**. Weaknesses found in Anbernic's stock firmware stay
 in the private report in Claude Files and are never described here.
 
 ## 1. Base
@@ -16,10 +16,10 @@ in the private report in Claude Files and are never described here.
 | Kernel | Mainline `97d73c8` (7.4-rc2) + our patches + the display layer, as noble `.deb` packages | [R10](kernel-build-r10.md), [R19](r19-display-layer.md) |
 | Boot | u-boot v2026.10 + TF-A v2.14.0, one SPL per DRAM type, reproducible | [R1](r1-boot-chain.md), [R24](r24-image-with-uboot.md) |
 | Panels | `panel-newvision-nv3052c` (PE6 low, selected by u-boot) and `panel-galaxycore-gc9703` (PE6 high, opt-in tree only) | Q8, [R29](r29-gc9703-panel-driver.md) |
-| RAM tier | 2 GB LPDDR4 first (Dale's unit, Q10/Q11); zram + tier defaults | [R13](r13-ram-tier-defaults.md) |
+| RAM tier | 2 GB LPDDR4 first (the owner's unit, Q10/Q11); zram + tier defaults | [R13](r13-ram-tier-defaults.md) |
 
 ## 2. Hardware set: everything on the board that mainline can drive
-Dale (2026-11-20): leave out nothing that benefits this device's hardware. Status per block, all **desk only**:
+The owner (2026-11-20): leave out nothing that benefits this device's hardware. Status per block, all **desk only**:
 
 | Block | Kernel (driver, DT) | Userspace in the image | State |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Dale (2026-11-20): leave out nothing that benefits this device's hardware. Statu
 | Bluetooth | `hci_uart` + `btrtl` on UART1 | `bluez`, `rfkill` | built; config-file gap tracked as K16 |
 | Buttons, lid | `gpio-keys` (buttons; lid on PE7, a wake source) | `evtest` | built |
 | Sticks | `adc-joystick` behind the GPADC mux | `evtest` | built; axes to confirm (K5) |
-| **Rumble motor** | **`pwm-vibrator` on PWM2/PH2, 2 kHz** (new 2026-11-20; motor confirmed on Dale's unit, K13) | force feedback through the input device | built (display layer) |
+| **Rumble motor** | **`pwm-vibrator` on PWM2/PH2, 2 kHz** (new 2026-11-20; motor confirmed on the owner's unit, K13) | force feedback through the input device | built (display layer) |
 | Battery, charger | `axp20x_battery`, `axp20x_usb_power`, 1024 mA (Q5) | sysfs | built |
 | RTC | PCF8563 on R_I2C | `systemd-timesyncd` | built |
 | SD slot 1 | `mmc0` | first-boot growth, exFAT tools | built |
@@ -47,7 +47,7 @@ Dale (2026-11-20): leave out nothing that benefits this device's hardware. Statu
 ### 3.1 Left out
 | Item | Why |
 |---|---|
-| `wiliwili` (Bilibili client from stock) | Dale, 2026-11-20: replaced by the planned YouTube app. ReduxOS is built from Ubuntu packages, so no stock app is ever in it; `image/check-hardening.sh` fails the build if one appears |
+| `wiliwili` (Bilibili client from stock) | the owner, 2026-11-20: replaced by the planned YouTube app. ReduxOS is built from Ubuntu packages, so no stock app is ever in it; `image/check-hardening.sh` fails the build if one appears |
 | Developer tools not needed on a handheld (snapd, qemu-user, OpenMPI, game-streaming clients) | Not in `packages.txt`; the check refuses them |
 
 ### 3.2 Planned: YouTube app (Kernel Research; not in the image yet)
@@ -64,9 +64,9 @@ Network setup is `iwctl` (iwd), not `nmtui`: the image uses iwd + systemd-networ
 | Rule | How |
 |---|---|
 | No shared secrets in the image | SSH host keys and machine-id are made on first boot (`h700-firstboot`); none ship |
-| No root credential shipped | `PermitRootLogin yes` (Dale, 2026-11-20: root SSH is not blocked), but the image sets **no root password** (locked, `!` in `/etc/shadow`, Ubuntu default) and ships **no root `authorized_keys`**, so remote root is unusable until the owner sets their own password or key. No backdoor, no default login. Checked by `check-hardening.sh` and the QEMU smoke test |
+| No root credential shipped | `PermitRootLogin yes` (the owner, 2026-11-20: root SSH is not blocked), but the image sets **no root password** (locked, `!` in `/etc/shadow`, Ubuntu default) and ships **no root `authorized_keys`**, so remote root is unusable until the owner sets their own password or key. No backdoor, no default login. Checked by `check-hardening.sh` and the QEMU smoke test |
 | User password must be changed | the default user's password is expired in the image |
-| SSH | on for the beta (only remote access before the frontend exists); password login for the user account until a key is added; `X11Forwarding no`, `MaxAuthTries 3`. Opt-in SSH is a later choice for Dale |
+| SSH | on for the beta (only remote access before the frontend exists); password login for the user account until a key is added; `X11Forwarding no`, `MaxAuthTries 3`. Opt-in SSH is a later choice for the owner |
 | Firewall on | nftables, `policy drop` on input: loopback, replies, ICMP, DHCP client, SSH only; forward dropped |
 | No phone-home | `motd-news.timer` off; no telemetry added; outbound traffic only when the user starts it |
 | No DHCP/DNS server or hotspot at boot | not installed; a hotspot, if added, starts them only while it runs, with a per-unit key |
@@ -77,7 +77,7 @@ Network setup is `iwctl` (iwd), not `nmtui`: the image uses iwd + systemd-networ
   then `image/build-image.sh` with the kernel `.deb` and the u-boot for the unit's DRAM type. Output:
   `reduxos-rg34xxsp-noble-<date>-deb-uboot-<dram>.img`, checked for licences, display, hardening and boot layout.
 - Test: `image/qemu/smoke-test.sh <img> 512` (also in CI, R23).
-- Distribution: **private beta** (Dale, 2026-11-20): images go to Dale and chosen testers by private link, never as a
+- Distribution: **private beta** (the owner, 2026-11-20): images go to the owner and chosen testers by private link, never as a
   GitHub release. No image or binary is committed.
 - First use of our u-boot is by FEL (RAM only, R2/K4), never by writing a card that holds stock.
 - Updates: reflash for the beta; apt channels and kernel rollback are designed (R8) but not yet served.

@@ -68,9 +68,9 @@ kernel ever reorders keycodes the indices shift.
 2. **No Genesis/Mega Drive or SNES-dedicated cores.** `genesisplusgx`, `picodrive` and `snes9x` are
    non-commercial-licensed and are **not** in Ubuntu main/universe, so they are not in the image.
    SNES runs on `bsnes-mercury-performance` (DFSG-main). Adding the non-free cores would mean
-   building from source and shipping them — a licensing call for Dale, not a desk default.
+   building from source and shipping them — a licensing call for the owner, not a desk default.
 3. **PS1:** both cores now ship — `beetle-psx` (accurate) and **`pcsx_rearmed`** (fast; GPL-2.0,
-   built from source at Dale's request, arm64 dynarec + NEON, pinned `7b0e8f8`, injected not
+   built from source at the owner's request, arm64 dynarec + NEON, pinned `7b0e8f8`, injected not
    committed — see [`reduxos-osk.md`](reduxos-osk.md)'s sibling build scripts and the results doc).
    Which is playable on the A53 is a hardware-test item.
 4. **Codec mixer values are desk-only.** `reduxos-audio-init.sh` uses the mainline control names

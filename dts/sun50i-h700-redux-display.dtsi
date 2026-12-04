@@ -33,7 +33,7 @@
 
 	/*
 	 * Rumble motor: PWM2 on PH2, 2 kHz, as stock drives it (G6); the unit has a motor (K13,
-	 * checked on Dale's unit under stock). Lives here because the H616 PWM driver comes with
+	 * checked on the owner's unit under stock). Lives here because the H616 PWM driver comes with
 	 * the display layer. Full duty = stock level 100. UNVERIFIED on mainline.
 	 */
 	vibrator {
@@ -82,7 +82,7 @@
 
 /*
  * Attach the display engine to the IOMMU (master 0), as upstream sun50i-h6.dtsi does for its mixer0.
- * Bench 1 (2026-11-30, Dale's V2.0 unit, UART): once the video codec attaches a domain, the H616
+ * Bench 1 (2026-11-30, the owner's V2.0 unit, UART): once the video codec attaches a domain, the H616
  * IOMMU translates every master; the mixer had no "iommus", so it scanned out from a physical CMA
  * address and faulted every frame (master 0, dir rd) and the panel stayed black. sun8i-mixer makes
  * the first mixer the DRM DMA device, so with this property framebuffers are mapped through the

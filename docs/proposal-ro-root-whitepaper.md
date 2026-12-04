@@ -1,17 +1,17 @@
-<!-- Submitted by Dale to Claudius, 2026-12-01 18:37 ET: "For your Consideration for future development". Filed by Claudius as a proposal; not adopted. -->
+<!-- Submitted by the owner to Claudius, 2026-12-01 18:37 ET: "For your Consideration for future development". Filed by Claudius as a proposal; not adopted. -->
 
-## Claudius review (2026-12-01) — status: **deferred to after v1** (Dale 18:41: "No effort to develop RAM based boot for ResuxOS v1"); kept for reference
+## Claudius review (2026-12-01) — status: **deferred to after v1** (the owner 18:41: "No effort to develop RAM based boot for ResuxOS v1"); kept for reference
 
 - **Verdict:** sound direction; Phase 1 (ro ext4 root + tmpfs overlay + journaled `data` p3) is the right size of step. Phase 2 stays "later".
 - **Timing:** not before DISPLAY-FREEZE is understood and bench 4 is done. Desk/QEMU work (R44) may start when DR/KR have capacity.
-- **Bench evidence from 12-01 that bears on it (device, Dale):**
+- **Bench evidence from 12-01 that bears on it (device, the owner):**
   - TF2 games card (FAT32) had lost cluster chains from an interrupted write (`chkdsk` freed 128 clusters; no bad sectors) and R39 mounted it `ro` — supports §3.3 and §6.6 (D4).
   - R7 grew root 1,372,585,984 → 63,579,357,184 bytes on first boot — the §5.1 change (grow p3, not p2) applies as written.
   - The persistent journal and a debug service writing to `/boot` were what made today's no-UART diagnosis possible. With `/boot` ro and a volatile journal, keep an explicit **debug/bench** boot label that makes the journal persistent on p3 and allows a diag drop.
   - The Wi-Fi bench route put an iwd profile in `/var/lib/iwd` on the image; under this design that path is a p3 bind (§5.3), so bench tooling must write to p3.
   - RetroArch logged `Saved config` on exit — consistent with §5.3's "written on exit" assumption.
 - **Cheap add for bench 4 (read-only):** K-RO0, `cat /sys/kernel/debug/mmc0/ios`, settles A7.
-- **Who decides:** D1 (adopt), D2 (initramfs vs shim) and D3 (security updates) change the boot chain/update path → **Dale**. D4–D6 → Redux Manager. D7 → KR via K1.
+- **Who decides:** D1 (adopt), D2 (initramfs vs shim) and D3 (security updates) change the boot chain/update path → **The owner**. D4–D6 → Redux Manager. D7 → KR via K1.
 
 ---
 

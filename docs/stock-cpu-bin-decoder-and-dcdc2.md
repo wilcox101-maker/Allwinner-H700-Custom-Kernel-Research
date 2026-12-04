@@ -1,6 +1,6 @@
 # Stock H700 CPU speed-bin decoder, per-bin OPP tables, and DCDC2
 
-Research note, 2026-11-13 (Deep Research chat), answering the Kernel Research chat's 20:20 and 20:45 requests. Static analysis (capstone, arm64) of the stock kernels `4.9.170 #19` (2025-04-12) and `#9` (V1.0.6, 2026-05-26) and their DTBs, read-only copies on Dale's PC. **Desk only; nothing ran on a device.** Only hardware facts are recorded here; no vendor code is copied.
+Research note, 2026-11-13 (Deep Research chat), answering the Kernel Research chat's 20:20 and 20:45 requests. Static analysis (capstone, arm64) of the stock kernels `4.9.170 #19` (2025-04-12) and `#9` (V1.0.6, 2026-05-26) and their DTBs, read-only copies on the owner's PC. **Desk only; nothing ran on a device.** Only hardware facts are recorded here; no vendor code is copied.
 
 > **Correction (2026-11-13, 21:20 ET):** the two kernels are **not** identical. In the 2025 kernel (#19), fuse **0x7C00 → mask 0x2**: it shares the 0x2C00 compare, at file offset 0x5f423c → `mov w0,#2`. In V1.0.6 (#9) it gives name b0/b1 (0x5f4b18 → 0x5f4b98). Every other value maps the same way in both. The Kernel Research chat found this; my earlier "same constants" check didn't test where each branch goes. The table below is **V1.0.6**. Consequence: a chip with fuse 0x7C00 runs the 0x2 table on 2025 firmware (max 1296 MHz @ 1100 mV) but b0/b1 on V1.0.6 (b1 reaches 1512 MHz @ 1160 mV).
 
@@ -21,7 +21,7 @@ Inputs:
 | anything else | mask **0x8** (fallback) | `opp-supported-hw` |
 
 - Masks **0x4, 0x10 and 0x20 are never produced**. The DT entries that use only those bits are dead weight inherited from Allwinner's generic table.
-- The kernel prints the result at boot: `sun50i_cpufreq_nvmem: sun50iw9p1 vf versions:0x<mask>, name:<suffix>`. **Dale's bin is one `dmesg` line away** (below).
+- The kernel prints the result at boot: `sun50i_cpufreq_nvmem: sun50iw9p1 vf versions:0x<mask>, name:<suffix>`. **The owner's bin is one `dmesg` line away** (below).
 
 ### How the stock OPP core uses it (BSP changes vs mainline 4.9)
 - **Mask path:** standard `opp-supported-hw` filtering.
@@ -43,7 +43,7 @@ Inputs:
 What this means for us:
 - **Highest stock voltage at each common step:** 480 @ 900 · 1008 @ 1020 (0x8/c0/c2) · 1200 @ 1100 (0x8/c*) · 1512 @ 1160 (a1/b1). The Kernel Research "never undervolt" draft (480/1008/1200 at each step's maximum) agrees with this table.
 - **Only some bins run above 1344 MHz** (0x1, a1, b0, b1). A single table for all units must stop at 1200 MHz or 1344 MHz unless the bin is known.
-- Custom patch: a mainline `sun50i-cpufreq-nvmem` decoder variant with this mapping was written and compile-tested by the Kernel Research chat (master list R12). Per-chip voltages vs the conservative table is Dale's decision Q2.
+- Custom patch: a mainline `sun50i-cpufreq-nvmem` decoder variant with this mapping was written and compile-tested by the Kernel Research chat (master list R12). Per-chip voltages vs the conservative table is the owner's decision Q2.
 
 ## 3. DCDC2 (Kernel Research 20:45 question)
 - **Stock kernel DT:** DCDC2 (`axp2202-dcdc2`, 0.5–3.4 V, always-on, boot-on) has **no consumer** except Allwinner's `virtual-dcdc2` test node. The Mali node (`arm,mali-midgard`) has **no `*-supply`**. Its GPU table is v1 `operating-points`: 648 MHz @ 960 mV; 600/552/504/456/420 MHz @ 900 mV; `dvfs_status = 1`.
@@ -51,11 +51,11 @@ What this means for us:
 - **Bootloaders:** u-boot's `power_sply` sets `dcdc1_mode`/`dcdc2_mode = 1` but **no `dcdc2_vol`**. boot0 has a PMU name table (dcdc1/2/3/5, aldo…) and an AXP2202 driver. Its DCDC2 setpoint isn't decoded.
 - **Conclusion:** the desk evidence says stock never changes DCDC2 at runtime. The actual boot value needs one read on the running stock unit (below).
 
-## 4. Read-only commands for Dale (stock firmware over SSH; nothing is written)
+## 4. Read-only commands for the owner (stock firmware over SSH; nothing is written)
 ```sh
 dmesg | grep -E 'vf versions|Regulators probed'
 for r in /sys/class/regulator/regulator.*; do
   printf '%s %s uV users=%s\n' "$(cat $r/name)" "$(cat $r/microvolts 2>/dev/null)" "$(cat $r/num_users 2>/dev/null)"
 done
 ```
-Expected: one `vf versions:0x… name:…` line (Dale's bin) and the live `axp2202-dcdc2` voltage. If DCDC2 reads ≥ 960 mV, stock's 648 MHz GPU step is covered at boot; if it reads below that, stock runs 648 MHz under-volted against its own table.
+Expected: one `vf versions:0x… name:…` line (the owner's bin) and the live `axp2202-dcdc2` voltage. If DCDC2 reads ≥ 960 mV, stock's 648 MHz GPU step is covered at boot; if it reads below that, stock runs 648 MHz under-volted against its own table.

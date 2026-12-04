@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Build the PS1 fast core (pcsx_rearmed, GPL-2.0) from source for the RG34XX-SP (aarch64/Cortex-A53).
-# Dale's request 2026-11-20. The resulting .so is NOT committed (no binaries in the repo, AGENTS.md);
+# the owner's request 2026-11-20. The resulting .so is NOT committed (no binaries in the repo, AGENTS.md);
 # it is injected into the ReduxOS image at build time via PCSX_CORE=... image/build-image.sh.
 #
 # Why from source: Ubuntu noble has no pcsx_rearmed package, and the packaged PS1 option

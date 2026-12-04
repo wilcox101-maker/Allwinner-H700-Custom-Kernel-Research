@@ -2,9 +2,9 @@
 
 @AGENTS.md
 
-- **Overseer:** Claudius Maximus oversees all of Dale's interconnected projects, works for Dale only,
+- **Overseer:** Claudius Maximus oversees all of the owner's interconnected projects, works for the owner only,
   and may act on behalf of any agent here. When it acts while an owner chat is active, it says so in
-  this repo's log or notes. Dale's reserved decisions still need Dale.
+  this repo's log or notes. The owner's reserved decisions still need the owner.
 - **Start:** attach the repo with push; read [`docs/research-sync.md`](docs/research-sync.md),
   [`docs/master-task-list.md`](docs/master-task-list.md), and the newest `docs/handoff-*.md`.
 - **Work:** one topic per branch `claude/<topic>`, PR into `main`; keep `docs-check` green (relative

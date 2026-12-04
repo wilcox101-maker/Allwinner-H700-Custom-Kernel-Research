@@ -1,6 +1,6 @@
 # How Anbernic builds and patches the RG34XXSP kernel
 
-Research note, 2026-11-13. Method: static analysis of Anbernic's own binaries on Dale's PC (stock 2025 image `RG34XXSP.img` and the V1.0.6 firmware dated 2026-05-26), compared with public Allwinner SDK documentation, Orange Pi's public H616 kernel tree, mainline u-boot, and community projects. **Anbernic has not published its kernel or u-boot source** (Knulli wiki), so everything below about their *process* is reconstructed from the binaries. Each claim carries an evidence level:
+Research note, 2026-11-13. Method: static analysis of Anbernic's own binaries on the owner's PC (stock 2025 image `RG34XXSP.img` and the V1.0.6 firmware dated 2026-05-26), compared with public Allwinner SDK documentation, Orange Pi's public H616 kernel tree, mainline u-boot, and community projects. **Anbernic has not published its kernel or u-boot source** (Knulli wiki), so everything below about their *process* is reconstructed from the binaries. Each claim carries an evidence level:
 
 - **[C] Confirmed:** read directly from Anbernic's binaries or a primary source.
 - **[I] Inferred:** strongly supported by several pieces of evidence, but not stated anywhere.
@@ -87,7 +87,7 @@ CodeAsm found the same pattern for the RG35XX H:
 - **2025 boot0:** type **8 (LPDDR4)** at **672 MHz**, `DX_ODT 0x08080808`, `DX_DRI 0x0e0e0e0e`, `CA_DRI 0x0e0e`, `ODT_EN 0x7887bbbb`, `TPR10 0x402f6633`.
 - **V1.0.6 boot0:** default set is type **7 (LPDDR3)** at 672 MHz (`06060606 / 0d0d0d0d / 1919 / 9988eeee`), with the `DRAM.ext` strap table switched on. Fully decoded in `docs/r3-v106-boot0-dram-sets.md`: PH6/7/8/10 straps; index 15 → LPDDR4, 14 → LPDDR3.
 - The `dram_type = 3` / `dram_clk = 792` values in the stock kernel DTB are **template values**: boot0 ignores them.
-- **Mainline link [C]:** mainline u-boot's `anbernic_rg35xx_h700_defconfig` uses the 2025 boot0 drive/ODT values (`DRAM_CLK=672`, `DX_ODT=0x08080808`, `DX_DRI=0x0e0e0e0e`, `CA_DRI=0x0e0e`, `ODT_EN=0x7887bbbb`, `TPR10=0x402f6633`, LPDDR4). Mainline's numbers were taken from Anbernic's boot0, which is how the community made mainline DRAM init possible. **Dale's 2025 board uses the same LPDDR4 parameters**, pending a boot test.
+- **Mainline link [C]:** mainline u-boot's `anbernic_rg35xx_h700_defconfig` uses the 2025 boot0 drive/ODT values (`DRAM_CLK=672`, `DX_ODT=0x08080808`, `DX_DRI=0x0e0e0e0e`, `CA_DRI=0x0e0e`, `ODT_EN=0x7887bbbb`, `TPR10=0x402f6633`, LPDDR4). Mainline's numbers were taken from Anbernic's boot0, which is how the community made mainline DRAM init possible. **The owner's 2025 board uses the same LPDDR4 parameters**, pending a boot test.
 - Boot0 sits at 8 KiB, the u-boot "boot package" (u-boot, ATF, SCP, DTB in Allwinner's TOC format) at 16,400 KiB, and the first partition at 36 MiB (Knulli guide + our GPT read) [C]. The u-boot environment selects `setargs_mmc` and `boot_normal=sunxi_flash read 45000000 boot;bootm 45000000` [C].
 
 ### 2.5 Root filesystem and module install [C]
@@ -152,7 +152,7 @@ There's **one image for both boards**, which is why stock firmware can boot old 
 - Confirm on hardware: our 2025 board boots with mainline `lpddr4` u-boot (K2 via the ROCKNIX DDR4 image, or the FEL test K4).
 
 ## Sources
-Local, read-only (Dale's PC):
+Local, read-only (the owner's PC):
 - `RG34XXSP.img` (2025): GPT, boot0 @ 8 KiB, p4 `boot.img`
 - `.FW/RG34XXSP-V1.0.6-EN16GB-260526/{2.env,3.boot,4.rootfs}.img` and the `.IMG` raw head
 

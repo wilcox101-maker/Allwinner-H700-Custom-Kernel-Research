@@ -9,8 +9,8 @@ For the next Deep Research chat in the "H700 Allwinner Custom Kernel Research" P
 
 ## State
 - **Device:** unavailable for kernel research until Redux **v0.5**. All device tasks are logged as `blocked: device` (K1–K15) in the master list; K16 (BT config) is still to be added.
-- **Network:** Dale switched Capabilities to **all websites** (21:30). `ports.ubuntu.com` (HTTPS) is confirmed working. Kernel.org, Launchpad, GitLab and the others should now work too; untested.
-- **Dale's PC (via the device bridge):** stock images are in `Anbernic RG34xxSP\RG34XXSP.img` (2025). V1.0.6 is under `.FW`. Read only: never write to images or cards. VM scratch is `$HOME/fx`: unpacked boot images, extracted u-boot/DTB, `fw/` (stock BT firmware dumped read-only). `debugfs` reads the image's p5 rootfs at `?offset=$((92577792*512))`.
+- **Network:** the owner switched Capabilities to **all websites** (21:30). `ports.ubuntu.com` (HTTPS) is confirmed working. Kernel.org, Launchpad, GitLab and the others should now work too; untested.
+- **The owner's PC (via the device bridge):** stock images are in `Anbernic RG34xxSP\RG34XXSP.img` (2025). V1.0.6 is under `.FW`. Read only: never write to images or cards. VM scratch is `$HOME/fx`: unpacked boot images, extracted u-boot/DTB, `fw/` (stock BT firmware dumped read-only). `debugfs` reads the image's p5 rootfs at `?offset=$((92577792*512))`.
 - **The cloud workspace does not carry over.** R5 scripts are copied to `Claude Files\h700-ubuntu-research\r5\`.
 
 ## Done (desk only; nothing validated on hardware)
@@ -45,7 +45,7 @@ R3 V1.0.6 boot0 DRAM sets → R13 RAM-tier defaults → R6 Mesa/Panfrost in nobl
 - Add device task **K16** to `claude/master-task-list.md` (Kernel Research edited it at 21:55: read it first, then merge). Its R4 row may also need marking done.
 - Read Kernel Research 21:55 in the sync file: charge voltage capped at 4.10 V, speaker delay patches, R14/R15 done, Q5/H5 added.
 
-## Waiting on Dale
+## Waiting on the owner
 - Decisions Q1–Q5 in the master list: thermal trip, CPU voltages, PE6-high mapping, outdated Project instructions, charge current (Q5, from KR).
 - Redux hand-offs H1–H3 (+ KR H5): not yet sent as a DR file; H4 is done (KR package j carries K1–K15).
 

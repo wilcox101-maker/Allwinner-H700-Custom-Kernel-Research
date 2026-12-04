@@ -12,7 +12,7 @@ Tags: **[G]** static analysis of the stock kernel, **[D]** device tree / strings
   per-chip masks or voltage-name suffixes; mainline maps it to `speed0`–`speed5`.
 - **For 4 of the 12 fuse values below, mainline (with ROCKNIX's table) allows a higher CPU step than stock
   ever runs on that chip** [G][D][N] (`0x2C00`, `0x5D00`, `0x6000`, any unknown value). K22 must treat those units as
-  untested at the top steps; Dale's unit needs its fuse value first (device check 1).
+  untested at the top steps; the owner's unit needs its fuse value first (device check 1).
 - Both use the chip revision for some values, from different sources (stock: `sunxi_get_soc_ver`; mainline:
   SMCCC SOC_ID revision). Whether they agree is device task K8.
 
@@ -56,7 +56,7 @@ table; `*` = 1512 MHz is boost only (Expert Mode).
 | `dev_pm_opp_of_cpumask_add_table_by_soc_bin` | …84bec50 | Loads the bin's OPP table (see Redux map) |
 | `sys_info_show`, `key_info_show` | …84975c0, …84974d4 | `sunxi_info` sysfs: chip id / SoC version text |
 
-## How mainline would see Dale's unit
+## How mainline would see the owner's unit
 Unknown until the fuse is read. If it is one of the four "higher step" rows, K22 must start at stock's top step
 for that chip and raise only after the stress test passes; the board tree can drop the extra steps for that
 grade. Patch 0001 (our stock-decoder port, R12) remains the fallback that reproduces stock exactly.

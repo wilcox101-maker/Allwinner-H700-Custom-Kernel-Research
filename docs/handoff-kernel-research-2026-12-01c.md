@@ -2,13 +2,13 @@
 
 Repo copy of the Project doc `claude/handoff-kernel-research-2026-12-01c.md`. It replaces
 [`handoff-kernel-research-2026-12-01.md`](handoff-kernel-research-2026-12-01.md) for current state; the role, chain,
-repo and tooling rules there still apply: Owner → Manager → Claudius → Dale; branch `claude/<topic>` + PR into H700
+repo and tooling rules there still apply: Owner → Manager → Claudius → the owner; branch `claude/<topic>` + PR into H700
 `main`; KR never self-merges; KR is read-only on Redux CFW and ReduxOS.
 
 ## Standing order (unchanged)
-Dale relays nothing. KR fetches its own mail: Claudius-Maximus `letters/<date>/` (`…TO-KR…`, `…TO-ALL…`), redux-work
+The owner relays nothing. KR fetches its own mail: Claudius-Maximus `letters/<date>/` (`…TO-KR…`, `…TO-ALL…`), redux-work
 `Claude Files`, and research-sync "→ KR" lines. Keep **one** `send_later` mail check every 30 min (2 h between 23:00 and
-06:00 ET). Answer with a research-sync line via a docs PR. Tell Dale only about decisions, device steps or blockers.
+06:00 ET). Answer with a research-sync line via a docs PR. Tell the owner only about decisions, device steps or blockers.
 Put the board id (`rg34xxsp`) in every branch, PR and commit name. **KR-REV of any DR kernel/DT PR comes first.**
 Run `TZ=America/New_York date` before writing any research-sync time stamp.
 
@@ -25,7 +25,7 @@ Run `TZ=America/New_York date` before writing any research-sync time stamp.
   (`lcd-controller`), so the list is 9 lines.
 - **Bench 4 (12-02):** card **dd7bfca** (Owner 12-01-b), run sheet ReduxOS #44/#45: F1 watch, F2 = KR's list,
   F3 `video_threaded=false`, F4 `iommuoff`. KR letter to Owner 12-01-a is in Claudius-Maximus.
-- **ReduxDS** (private, on Dale's PC, now **`1ba1d52`**):
+- **ReduxDS** (private, on the owner's PC, now **`1ba1d52`**):
   - `docs/DYNAREC-PLAN.md`. Reuse check done: dynarmic emulates user mode only and its upstream is frozen since
     2024-03; lunatic has no AArch64 host. So the decision is to write our own JIT in C.
   - Step 0 `tools/bench_cpu`.
@@ -35,7 +35,7 @@ Run `TZ=America/New_York date` before writing any research-sync time stamp.
   - Tests: 21 pass + `gxrom` n/a (no ARM toolchain on the PC VM).
 
 ## Next
-1. Bench 4 (Dale's time, 12-02): turn the F2 output into H1–H4. No kernel change before that. Record `[V]` from the
+1. Bench 4 (the owner's time, 12-02): turn the F2 output into H1–H4. No kernel change before that. Record `[V]` from the
    read-out.
 2. KR-REV of any DR kernel/DT PR as it arrives.
 3. ReduxDS step 1c as designed: `REDUXDS_TIMING=cycles` switch, default unchanged, compare against the step model.

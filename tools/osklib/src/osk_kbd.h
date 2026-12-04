@@ -4,7 +4,7 @@
  * (frontend/term/osk.c, Redux dd65506; not changed here). Each layout key's bytes (or shifted bytes) are turned
  * into a Linux key code plus Shift for a US layout (osk_keymap_lookup); Ctrl becomes a real KEY_LEFTCTRL press.
  *
- * RetroArch rule (Dale 2026-11-18 11:23): while RetroArch runs, Esc (quits the emulator) and F1 (opens its menu) are
+ * RetroArch rule (the owner 2026-11-18 11:23): while RetroArch runs, Esc (quits the emulator) and F1 (opens its menu) are
  * left off the keyboard: osk_kbd_set_retroarch(k, 1) makes osk_kbd_type refuse them, and osk_key_hidden() tells the
  * drawer to leave them out. There is no hold guard.
  * Return values: 0/1 on success, -errno on failure.

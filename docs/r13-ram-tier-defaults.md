@@ -10,7 +10,7 @@ Deep Research, 2026-11-13. **Desk + QEMU only (Ubuntu's generic kernel, `virt`, 
 |---|---|---|---|
 | **T512** | revised board | LPDDR3 | ~386 MB of 454 MB |
 | **T1G** | revised board | LPDDR3 | ~820 MB of 956 MB |
-| **T2G** | original board (Dale's unit) | LPDDR4 | ~1820 MB of 1959 MB |
+| **T2G** | original board (the owner's unit) | LPDDR4 | ~1820 MB of 1959 MB |
 
 - **With our own kernel (KR R18, same rootfs, QEMU):** MemTotal +26 MB and MemAvailable +31–37 MB at every size; **~423 MB available at 512 MB**, slab 19.5 MB instead of 32 MB. So T512 has a bit more headroom than the table shows.
 - The tier is simply **MemTotal at boot**; nothing else needs detecting. Where a setting must differ per tier, it uses systemd's `ConditionMemory=` (compares physical RAM; operators `<`, `<=`, `>=` …), so one image serves all three without a first-boot script.
@@ -74,7 +74,7 @@ Reading it:
 - Single emulated runs on Ubuntu's generic kernel: indicative only.
 
 ## 5a. CPU, thermal and charging defaults across the tiers (DR, 2026-11-15; desk only)
-Decisions Q1, Q2, Q5 (Dale, 2026-11-14) and KR's R11 cooling map, read back from the DTB that ships in our kernel
+Decisions Q1, Q2, Q5 (the owner, 2026-11-14) and KR's R11 cooling map, read back from the DTB that ships in our kernel
 package (`linux-image-7.4.0-rc2-rg34xxsp`, `sun50i-h700-anbernic-rg34xx-sp-redux.dtb`, decompiled) and the package's
 `.config`. **Nothing here ran on an H700.**
 
@@ -111,7 +111,7 @@ unit with the same speed bin gets.
   `voltage-max-design-microvolt = 4100000` (4.10 V, stock's cap) in the battery node, until K14.
 - **For K22 (stress test):** run it also **while charging** at 1024 mA (both heat sources at once), log
   `thermal_zone*/temp` and `cpufreq/scaling_cur_freq`, and confirm (a) throttling begins near 70 °C, (b) the unit
-  never reaches 115 °C, (c) 1416 MHz is stable at 1.10 V on Dale's bin; boost on and off.
+  never reaches 115 °C, (c) 1416 MHz is stable at 1.10 V on the owner's bin; boost on and off.
 
 ## 6. Files
 | Path | Purpose |

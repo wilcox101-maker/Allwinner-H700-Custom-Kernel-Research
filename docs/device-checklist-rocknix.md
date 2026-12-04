@@ -1,6 +1,6 @@
 # Device checklist: ROCKNIX 20261101 on a spare card (one session)
 
-For Dale. **Spare card only. The stock card comes out and stays out.** Nothing is written to the stock
+For the owner. **Spare card only. The stock card comes out and stays out.** Nothing is written to the stock
 card or to the device's own storage. Purpose: learn what a mainline kernel already does on this exact
 unit before Phase 2. Background: [kernel-findings-2026-11-13.md](kernel-findings-2026-11-13.md). Prepared
 2026-11-13. Nothing below has been run yet.
@@ -60,4 +60,4 @@ dmesg > /storage/dmesg-rocknix.txt
 ```
 Copy `dmesg-rocknix.txt` and the outputs off the card. Afterwards: power off, put the stock card back.
 
-Results go to the owner chat as one hw-result note (Dale's words plus the logs).
+Results go to the owner chat as one hw-result note (the owner's words plus the logs).

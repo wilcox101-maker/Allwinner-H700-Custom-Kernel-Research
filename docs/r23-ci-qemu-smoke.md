@@ -1,6 +1,6 @@
 # R23: QEMU boot smoke test of the image in CI
 
-Deep Research, 2026-11-14. Assigned by the Manager chat, approved by Dale (GO). **QEMU only**: this proves that
+Deep Research, 2026-11-14. Assigned by the Manager chat, approved by the owner (GO). **QEMU only**: this proves that
 the userspace, our kernel package, first boot and the card layout work together. It says nothing about the
 RG34XX-SP's own hardware (display, input, Wi-Fi, PMIC, suspend); those stay device tasks (K-IDs).
 

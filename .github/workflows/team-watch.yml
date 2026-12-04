@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Team-board watchdog (Dale, 2026-11-30 23:03: "Yes"). Every 4 h in the daytime (US Eastern) it runs the read-only
+# Team-board watchdog (the owner, 2026-11-30 23:03: "Yes"). Every 4 h in the daytime (US Eastern) it runs the read-only
 # scripts/team_watch.py against docs/team-board.md. If any open row has had no commit/PR naming its id for 6 h, it posts
 # the paste-ready nudges as a comment on the "Team board" issue (created on first use). Silent when nothing is stalled,
 # and skips a comment if the same rows were already reported in the last 12 h. Changes no code, no files, no PRs.

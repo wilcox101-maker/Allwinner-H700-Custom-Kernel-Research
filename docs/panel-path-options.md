@@ -1,6 +1,6 @@
 # PANEL-PATH: lighting the RG34XX-SP panel in ReduxOS without committing category-C data
 
-Deep Research, 2026-12-01 (Manager letter 12-01-a, item 1). Desk only; nothing has run on a device. **Dale decides.**
+Deep Research, 2026-12-01 (Manager letter 12-01-a, item 1). Desk only; nothing has run on a device. **The owner decides.**
 Context: ReduxOS #22 holds the display layer A/B. The init tables in H700 `patches/linux-display/0003` (NV3052C, PE6 low)
 and `0005` (GC9703, PE6 high) are category C (copied from the vendor u-boot), so ReduxOS can't carry them
 (PROVENANCE.md, clean-room line of 2026-11-21).
@@ -36,9 +36,9 @@ So any route that lights the panel today uses the stock sequence; the only quest
    that contains a `*.panel` file.
 5. H700 research repo is unchanged (Q8 holds there).
 
-## Checks before Dale's call (desk, no device)
+## Checks before the owner's call (desk, no device)
 - Series 937983 applies and builds W=1 on torvalds `97d73c8` (arm64); DT schema check passes.
-- Generator round-trip from Dale's stock images reproduces ROCKNIX's files (already recorded once; re-run in ReduxOS CI
+- Generator round-trip from the owner's stock images reproduces ROCKNIX's files (already recorded once; re-run in ReduxOS CI
   is not possible without stock data, so this stays a local check).
 - Device rows (bench): v1 and v2 units light; missing file → dark screen, SSH reachable.
 
