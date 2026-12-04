@@ -1,5 +1,5 @@
 # ReduxOS BIOS reference — filenames + md5 + size only (NO BIOS content is shipped).
-# Generated from Dale's own known-good RG34XX-SP BIOS set, 2026-11-20. Drop matching files into
+# Generated from the owner's own known-good RG34XX-SP BIOS set, 2026-11-20. Drop matching files into
 # <games>/bios/ and run redux-bios-check. Add your own rows for anything not listed.
 #filename	md5	bytes
 128p-0.rom	a249565f03b98d004ee7f019570069cd	16384

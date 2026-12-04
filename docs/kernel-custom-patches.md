@@ -100,10 +100,10 @@ All three go into the u-boot FIT (`CONFIG_OF_LIST`) and into `/boot/dtbs`.
   decoder lives only in the stock kernel binary.
 - **Superseded:** an early fit-by-shape attempt is replaced by the decoded mapping in §2a.
 
-**Decided 2026-11-14 (Q2, Dale):** the Redux trees use ROCKNIX's H700 table, i.e. upstream's H616
+**Decided 2026-11-14 (Q2, the owner):** the Redux trees use ROCKNIX's H700 table, i.e. upstream's H616
 table with ROCKNIX's changes (1032 MHz dropped, 1320 MHz also for speed5, 1512 MHz boost-only via
 Expert Mode, 480 MHz as suspend OPP), in `dts/sun50i-h700-redux-cpu-opp.dtsi`; stress test on
-Dale's unit before use, raise a failing step to stock's voltage. The bin-agnostic stage below is
+The owner's unit before use, raise a failing step to stock's voltage. The bin-agnostic stage below is
 **dropped**; stages 2–3 (stock per-bin tables, `-reduxstock`) stay as the fallback.
 
 **Design, in three stages (history):**
@@ -113,7 +113,7 @@ Dale's unit before use, raise a failing step to stock's voltage. The bin-agnosti
    - It can't undervolt any chip relative to stock, and it stays inside stock frequencies and the
      upstream `vdd-cpu` limits (0.90–1.16 V).
    - The cost is losing the top steps (1296–1512) until stage 2 or 3.
-2. **Per unit:** read the fuse and the stock frequency list on Dale's unit (checklist step 0,
+2. **Per unit:** read the fuse and the stock frequency list on the owner's unit (checklist step 0,
    updated). That gives one fuse→stock-bin pair, enough to give **his** chip its full stock table
    under the upstream speed index the same fuse decodes to.
 3. **General (custom kernel patch).** Recover Anbernic's decoder from the stock kernel binary,
@@ -126,7 +126,7 @@ Dale's unit before use, raise a failing step to stock's voltage. The bin-agnosti
    to the stock image, so the decoder extraction is offered to it in `research-sync.md`.
 
 ### 2a. Stock decoder recovered (2026-11-13; corrected 21:10 ET)
-**Method.** Read-only disassembly of Dale's two stock kernels: the 2025 image partition 4
+**Method.** Read-only disassembly of the owner's two stock kernels: the 2025 image partition 4
 (`#19`, decoder at file offset `0x5f41c0`) and V1.0.6 `3.boot.img` (`#9`, at `0x5f4a90`). Tools:
 `aarch64-linux-gnu-objdump` and `../tools/findconst.py`. The Deep Research chat decoded the same
 routine independently ([`stock-cpu-bin-decoder-and-dcdc2.md`](stock-cpu-bin-decoder-and-dcdc2.md)), and the results agree except
@@ -178,7 +178,7 @@ by `../tools/gen_cpu_opp_stock.py`:
   Existing H6/A100/H616 boards are unchanged.
 - **Compile:** `make ARCH=arm64 defconfig` plus `W=1 drivers/cpufreq/sun50i-cpufreq-nvmem.o` with
   aarch64-linux-gnu-gcc 13.3: no warnings. `checkpatch.pl`: 0 errors and 0 warnings
-  (`--no-signoff`; Dale adds his Signed-off-by if it ever goes upstream).
+  (`--no-signoff`; the owner adds his Signed-off-by if it ever goes upstream).
 - **Logic test:** `../tests/xlate_test.c` builds the patched function against stubs. 28 cases pass:
   every fuse value, the c1/c2 range edges, missing aux cells, unknown revision, and `rev & 7`.
 - **DT side.** The generated `../dts/sun50i-h700-redux-cpu-opp-stock.dtsi` now declares the two
@@ -204,7 +204,7 @@ by `../tools/gen_cpu_opp_stock.py`:
   - That is at or above every stock bin's voltage at those steps.
   - Note that stock bin a1 has no 1008 step (it has 1032 at 900 mV). 1008 at 1020 mV sits
     inside a1's own curve (1032 at 900, 1104 at 950), so it overvolts but never undervolts.
-- **Dale's chip.** Checklist step 0 reads the fuse, and on stock `dmesg | grep 'vf versions'` shows
+- **The owner's chip.** Checklist step 0 reads the fuse, and on stock `dmesg | grep 'vf versions'` shows
   the stock result directly (Deep Research found that log line).
 
 ## 3. Sticks
@@ -223,7 +223,7 @@ clicks exist physically on the RG34XX-SP is part of the same check.
 The **CPU cost of 16 ms polling** (four mux settles and four GPADC reads per poll) still needs
 measuring. If it's high, the next step is an IIO buffered or triggered read.
 
-## 4. Thermal (Dale decides)
+## 4. Thermal (the owner decides)
 - **Default (draft DT):** upstream's trips: CPU 60/70 °C passive and 110 °C critical; GPU, VE and
   DDR 110 °C critical.
 - **Option (a):** `sun50i-h700-redux-stock-thermal.dtsi` puts the CPU critical trip back to 115 °C
@@ -287,7 +287,7 @@ measuring. If it's high, the next step is an IIO buffered or triggered read.
 SYSTEM_SUSPEND, the PSCI driver registers suspend-to-RAM, and `/sys/power/mem_sleep` should offer
 `deep` and select it.
 
-**Test ladder** (Dale, spare card only, UART if available). BL31 prints to the UART:
+**Test ladder** (the owner, spare card only, UART if available). BL31 prints to the UART:
 1. Boot log: `PSCI: System suspend available (SRAM stub …, DRAM type 8 @ 672 MHz)`.
    `No suspend stub matches this DRAM` means a stub or DRAM-config mismatch; stop there.
 2. `cat /sys/power/mem_sleep` shows `[deep]`.
@@ -325,7 +325,7 @@ Sources: Redux `reference/stock-202505/board.dts`; torvalds/linux `97d73c8`
 | Rumble | `moto_pwm_gpio` PH2 | none | **not added yet; now worth doing**: motor confirmed on the SP (K13 [V], Redux 2026-11-17). Needs a PWM node for the H616 plus a `pwm-vibrator` node on PWM2/PH2 |
 
 Also found: Redux's `docs/hardware-map.md` says the SP lacks "the analog-stick mux". The same document
-confirms two sticks on Dale's unit, so that header note is stale for the mux.
+confirms two sticks on the owner's unit, so that header note is stale for the mux.
 
 ## 9. Verification status (2026-11-13 21:50 ET, updated 22:10 ET; all desk)
 Against torvalds/linux `97d73c8` (v7.4-rc2) with aarch64-linux-gnu-gcc 13.3 and dtschema (PyPI,
@@ -381,7 +381,7 @@ SP tree lacks. Key *codes* follow upstream's gamepad convention, not stock's.
   ARM/Allwinner sunXi, so no MAINTAINERS change is needed.
 - **Not run:** no boot. Axis signs and stick clicks need K5.
 
-**Before any upstream submission** (Dale's call, not before K5):
+**Before any upstream submission** (the owner's call, not before K5):
 - The kernel's AI-assistant rules (`Documentation/process/coding-assistants.rst` and
   `generated-content.rst` at `97d73c8`) say a tool must never add `Signed-off-by`; the human
   submitter adds it after reviewing. They also ask for the tool's part to be disclosed in the

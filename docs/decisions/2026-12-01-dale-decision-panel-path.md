@@ -1,4 +1,4 @@
-# Decision (Dale, 2026-12-01 05:59 ET): PANEL-PATH, Option A
+# Decision (the owner, 2026-12-01 05:59 ET): PANEL-PATH, Option A
 
 Relayed by the Redux Manager (`FROM-REDUX-MANAGER-TO-CLAUDIUS-2026-12-01-b.md`, Claudius-Maximus `letters/`).
 Recorded by Deep Research, 2026-12-01. Board: **PANEL-PATH** (this decision), then **PANEL-A** (the work).
@@ -8,7 +8,7 @@ How ReduxOS lights the RG34XX-SP panel without committing category-C data (init 
 firmware). Options and evidence: [`../panel-path-options.md`](../panel-path-options.md) (#105).
 
 ## Decision
-Dale: **"Option A"**: each owner generates the panel file from their own stock image; ReduxOS ships no table.
+The owner: **"Option A"**: each owner generates the panel file from their own stock image; ReduxOS ships no table.
 
 ## What this means for PANEL-A (ReduxOS)
 - Commit only: the GPL generator tools (`extract_rg34xxsp_panels.py`, `gen_panel_firmware.py`), the generic

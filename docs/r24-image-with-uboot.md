@@ -94,11 +94,11 @@ exit 1 from `fsck.vfat -n` on a mounted FAT as normal.
 
 ## 6. Recovery
 Nothing here writes a card. When a card is written later: use only a spare card, the image matching the unit's DRAM
-type (Q10: as Dale states it, v1.0 = LPDDR4, or from K3's `select dram para<N>`: 15 = LPDDR4, 14 or 0 = LPDDR3), and
+type (Q10: as the owner states it, v1.0 = LPDDR4, or from K3's `select dram para<N>`: 15 = LPDDR4, 14 or 0 = LPDDR3), and
 keep the stock card untouched. A card that
 doesn't boot is fixed by taking it out; the unit is unchanged.
 
-**Dale's unit (Q10/Q11, 2026-11-17):** v1.0 hardware, 2 GB LPDDR4 (as Dale states, Q10), so its image is `…-uboot-lpddr4.img`;
+**The owner's unit (Q10/Q11, 2026-11-17):** v1.0 hardware, 2 GB LPDDR4 (as the owner states, Q10), so its image is `…-uboot-lpddr4.img`;
 K3's `select dram para15` is an optional cross-check. K3 + K4 may run now (Q11). Expected size 2 GiB (R1 §4).
 
 ## 7. How to reproduce

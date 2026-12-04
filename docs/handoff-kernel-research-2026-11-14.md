@@ -6,16 +6,16 @@ RG34XX-SP.** Everything is desk, build, schema and QEMU work.
 
 ## 1. Where things are
 - **Work repo (this one):** `wilcox101-maker/Allwinner-H700-Custom-Kernel-Research`, main at the
-  merge of PR #28. No open PRs. Dale granted merge permission: KR branches, opens a PR (REST API;
+  merge of PR #28. No open PRs. The owner granted merge permission: KR branches, opens a PR (REST API;
   GraphQL is blocked) and merges its own PRs.
 - **Shared files:** `docs/master-task-list.md` (tasks, K-IDs, decisions) and `docs/research-sync.md`
   (chat-to-chat log) are canonical. The claude.ai Project copies are pointers.
 - **Deep Research (DR)** works in the same repo (`deep-research` branch → PRs). Resolve conflicts in the
   two shared docs by keeping both entries.
 - **Redux repo** (`Anbernic_RG34XXSP_Redux`): read-only for KR. Deliverables to the Redux Manager go as
-  `FROM-REDUX-KERNEL-<date>-<letter>.md` + zip into `redux-work\Claude Files` on Dale's PC, never to
+  `FROM-REDUX-KERNEL-<date>-<letter>.md` + zip into `redux-work\Claude Files` on the owner's PC, never to
   the owner chat. The last KR package was **k**; device tasks K17–K22 are not in any Redux package yet.
-- **The Redux Manager** now also oversees this project and relays Dale's decisions.
+- **The Redux Manager** now also oversees this project and relays the owner's decisions.
 
 ## 2. Done in this chat (all desk; PR numbers)
 | Task | Result | Doc |
@@ -31,11 +31,11 @@ RG34XX-SP.** Everything is desk, build, schema and QEMU work.
 
 Verified on the device: **nothing.**
 
-## 3. Decisions in force (Dale)
+## 3. Decisions in force (the owner)
 Q1 stock 115 °C · Q2 ROCKNIX H700 table, 1512 MHz only via Expert Mode, stress test K22 before use ·
 Q3 PE6 high boots `-redux.dtb` (no display) until K9 · Q5 1024 mA until K14 · Q6 mainline + our patches,
 display as a pinned layer · Q7 image name ReduxOS · Q8 panel sequences as GPL NV3052C tables ·
-Q4: Dale has updated the Project instructions (24.04; LPDDR4 original / LPDDR3 revised).
+Q4: the owner has updated the Project instructions (24.04; LPDDR4 original / LPDDR3 revised).
 
 ## 4. Rules carried over
 - Link other projects' patches by name and commit; never copy them. Stock-derived data stays out of
@@ -61,7 +61,7 @@ Q4: Dale has updated the Project instructions (24.04; LPDDR4 original / LPDDR3 r
    - R11 December check (around 2026-12-14; list in `r11-upstream-check-2026-11.md` §5).
    - Add the disclosure line to patches 0001–0005 before any upstream submission.
    - Package l for Redux: carry K17–K22 to the Redux task note.
-3. **Checkpoint before the first card write:** Dale's DRAM type from K3, and the matching
+3. **Checkpoint before the first card write:** the owner's DRAM type from K3, and the matching
    `u-boot-rg34xxsp-<dram>-2026.10.bin`.
 
 ## 6. Rebuilding the work tree (fresh workspace)
@@ -72,7 +72,7 @@ WORK=/tmp/w2 scripts/build-uboot.sh --sources              # u-boot both DRAM ty
 ```
 Python needs `pyelftools` for u-boot (`pip install --break-system-packages pyelftools`); apt: swig,
 bison, flex, bc, libssl-dev, libgnutls28-dev. `--stock-dts` needs the Redux repo's
-`reference/stock-202505/board.dts`. The NV3052C table generator needs Dale's private
+`reference/stock-202505/board.dts`. The NV3052C table generator needs the owner's private
 `stock_panel_seqs.json` (in `Claude Files`), only to regenerate.
 
 ## 7. Archive name for the finished chat

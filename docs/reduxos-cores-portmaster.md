@@ -1,6 +1,6 @@
 # ReduxOS R36: source-built cores, launcher, PortMaster (desk/QEMU only)
 
-Dale, 2026-11-20: match the Stock OS Mod's systems, with no proprietary content. This adds the
+The owner, 2026-11-20: match the Stock OS Mod's systems, with no proprietary content. This adds the
 emulator **cores** and a **PortMaster** port on top of the games/BIOS framework
 ([`reduxos-games-and-bios.md`](reduxos-games-and-bios.md)). **Nothing here has run on an RG34XX-SP.**
 Loading a core in QEMU is not playing a game: speed (N64, Dreamcast, PSP, arcade) needs the device.
@@ -14,7 +14,7 @@ Loading a core in QEMU is not playing a game: speed (N64, Dreamcast, PSP, arcade
 - No binary is committed. The image injects them with `CORES_DIR=<out> image/build-image.sh`, with
   licences in `/usr/share/doc/reduxos-cores/`.
 - Licences: most are GPL/LGPL/zlib/MIT. **Non-commercial:** fbneo, mame2003_plus, picodrive, bluemsx.
-  That's fine for Dale's private build; never ship them in a public or commercial release (R9).
+  That's fine for the owner's private build; never ship them in a public or commercial release (R9).
 
 | Systems | Core | Size (stripped) |
 |---|---|---|

@@ -8,7 +8,7 @@ Usage:
 Input: stock_panel_seqs.json written by tools/extract_rg34xxsp_panels.py from a stock Anbernic
 V1.0.6 image (the sequence lives in the stock u-boot, U-Boot 2018.05, a GPL-2.0+ program; the
 2025 firmware used PE6 high for an older, different panel and is refused here). Decision Q8
-(Dale, 2026-11-14) puts the board's two panel sequences into GPL-2.0 kernel source.
+(the owner, 2026-11-14) puts the board's two panel sequences into GPL-2.0 kernel source.
 
 The command list is prepared exactly as tools/gen_panel_firmware.py prepares v2 (trailing
 exit-sleep and display-on dropped: the driver sends both), and that file's known-good SHA-256

@@ -3,7 +3,7 @@
 **Status:** desk only. Built into the image and checked at build time; **not run on hardware** — the
 whole path needs the Mali GLES/KMS stack and the real input devices, which QEMU doesn't provide.
 
-Dale's request: a "fly out" OSK for **keyboard apps** (terminal, file manager, etc.) — **not**
+The owner's request: a "fly out" OSK for **keyboard apps** (terminal, file manager, etc.) — **not**
 RetroArch, which already has its own built-in OSK and is left untouched.
 
 ## Why a compositor is involved

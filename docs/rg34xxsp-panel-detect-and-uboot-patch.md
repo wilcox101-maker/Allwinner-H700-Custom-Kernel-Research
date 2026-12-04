@@ -2,7 +2,7 @@
 
 > **Update 2026-11-20:** the newer panel (PE6 high on V1.0.6-era firmware) is identified on the desk as a GalaxyCore GC9703-family part and has a driver and an opt-in tree: [`k9-newer-panel-gc9703.md`](k9-newer-panel-gc9703.md), [`r29-gc9703-panel-driver.md`](r29-gc9703-panel-driver.md). The u-boot mapping described here is unchanged.
 
-Research note, 2026-11-13 (Deep Research chat). Static analysis of the stock bootloader on Dale's PC (read-only copies of `RG34XXSP.img`, 2025, and `RG34XXSP-V1.0.6-EN16GB-260526.IMG`). ROCKNIX `4fc79d7`, u-boot `v2026.01`. **Nothing here has run on the device.** The u-boot patch is build-tested only.
+Research note, 2026-11-13 (Deep Research chat). Static analysis of the stock bootloader on the owner's PC (read-only copies of `RG34XXSP.img`, 2025, and `RG34XXSP-V1.0.6-EN16GB-260526.IMG`). ROCKNIX `4fc79d7`, u-boot `v2026.01`. **Nothing here has run on the device.** The u-boot patch is build-tested only.
 
 ## 1. Results
 
@@ -46,9 +46,9 @@ The decoded stock sequences (JSON) are kept out of this repository until their r
 - Modelled on upstream's `CONFIG_PINEPHONE_DT_SELECTION` (one GPIO with a pull-up picks the DT).
 - With extlinux `FDTDIR /dtbs`, u-boot loads `$fdtfile`, so **one image covers both panels**.
 - Build test: v2026.01 + ROCKNIX `0001`/`0002` + `anbernic_rg35xx_h700_lpddr4_defconfig` + the option → `u-boot-sunxi-with-spl.bin` (584,149 bytes) built with aarch64-linux-gnu-gcc 13.3, no warnings; message string present in `u-boot.bin`. (Dummy BL31, so the image isn't bootable as built.)
-- `checkpatch`: two warnings (`#ifdef`, same style as the PinePhone code) and a missing `Signed-off-by`. **Dale adds that** (`git commit --amend -s`) if it ever goes upstream.
+- `checkpatch`: two warnings (`#ifdef`, same style as the PinePhone code) and a missing `Signed-off-by`. **The owner adds that** (`git commit --amend -s`) if it ever goes upstream.
 
-### Build, test and recovery (illustrative; hardware steps need Dale)
+### Build, test and recovery (illustrative; hardware steps need the owner)
 ```bash
 # build (Linux/WSL2; aarch64 cross gcc; real BL31 from TF-A PLAT=sun50i_h616, or ROCKNIX's TF-A recipe)
 git clone -b v2026.01 https://github.com/u-boot/u-boot && cd u-boot
@@ -62,7 +62,7 @@ make CROSS_COMPILE=aarch64-linux-gnu- BL31=<bl31.bin> -j"$(nproc)"
 **First hardware test = FEL, no card written:** `sunxi-fel uboot u-boot-sunxi-with-spl.bin` with no card in the boot slot. On the serial console, expect `RG34XX-SP: panel ID PE6=0` on an original-panel unit (`printenv fdtfile panel_id`). Nothing is stored, and a power cycle returns to stock. Only after that: write to a **test card** at 8 KiB (`dd bs=1024 seek=8`), never the stock card. ⚠ Writing at 8 KiB replaces that card's boot0.
 
 ## 3. Next steps
-1. Dale: does the FEL test show PE6=0 on his unit (K4)? That also confirms LPDDR4 u-boot on his board.
+1. The owner: does the FEL test show PE6=0 on his unit (K4)? That also confirms LPDDR4 u-boot on his board.
 2. Find a v2-panel (revised) unit report, to confirm that PE6 reads 1 there (K9).
 3. Done since: the V1.0.6 boot0 DRAM-set table is decoded in `docs/r3-v106-boot0-dram-sets.md` (PH6/7/8/10 straps).
 

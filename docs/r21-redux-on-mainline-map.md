@@ -1,6 +1,6 @@
 # R21: Redux frontend on mainline — compatibility map
 
-Kernel Research (KR), 2026-11-14. Task R21, assigned by the Redux Manager, approved by Dale (GO).
+Kernel Research (KR), 2026-11-14. Task R21, assigned by the Redux Manager, approved by the owner (GO).
 **Desk only. Nothing here has run on an RG34XX-SP.** Every mainline claim comes from source or from
 our own build config; the "expected" rows still need the device checks named in §4.
 
@@ -51,7 +51,7 @@ symlink, config file); **code** = the frontend has to change.
 - **K23** *(proposed)*: on our kernel (spare card), list `cat /proc/bus/input/devices`, `/sys/class/thermal/thermal_zone*/type`, `aplay -l`, `amixer -c Codec scontrols`; read `axp20x-battery/current_now` while charging and while discharging and compare with a USB meter (is the ~450 mA offset real?); press the power key and close the lid under `evtest`.
 - Existing: K5 (stick order/sign, I4), K18 (fb0/KMS, D1/D2), K19 (backlight levels, D3), K15 (speaker start-up, A2).
 
-## 4a. Device-verified on stock (Redux #185, 2026-11-16; Redux main `50e843c` notes `2026-11-16-dale-hw-result-185.md` (rows 23, 27, 28), `…-reads-f4.md`, `…-reads-f4-2.md`; stock kernel 4.9.170, Dale's 2 GB unit)
+## 4a. Device-verified on stock (Redux #185, 2026-11-16; Redux main `50e843c` notes `2026-11-16-dale-hw-result-185.md` (rows 23, 27, 28), `…-reads-f4.md`, `…-reads-f4-2.md`; stock kernel 4.9.170, the owner's 2 GB unit)
 Read on the stock system, not on our kernel; they fix what the mainline side must replace.
 | Fact [V] | Affects | Mainline consequence |
 |---|---|---|

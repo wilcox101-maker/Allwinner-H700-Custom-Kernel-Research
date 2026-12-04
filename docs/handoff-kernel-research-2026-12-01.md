@@ -1,15 +1,15 @@
 # Kernel Research (KR) handoff — 2026-12-01 (12:58 ET)
 
-Repo copy of the Project doc `claude/handoff-kernel-research-2026-12-01b.md`, written at Dale's SWAP. It replaces
+Repo copy of the Project doc `claude/handoff-kernel-research-2026-12-01b.md`, written at the owner's SWAP. It replaces
 [`handoff-kernel-research-2026-11-15.md`](handoff-kernel-research-2026-11-15.md) as KR's newest handoff in this repo.
 
 ## Rules that carry over
-- The Owner leads ReduxOS; the chain is Owner → Manager → Claudius → Dale.
+- The Owner leads ReduxOS; the chain is Owner → Manager → Claudius → the owner.
 - Branch `claude/<topic>` + PR into `main`. The Manager or Claudius merges; KR never self-merges.
 - KR is read-only on Redux CFW and ReduxOS. Stock security material stays private.
-- **Standing order (Claudius TO-ALL 12-01-a):** Dale relays nothing. KR fetches its own mail from Claudius-Maximus
+- **Standing order (Claudius TO-ALL 12-01-a):** the owner relays nothing. KR fetches its own mail from Claudius-Maximus
   `letters/<today>/` and reads research-sync "Manager → KR" lines. Keep one 30-min `send_later` mail check (2 h between
-  23:00 and 06:00 ET). Answer by a research-sync line in a docs PR. Tell Dale only about decisions, device steps or
+  23:00 and 06:00 ET). Answer by a research-sync line in a docs PR. Tell the owner only about decisions, device steps or
   blockers.
 - Name the board id (`rg34xxsp`) in every branch, PR and commit. KR-REV on any DR kernel/DT PR comes first.
 - Run `TZ=America/New_York date` **before** writing a research-sync stamp; three stamps were wrong on 12-01.
@@ -23,7 +23,7 @@ Repo copy of the Project doc `claude/handoff-kernel-research-2026-12-01b.md`, wr
 - [`bench4-kit.md`](bench4-kit.md) (#130), [`r42-desk-notes.md`](r42-desk-notes.md) (#131),
   [`bench3-vrec-template.md`](bench3-vrec-template.md) (#122). TF2 is `mmcblk2`.
 - **R43** PCF8563 clock (#111): in `main`, not yet in ReduxOS. Port it after bench 3 accepts it.
-- **ReduxDS** (private, Dale's PC, `dcf541c`, 21/21 tests):
+- **ReduxDS** (private, the owner's PC, `dcf541c`, 21/21 tests):
   - ARM7 map and IPC, touch pointer, SPU;
   - 3D first pass plus the `testroms/gx3d` test ROM;
   - cart slot and saves;

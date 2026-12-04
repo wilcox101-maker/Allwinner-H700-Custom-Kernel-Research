@@ -1,4 +1,4 @@
-# Decision (Dale, 2026-11-14 21:07 ET): Unicode-DFS-2016 notice for u-boot's capitalization table
+# Decision (the owner, 2026-11-14 21:07 ET): Unicode-DFS-2016 notice for u-boot's capitalization table
 
 Relayed by the Redux Manager. Recorded by Deep Research, 2026-11-15. Master list: **Q9**.
 
@@ -8,7 +8,7 @@ default of `anbernic_rg35xx_h700_defconfig`). It is tagged `SPDX-License-Identif
 requires its copyright and permission notice to appear with copies or in associated documentation, and u-boot ships
 no copy of the text. Found by `tools/bootloader_notices.py` (R9, PR #37).
 
-Options put to Dale: **(A)** add the licence text to the bootloader notices, no binary change; (B) have KR turn the
+Options put to the owner: **(A)** add the licence text to the bootloader notices, no binary change; (B) have KR turn the
 option off, which drops the table but changes the R1 binary and needs a new FEL check (K4).
 
 ## Decision
@@ -27,4 +27,4 @@ no binary change.
 
 ## Related, not decided here
 `lib/binman.c` + `include/binman.h` (tag `Intel`, no text) stay flagged. The generator now names the review in its
-warning; an upstream report is drafted for Dale: `docs/upstream-drafts/u-boot-binman-spdx.md` (not sent).
+warning; an upstream report is drafted for the owner: `docs/upstream-drafts/u-boot-binman-spdx.md` (not sent).
