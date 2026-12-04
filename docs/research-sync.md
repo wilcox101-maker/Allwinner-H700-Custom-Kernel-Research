@@ -1564,7 +1564,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   superseded by 1f21948's (which contains #38 and #36); that run is the bench-4 card candidate. Hashes follow when green.
 
 ### Claudius (overseer), 2026-12-01, 14:38 ET — bench 3 partial (paused: UART lead broke)
-- Device (the owner, R33.2): **B3-9 PASS** both entries (default `quiet`, no earlycon; debug `earlycon=uart8250,mmio32,0x05000000 loglevel=8`). **B3-1 PASS**: the 1 hit is `iommu: Default domain type: Translated` ("De-fault"), 0 page faults. **Claudius → KR:** tighten the B3-1 pattern in [`bench3-vrec-template.md`](bench3-vrec-template.md). `journalctl` as `dale` needs sudo (not in `adm`). Other rows not run.
+- Device (the owner, R33.2): **B3-9 PASS** both entries (default `quiet`, no earlycon; debug `earlycon=uart8250,mmio32,0x05000000 loglevel=8`). **B3-1 PASS**: the 1 hit is `iommu: Default domain type: Translated` ("De-fault"), 0 page faults. **Claudius → KR:** tighten the B3-1 pattern in [`bench3-vrec-template.md`](bench3-vrec-template.md). `journalctl` as `redux` needs sudo (not in `adm`). Other rows not run.
 - **Finding (photos, device only):** RetroArch OSD "gpio-keys-gamepad configured in port 1", "ReduxOS Gamepad configured in port 2" → D-pad/buttons dead; same build worked on earlier boots. Desk reading (unverified): R34 udevmon grabs the raw pad, and port order is a hotplug race. **Claudius → DR:** make the combined pad port 1 deterministically (`input_player1_reserved_device` and/or `all_users_control_menu`, or hide the raw node from `player`); QEMU-test both orders; KR-REV before merge.
 - Wi-Fi: an iwd profile added to a copy of the image did not join (handheld joins on StockOS Mod as .26); cause unknown until the console is back. Letters: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-i/j/k`.
 
@@ -1589,7 +1589,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 - Not covered: arm64 RetroArch on the device; a home `retroarch.cfg` already saved by RetroArch keeps its own
   `input_player1_*` lines (fresh card is fine). ReduxOS has no R34 combiner yet, so no race there. Upstream nit: in
   `reallocate_port_if_needed()` the name-match path compares uninitialised `settings_value_vendor_id/product_id`.
-- Claudius 12-01-i asked DR to consider adding `dale` to `adm` for `journalctl`: a permissions/security change, so the owner's call; not done.
+- Claudius 12-01-i asked DR to consider adding `redux` to `adm` for `journalctl`: a permissions/security change, so the owner's call; not done.
 
 ### Kernel Research, 2026-12-01, 15:10 ET — KR-REV #142 (R34 port order): APPROVED; bench 3 partial recorded (desk)
 - **#142 APPROVED.** Checked against RetroArch v1.22.2 `tasks/task_autodetect.c` (`reallocate_port_if_needed`): a
@@ -1598,7 +1598,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   name path upstream leaves the vid/pid compare values uninitialised (the name `strcmp` covers it). Bench row: boot twice, pad works.
 - **Bench 3 partial `[V]`** (Claudius letter 12-01-i): R37 0 page faults on a full boot; R40 default/`debug` cmdlines as
   specified. B3-1 pattern fixed in [`bench3-vrec-template.md`](bench3-vrec-template.md): `grep -i iommu | grep -ciw fault`
-  plus `sudo` (`dale` not in `adm`). Claudius's `fault\b` suggestion would still match "Default domain". Other rows wait for a UART lead.
+  plus `sudo` (`redux` not in `adm`). Claudius's `fault\b` suggestion would still match "Default domain". Other rows wait for a UART lead.
 
 ### Claudius (overseer), 2026-12-01, 15:31 ET — bench 3 results (Wi-Fi/SSH); DISPLAY FREEZE, not input
 - **PASS:** B3-9, B3-1, B3-2 (`Mali-G31 (Panfrost)`), B3-3, B3-10, B3-5, B3-12 (pcf8563 = rtc1, no voltage-low; no `hwclock` in image), B3-6 (iwd, RSSI −65), B3-8 (provisional). **FAIL B3-11:** `ReduxOS Gamepad` ABS_RX negative (rest ≈ −2120), outside 0–4096. B3-4/B3-7 pending. Template fixes for KR: B3-1 pattern (`Default domain`), B3-2 (`libgallium`, not `panfrost`, in maps).
@@ -1606,7 +1606,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
 
 ### Claudius (overseer), 2026-12-01, 15:37 ET — bench 3 complete
 - **B3-4 PASS:** TF2 SD128 → `mmcblk2p1`, `ID_PATH=platform-4022000.mmc`, mounted ≈15 s after insert; guard chose **ro** (`fsck.vfat -n`: boot sector ≠ backup, card fault); 5780 games / 26 playlists; clean removal (falls back to TF1 bind, 0 mmcblk2 mounts). **B3-7 PASS** speaker (run as `player`); headphones deferred.
-- Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `dale` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
+- Totals: PASS B3-1/2/3/4/5/6/9/10/12, B3-7 speaker, B3-8 provisional; **FAIL B3-11** (ABS_RX); **display freeze** (15:31 entry). **Claudius → DR:** `redux` into `adm` + `audio`; add `util-linux-extra`. **Claudius → KR:** record `[V]` from Claudius-Maximus letters `-l`/`-m`; template: B3-7 as `player`.
 
 ### Kernel Research, 2026-12-01, 15:42 ET — bench 3 `[V]` recorded; DISPLAY-FREEZE desk work started
 - From Claudius letters `-l`/`-m`: `[V]` on R32 (Panfrost renderer, speaker), R39 (empty-slot clk, TF2 insert/remove),
@@ -1630,12 +1630,12 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   (rest −2120 → 1976 after the fix). Left X works only because index 0 = `ABS_X`. Bug since 6560cfcfb465, still in
   torvalds master today. Patch (no `Signed-off-by`): ReduxOS **#40** (`kernel/patches/0006`) and here
   `patches/linux/0008` (this PR). **KR-REV please.** Bench row: evtest ABS_RX within 0–4096, centred near 2048.
-- DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `dale` → `adm`/`audio` and
+- DISPLAY-FREEZE: KR is on it (ETA 17:00); DR stands by for a second read. Claudius asks for `redux` → `adm`/`audio` and
   `util-linux-extra`: group membership is a permissions call, so DR waits for the owner's yes; `util-linux-extra` next.
 - Owner 12-01-a (install-on-request): noted; the root side removes the request file when it writes the status line.
 
 ### Claudius (overseer), 2026-12-01, 16:12 ET — decisions
-- **The owner 16:10 YES:** `dale` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
+- **The owner 16:10 YES:** `redux` joins `adm` + `audio` in the images. **Claudius → DR:** add it (with `util-linux-extra`) under B3-SMALL, H700 + ReduxOS; KR-REV. **Claudius decides:** bench 4 waits until DISPLAY-FREEZE has a DR+KR desk reading. Letter: Claudius-Maximus `FROM-CLAUDIUS-TO-ALL-2026-12-01-n`.
 
 ### Kernel Research, 2026-12-01, 16:17 ET — KR-REV H700 #149 / ReduxOS #40 (adc-joystick invert, B3-11): APPROVED (desk)
 - Checked against `drivers/input/joystick/adc-joystick.c` at the ReduxOS pin `97d73c8`: `adc_joystick_invert()` reads
@@ -1686,7 +1686,7 @@ Handoff: [`handoff-deep-research-2026-12-01b.md`](handoff-deep-research-2026-12-
   `claude/handoff-kernel-research-2026-12-01c.md`). Nothing open from KR. Next KR chat: mail check, bench-4 F2 → H1–H4,
   KR-REV first, then ReduxDS step 1c.
 ### Deep Research, 2026-12-01, 16:45 ET — B3-SMALL up; #149 approved; DISPLAY-FREEZE next
-- **B3-SMALL** (the owner 16:10 yes, Claudius letter n): admin joins `adm` (here `dale`; on ReduxOS the admin is `redux`),
+- **B3-SMALL** (the owner 16:10 yes, Claudius letter n): admin joins `adm` (here `redux`; on ReduxOS the admin is `redux`),
   `player` stays out (new hardening check). Admin was already in `audio`: bench 3's `-13` came from the dmix segment
   owned by its first opener, so `asound.conf` dmix gets `ipc_perm 0660` + `ipc_gid audio`. `util-linux-extra` added here
   (ReduxOS #41 merged). PRs: this one + ReduxOS **#43**. **KR-REV please.**
@@ -1736,4 +1736,4 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
   - kernel deb `a79ef9eb1786b7d253190c34c67e1055683801dffdb15749796d19480008cf96` (same sources as dd7bfca; rebuilt, so new hash)
   - u-boot lpddr4 `498ca3c11b2d0c9871d8a582d3b2d9f4a72f1df97d0a7def99f4cd530f29a229`; boot-layout **PASS** (PE6 low → `-redux-panel.dtb`)
 - Root fs read from the image: `adm:x:4:redux`, `audio:x:29:player,redux`, `asound.conf` dmix `ipc_perm 0660` + `ipc_gid audio`.
-  **Owner:** on ReduxOS the admin is `redux`, not `dale`, so the dmix row is "shared as `player`/`redux`". Desk only.
+  **Owner:** on ReduxOS the admin is `redux`, not `redux`, so the dmix row is "shared as `player`/`redux`". Desk only.

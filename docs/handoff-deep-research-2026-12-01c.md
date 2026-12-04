@@ -30,7 +30,7 @@ Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**). D
 ## Open PRs at SWAP (DR's)
 | PR | What | State |
 |---|---|---|
-| H700 #152 | B3-SMALL: `dale` → `adm`; dmix `ipc_perm 0660` + `ipc_gid audio`; `util-linux-extra`; hardening: `player` not in `adm` | green; **waiting KR-REV** (requested by PR comment 20:20) |
+| H700 #152 | B3-SMALL: `redux` → `adm`; dmix `ipc_perm 0660` + `ipc_gid audio`; `util-linux-extra`; hardening: `player` not in `adm` | green; **waiting KR-REV** (requested by PR comment 20:20) |
 | ReduxOS #43 | B3-SMALL: admin `redux` → `adm`; same dmix change; same hardening check | green; **waiting KR-REV** |
 The owner's yes: Claudius-Maximus `notes/decision-2026-12-01-dale-groups.md` (16:10). #152 conflicts on research-sync whenever
 `main` moves: merge `main` in (no rebase), keep all entries. Merge each on KR approval + green.

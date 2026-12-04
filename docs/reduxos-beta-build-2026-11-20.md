@@ -70,7 +70,7 @@ RG34XX-SP.** Design and button derivation: [`reduxos-frontend.md`](reduxos-front
 ### What the frontend adds (over R31)
 | Area | Change |
 |---|---|
-| Autologin | `getty@tty1` drop-in to `agetty --autologin player`; tty2-6 keep the `dale` login |
+| Autologin | `getty@tty1` drop-in to `agetty --autologin player`; tty2-6 keep the `redux` login |
 | Session | `/home/player/.bash_profile` launches RetroArch on tty1 only, drops to a shell on exit |
 | Frontend | `retroarch` + 9 cores, `/etc/retroarch.cfg` (gl/kms, udev, alsa, rgui), gamepad autoconfig |
 | Audio | `/etc/asound.conf` (dmix + softvol master) + `reduxos-audio-init.service` (desk-only levels) |

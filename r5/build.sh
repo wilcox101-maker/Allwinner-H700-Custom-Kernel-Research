@@ -35,7 +35,7 @@ mmdebstrap --variant=minbase --arch="$ARCH" --components=main,universe \
   --dpkgopt='path-include=/usr/share/locale/locale.alias' \
   --aptopt='APT::Install-Recommends "false"' \
   --customize-hook='echo rg34xxsp > "$1/etc/hostname"' \
-  --customize-hook='chroot "$1" useradd -m -s /bin/bash -G sudo dale && echo dale:redux | chroot "$1" chpasswd' \
+  --customize-hook='chroot "$1" useradd -m -s /bin/bash -G sudo redux && echo redux:redux | chroot "$1" chpasswd' \
   --customize-hook='printf "[zram0]\nzram-size = min(ram / 2, 4096)\ncompression-algorithm = zstd\n" > "$1/etc/systemd/zram-generator.conf"' \
   --customize-hook="$NETHOOK" \
   --customize-hook="install -m755 '$HERE/r5-measure' \"\$1/usr/local/sbin/r5-measure\"; install -m644 '$HERE/measure.service' \"\$1/etc/systemd/system/\"; chroot \"\$1\" systemctl enable measure.service; echo '/dev/vda / ext4 defaults 0 1' > \"\$1/etc/fstab\"" \
