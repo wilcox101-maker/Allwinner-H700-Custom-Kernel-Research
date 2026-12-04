@@ -1,6 +1,6 @@
 # DR-1, DR-2, DR-3: desk checks for the global OSK (R26)
 
-Date: 2026-11-18. Deep Research, for the Owner's letter `FROM-REDUX-OWNER-2026-11-18-s` (GO from the Manager for Dale,
+Date: 2026-11-18. Deep Research, for the Owner's letter `FROM-REDUX-OWNER-2026-11-18-s` (GO from the Manager for the owner,
 12:18 ET). Desk only. **Nothing here has run on a device.** Tags: **[G]** static analysis of a stock binary (V1.0.6),
 **[D]** stock config file or strings, **[S]** public source at a pinned commit, **[N]** no public source we know of.
 Stock files were only read (copies in the cloud workspace); nothing stock is committed or quoted at length.
@@ -74,7 +74,7 @@ The stock manual's "Menu = quick menu" is not what this code does. Anbernic coul
 | Menu + A | free | free; but A reaches non-RA apps as a game button | second choice |
 | Menu + L3 / R3 | free | free; L3/R3 report on stock (Redux 11-17) | third choice (awkward on the SP) |
 
-Dale's decision (11:23) was "**chord Menu + X (if K27 shows no conflict)**". The desk now shows a conflict, so this goes back to the
+The owner's decision (11:23) was "**chord Menu + X (if K27 shows no conflict)**". The desk now shows a conflict, so this goes back to the
 Owner. KR-3 already takes the chord as a setting (`osk_in` `km.chord`, test `BTN_C`), so Menu + Select is a one-line default
 change (`BTN_TL` 310). KR-3 also notes that the chord's second press reaches the app. With Select that press is harmless in RetroArch and in the stock programs above.
 
@@ -85,7 +85,7 @@ hotkey fires on its own key, without Menu**. `input_auto_game_focus = "0"`, so g
 
 | Key | Action | Risk |
 |---|---|---|
-| Esc / F1 | quit / menu | already left off (Dale) |
+| Esc / F1 | quit / menu | already left off (the owner) |
 | **h** | **reset the core** | loses unsaved progress |
 | **F2 / F4** | **save / load state** | overwrites or replaces a save |
 | p, k | pause, frame advance | |
@@ -138,7 +138,7 @@ R26's GO verdict stands. The two chord/keyboard corrections change the input def
   With a game running, three of the letters in `redux` are live hotkeys: **r** (rewind), **e** (slow motion) and **u** (cheat toggle).
 
 ## 5. Sources
-- Stock (Dale's PC, read-only; copies in the cloud workspace, not committed): `.FW\re-extracts\gaps\bin\d_video\video\{vp.dge,
+- Stock (the owner's PC, read-only; copies in the cloud workspace, not committed): `.FW\re-extracts\gaps\bin\d_video\video\{vp.dge,
   xplayerdemo2,ffplay,FFplay.sh}`, `appfs\bin\dmenu.bin`, `appfs\ctrl\dmenu_ln`; `RG34XXSP-V1.0.6-EN16GB-260526\{4.rootfs.img,
   5.appfs.img}` and `RG34XXSP-V1.0.6-BASE-20260526-mod-v3.9.9.img` (partitions 5/6), read with `debugfs`:
   `/.config/retroarch/retroarch.cfg`, `/deep/retro/{retroarch.cfg,retroarch-1.20.cfg,ANBERNIC-keys.cfg}`.
@@ -149,4 +149,4 @@ R26's GO verdict stands. The two chord/keyboard corrections change the input def
 - This repo: [`r26-global-osk-stock-disp2.md`](r26-global-osk-stock-disp2.md), [`ghidra-w3-1-kernel-inventory.md`](ghidra-w3-1-kernel-inventory.md) table 5.
 
 Tools: `llvm-objdump` (Thumb-2 and ARM), `readelf`, `strings`, `debugfs` 1.46.5, Python 3. All were already in the workspaces;
-nothing was installed on Dale's PC or the device.
+nothing was installed on the owner's PC or the device.

@@ -194,4 +194,4 @@ if [ "$FAILS" -ne 0 ]; then
 	echo "$FAILS check(s) failed."
 	exit 1
 fi
-echo "All upstream checks passed. Nothing was sent; sending is Dale's decision (patches/outgoing/README.md)."
+echo "All upstream checks passed. Nothing was sent; sending is the owner's decision (patches/outgoing/README.md)."

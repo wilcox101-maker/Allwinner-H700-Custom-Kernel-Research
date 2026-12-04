@@ -1,7 +1,7 @@
 # Outgoing upstream series (task R22)
 
 Prepared for upstream review; **nothing here has been sent, and nothing in this repo sends mail.**
-Whether and when to send is Dale's decision. Details and reasons: `docs/r22-upstream-prep.md`.
+Whether and when to send is the owner's decision. Details and reasons: `docs/r22-upstream-prep.md`.
 
 | Series | Target tree (base) | Patches | Status |
 |---|---|---|---|
@@ -15,7 +15,7 @@ a before/after control for the OPP patch, drift check against `patches/linux/000
 WORK=<dir> scripts/upstream-check.sh        # ~10 min on 2 cores after the first fetch
 ```
 
-## Before sending (Dale)
+## Before sending (the owner)
 1. Search lore for an RG34XX SP submission by someone else: <https://lore.kernel.org/all/?q=rg34xx>.
 2. Replace every `[TODO …]` (`grep -rn '\[TODO' patches/outgoing`): the testing paragraph must say what
    actually ran on hardware.

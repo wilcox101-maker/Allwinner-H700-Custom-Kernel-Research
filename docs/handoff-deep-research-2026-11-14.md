@@ -3,13 +3,13 @@
 For the next Deep Research (DR) chat in the "H700 Allwinner Custom Kernel Research" Project. Replaces
 `handoff-deep-research-2026-11-13.md` (kept for history).
 
-## Ground rules (from Dale, still in force)
+## Ground rules (from the owner, still in force)
 - **Work repo:** https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research. DR works on branch
-  `deep-research`, opens PRs to `main` and **merges them itself** (Dale granted merge permission). `gh` GraphQL is
+  `deep-research`, opens PRs to `main` and **merges them itself** (the owner granted merge permission). `gh` GraphQL is
   blocked here: use REST (`gh api repos/…/pulls -f …`, `gh api -X PUT …/pulls/N/merge`). Licence: GPL-2.0.
 - **Redux repo (Anbernic_RG34XXSP_Redux): advisory only.** Read it; never push, open PRs or edit `notes/`.
-  Anything for Redux goes as files to `Documents\GitHub\redux-work\Claude Files` (Dale's PC, via the device
-  bridge); Dale passes them through the Manager chat.
+  Anything for Redux goes as files to `Documents\GitHub\redux-work\Claude Files` (the owner's PC, via the device
+  bridge); the owner passes them through the Manager chat.
 - **Never write to the stock images or to any card.** Never commit stock-derived binaries (boot0, kernels,
   ROCKNIX `.panel` files, `stock_panel_seqs.json`). Exception since Q8 (a): the two panel init sequences as GPL C
   tables in KR's NV3052C kernel patch.
@@ -24,13 +24,13 @@ For the next Deep Research (DR) chat in the "H700 Allwinner Custom Kernel Resear
 2. Read this file, then `docs/handoff-kernel-research-2026-11-14.md` (KR's state).
 3. Start with the "Next" list below.
 
-## Decisions (all of Dale's open questions are now decided)
+## Decisions (all of the owner's open questions are now decided)
 | Q | Decision |
 |---|---|
 | Q1 | Stock 115 °C critical trip |
 | Q2 | ROCKNIX's H700 CPU table; 1512 MHz boost only via Expert Mode (`/sys/devices/system/cpu/cpufreq/boost`), stress test first (K22) |
 | Q3 | (a) PE6 high → plain `…-redux.dtb` (no display) until K9 identifies that panel's controller |
-| Q4 | Done (Dale updated the Project instructions: LPDDR4 or LPDDR3 per unit, confirmed by K3) |
+| Q4 | Done (the owner updated the Project instructions: LPDDR4 or LPDDR3 per unit, confirmed by K3) |
 | Q5 | 1024 mA charge limit until K14 |
 | Q6 | Mainline `97d73c8` + `patches/linux`; display as a separate layer (R19) |
 | Q7 | Image name **ReduxOS** (not "Ubuntu"); `/etc/os-release` stays Ubuntu's base-files for v0.x |
@@ -57,7 +57,7 @@ For the next Deep Research (DR) chat in the "H700 Allwinner Custom Kernel Resear
 1. **Image with the real bootloader:** run `scripts/build-uboot.sh --dram all --sources`, then
    `UBOOT_BIN=<out>/u-boot-rg34xxsp-lpddr4-2026.10.bin image/build-image.sh` (and an LPDDR3 one). Check with
    `sfdisk -d`/`dd` that SPL+u-boot sits at 8 KiB and doesn't overlap the FAT at 16 MiB; check the eGON header
-   checksum. **Do not write any card.** Dale's card gets the variant K3 confirms.
+   checksum. **Do not write any card.** the owner's card gets the variant K3 confirms.
 2. **R9 source bundle for u-boot:** `release-sources.sh` takes one `UBOOT_SRC` tarball; KR's `--sources` writes
    three (`u-boot-2026.10.tar.xz`, `trusted-firmware-a-2.14.0.tar.xz`, `rg34xxsp-u-boot-inputs-2026.10.tar.xz`).
    Change it to accept a directory (or several files), include TF-A's BSD notice, and test with an `-uboot` image.
@@ -76,4 +76,4 @@ For the next Deep Research (DR) chat in the "H700 Allwinner Custom Kernel Resear
 - Our kernel: `WORK=<dir> scripts/workbench.sh --display && WORK=<dir> scripts/build-kernel.sh --display --build`
   (~1 h on 2 cores). QEMU u-boot for the R8 test: build `qemu_arm64_defconfig` + `image/qemu/u-boot-qemu-rollback.config`.
 - Image builds take ~7 min; a source bundle ~7.5 min and ~810 MB; keep an eye on disk (~17 GB free here).
-- Stock boot0 copies for R3 are in Dale's `Claude Files\h700-ubuntu-research\r3-raw` (local only).
+- Stock boot0 copies for R3 are in the owner's `Claude Files\h700-ubuntu-research\r3-raw` (local only).

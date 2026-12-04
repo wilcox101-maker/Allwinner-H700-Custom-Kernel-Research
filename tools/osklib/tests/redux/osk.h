@@ -1,7 +1,7 @@
 #ifndef REDUX_OSK_H
 #define REDUX_OSK_H
 
-/* Redux Terminal on-screen keys (Select; Dale's plan A, PR 2). A small keyboard drawn over the
+/* Redux Terminal on-screen keys (Select; the owner's plan A, PR 2). A small keyboard drawn over the
    bottom rows of the terminal while the program keeps running. D-pad moves, A types the key, B or
    Select closes it. Pure: layout and bytes only; redux_term.c draws it and sends the bytes. */
 

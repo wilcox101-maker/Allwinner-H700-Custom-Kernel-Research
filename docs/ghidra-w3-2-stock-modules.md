@@ -2,7 +2,7 @@
 
 Kernel Research chat, desk only. The 17 `.ko` files in `/lib/modules` of the V1.0.6 rootfs (`4.rootfs.img`, read
 with `debugfs -c`, never mounted or written), their `modinfo`, symbol tables and strings, the stock DT and
-`/etc/rc.local`. Copies stay in Dale's `REA\BootImage\modules-v106`. Tags: **[G]** static analysis (ELF symbols,
+`/etc/rc.local`. Copies stay in the owner's `REA\BootImage\modules-v106`. Tags: **[G]** static analysis (ELF symbols,
 initialised data), **[D]** strings / DT / config. No code reproduced.
 
 ## Answer

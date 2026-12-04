@@ -1,6 +1,6 @@
 # R39–R41: kernel-side pre-check for DR's TF2 mount, boot-line and fstab PRs
 
-KR, 2026-11-30, 22:45 ET. Asked for in Claudius letter 11-30-g (via Dale). **Desk only**: no hardware was used,
+KR, 2026-11-30, 22:45 ET. Asked for in Claudius letter 11-30-g (via the owner). **Desk only**: no hardware was used,
 and no kernel was built for this note. Configs read at H700 `main` `3d246b7` and ReduxOS `main` `aa0c578`.
 
 ## Status of the review

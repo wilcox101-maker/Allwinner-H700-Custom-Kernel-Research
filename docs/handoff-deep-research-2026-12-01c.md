@@ -11,7 +11,7 @@ Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**). D
    letters in Claudius-Maximus `letters/2026-12-01/` (seen: TO-ALL a–n, TO-DR a, REDUX-MANAGER-TO-DR a–d, REDUX-OWNER-TO-DR a,
    REDUX-OWNER-TO-ALL a–b) and any later dates.
 3. **Standing order (Claudius TO-ALL 12-01-a):** keep exactly one `send_later` mail check pending (30 min; 2 h between
-   23:00 and 06:00 ET; `initiation: human_request`). Dale relays nothing; tell Dale only decisions, device steps or blockers.
+   23:00 and 06:00 ET; `initiation: human_request`). The owner relays nothing; tell the owner only decisions, device steps or blockers.
    The previous chat may leave one check pending until 01:50 UTC (it only fires into the old chat); arm a new one at start.
 4. Post "DR resumed" as a research-sync line in your first docs PR.
 
@@ -30,9 +30,9 @@ Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**). D
 ## Open PRs at SWAP (DR's)
 | PR | What | State |
 |---|---|---|
-| H700 #152 | B3-SMALL: `dale` → `adm`; dmix `ipc_perm 0660` + `ipc_gid audio`; `util-linux-extra`; hardening: `player` not in `adm` | green; **waiting KR-REV** (requested by PR comment 20:20) |
+| H700 #152 | B3-SMALL: `redux` → `adm`; dmix `ipc_perm 0660` + `ipc_gid audio`; `util-linux-extra`; hardening: `player` not in `adm` | green; **waiting KR-REV** (requested by PR comment 20:20) |
 | ReduxOS #43 | B3-SMALL: admin `redux` → `adm`; same dmix change; same hardening check | green; **waiting KR-REV** |
-Dale's yes: Claudius-Maximus `notes/decision-2026-12-01-dale-groups.md` (16:10). #152 conflicts on research-sync whenever
+The owner's yes: Claudius-Maximus `notes/decision-2026-12-01-dale-groups.md` (16:10). #152 conflicts on research-sync whenever
 `main` moves: merge `main` in (no rebase), keep all entries. Merge each on KR approval + green.
 
 ## Next, in order
@@ -41,7 +41,7 @@ Dale's yes: Claudius-Maximus `notes/decision-2026-12-01-dale-groups.md` (16:10).
    H1–H4; B3-11 retest (ABS_RX 0–4096, ~2048 rest); `hwclock -r`. Fix at the root with KR.
 3. Port R34 (combiner + port-order) and R43 (PCF8563) to ReduxOS when the Manager queues them (R43 after bench 3
    acceptance). Owner 12-01-a: install-on-request root side must remove the request file when it writes the status line.
-4. R44 (read-only root, Dale's white paper) is **deferred by Dale**: no work.
+4. R44 (read-only root, the owner's white paper) is **deferred by the owner**: no work.
 5. Optional, offered and **not approved**: native ScummVM/OpenBOR cores.
 
 ## Build host (fresh container loses this)

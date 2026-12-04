@@ -5,7 +5,7 @@
 - CI last seen: `docs` + `uboot-dram-cap` green, `smoke` in progress, PR **mergeable (unstable only
   while smoke runs)**. `build`/`osklib` are path-filtered (don't run for image-only changes). Not merged.
 - Everything is **desk/QEMU only — nothing has run on an RG34XX-SP.** Device blocked until Redux v0.5
-  except K3/K4 on Dale's 2 GB LPDDR4 unit (Q11).
+  except K3/K4 on the owner's 2 GB LPDDR4 unit (Q11).
 
 ## Done today (all in PR #73)
 - **R32 beta**: boots to RetroArch (KMS/GLES) as unprivileged `player` on tty1 (locked pw, no sudo);
@@ -16,11 +16,11 @@
   `redux-kbapp`/`redux-shell`/`redux-files`, cross-built gamepad→pointer bridge `redux-osk-pointer`
   (`tools/redux-osk-pointer.c`, injected not committed). `reduxos-osk.md`.
 - **R36 framework (no proprietary content)**: 53-system folder tree mirroring the stock card, BIOS
-  **reference** (filenames+md5+size only, from Dale's own known-good set — no BIOS content),
+  **reference** (filenames+md5+size only, from the owner's own known-good set — no BIOS content),
   `redux-setup-roms` (first-boot `reduxos-roms-setup.service`) + `redux-bios-check`. RetroArch pointed at
   `/roms` + `/roms/bios`. `reduxos-games-and-bios.md`.
 
-## Delivered to Dale's PC (`…\Downloads\Anbernic RG34xxSP\ReduxOS-builds\2026-11-20\`)
+## Delivered to the owner's PC (`…\Downloads\Anbernic RG34xxSP\ReduxOS-builds\2026-11-20\`)
 - `frontend-beta\` — both `.img.zst` (~396 MiB, zstd -22), per-file sha256, manifests, smoke reports,
   sources, README. On-device checksums verified. (R31 base image is in the parent folder.)
 - `games-kit\reduxos-games-kit.zip` — the 53-folder tree + scripts + BIOS reference. Verified checksums.
@@ -56,7 +56,7 @@ Desk only. Security findings stay private (Claude Files, not the repo) — the d
 correctly blocks stock secrets in committed files. No binaries committed; inject at build. Stage explicit
 paths, never `git add -A`. `main` protected. Brevity (result first, ≤5 lines). Private beta is never
 published. DR works only on the H700 project; KR owns stock-firmware analysis + OSK-on-stock (osklib) —
-the ReduxOS KMS OSK (cage/wvkbd) is separate, flagged in research-sync. Dale accepts DR recommendations
+the ReduxOS KMS OSK (cage/wvkbd) is separate, flagged in research-sync. The owner accepts DR recommendations
 automatically except his reserved decisions.
 
 ## Next step

@@ -5,10 +5,10 @@ Start: attach `wilcox101-maker/Allwinner-H700-Custom-Kernel-Research` **and** `w
 **with push**; read [`research-sync.md`](research-sync.md), [`master-task-list.md`](master-task-list.md) and this handoff;
 then tell the Manager DR has resumed. Questions go to the Manager.
 
-## Role (Dale, Q12, 2026-11-21)
+## Role (the owner, Q12, 2026-11-21)
 The **Redux CFW Owner leads ReduxOS**. DR keeps the **build pipeline** and the **KMS OSK** (cage + wvkbd +
 `redux-osk-pointer`, doc [`reduxos-osk.md`](reduxos-osk.md)) and supports the Owner at the Manager's discretion.
-Device sessions are Dale's; no tool writes a card.
+Device sessions are the owner's; no tool writes a card.
 
 ## State
 - Research `main` = `12fa9a9`: **#80 merged** (R33.1 bench-1 fixes) + #81 (KR's R37/R38 row corrections).
@@ -19,7 +19,7 @@ Device sessions are Dale's; no tool writes a card.
   prints to console; smoke reads console as well as the journal.
 - Card boot line has device debug: `earlycon=uart8250,mmio32,0x05000000 loglevel=8 ignore_loglevel` (`etc/default/u-boot`).
   QEMU must not get earlycon: `qemu-test.sh` and `rollback-test.sh` strip it (71ee825; a CI hang before that).
-- CI smoke on 71ee825: **20/20**, root grown on first boot. Everything is desk/QEMU — bench 2 is Dale's.
+- CI smoke on 71ee825: **20/20**, root grown on first boot. Everything is desk/QEMU — bench 2 is the owner's.
 
 ## Image delivered (private, Claude Files)
 `reduxos-r33.1-c2232fe-lpddr4.img.zst` — img sha256 `08bd541fcd9f81a244fa70ac7c338270d0f21a87d6ac2659fb48cb3830f00e4d`,
@@ -33,7 +33,7 @@ mixer IOMMU, the iommu-off test DTB/label, the card debug line and the QEMU earl
 asks (all category A/B). Clean-room: A + B public, **C (stock-copied data) excluded**.
 
 ## Open
-- Bench 2 (Dale): panel lights? `iommuoff` entry for A/B; first-boot lines on a freshly written card; TF2 probe.
+- Bench 2 (the owner): panel lights? `iommuoff` entry for A/B; first-boot lines on a freshly written card; TF2 probe.
 - Panel path proposal (firmware-loaded panel init for ReduxOS) — with the Manager.
 - R36 cores left: hatarib, yabasanshiro, easyrpg, onscripter. R34/R35 device-blocked on bench time.
 
@@ -41,4 +41,4 @@ asks (all category A/B). Clean-room: A + B public, **C (stock-copied data) exclu
 See [`handoff-deep-research-2026-11-20c.md`](handoff-deep-research-2026-11-20c.md) §Build host. binfmt keeps vanishing:
 `mountpoint -q /proc/sys/fs/binfmt_misc || mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc;
 cat /usr/lib/binfmt.d/qemu-aarch64.conf > /proc/sys/fs/binfmt_misc/register`. Disk is tight (~650 MB free at SWAP);
-Dale cleared only `out-r331-lpddr4` — **ask before deleting anything else**.
+The owner cleared only `out-r331-lpddr4` — **ask before deleting anything else**.

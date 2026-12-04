@@ -1,6 +1,6 @@
 # R29: kernel driver for the newer RG34XX-SP panel (GC9703 family)
 
-Date: 2026-11-20. Deep Research, at Dale's request ("write a kernel driver for my panel").
+Date: 2026-11-20. Deep Research, at the owner's request ("write a kernel driver for my panel").
 **Desk only: compiled and schema-checked, never run on a panel.** The original panel (PE6 low) already has its driver entry
 (`patches/linux-display/0003`, NV3052C); this is the other one.
 
@@ -15,7 +15,7 @@ Date: 2026-11-20. Deep Research, at Dale's request ("write a kernel driver for m
 PE6 high does not prove this panel. The 2025 stock firmware used PE6 high for an older, third panel
 (`tools/gen_panel_firmware.py` note); only V1.0.6-era firmware pairs PE6 high with this sequence. Sending a GC9703 sequence
 to a different controller breaks the rule "never drive an unidentified panel". So the tree is selected by hand, per unit,
-after K9. Changing the mapping is a decision for Dale (a new Q-item once K29 passes).
+after K9. Changing the mapping is a decision for the owner (a new Q-item once K29 passes).
 
 ## 2. The driver
 | Item | Value | Source |
@@ -37,7 +37,7 @@ Same method as `gen_nv3052c_table.py`: reads `stock_panel_seqs.json` (from `tool
 image), prepares the commands as `gen_panel_firmware.py` does for v2, and prints only if the result has the known-good SHA-256
 of ROCKNIX 20261101's working v2 file. Trailing exit-sleep and display-on are dropped; the driver sends them.
 Decision Q8 (a) allows the board's two panel sequences into GPL kernel source as C tables. It was written when both were
-expected to be NV3052C entries; this one lands in a new GPL driver instead. **If Dale reads Q8 more narrowly, say so and
+expected to be NV3052C entries; this one lands in a new GPL driver instead. **If the owner reads Q8 more narrowly, say so and
 patch 0005 is regenerated locally instead of committed.**
 
 Check (2026-11-20): the table inside patch 0005 is byte-identical to the generator's output from the V1.0.6 image, and
@@ -64,4 +64,4 @@ sleep and wake restore the picture. A blank or wrong picture: power off, go back
 - Mode and delays come from ROCKNIX's working setup, not from our own test.
 - Upstreaming would need a real maintainer, hardware test and a person's sign-off (repo rule: a tool never signs off).
 
-Tools: `gcc-aarch64-linux-gnu`, `device-tree-compiler`, `flex`, `dtschema` in the cloud workspace only; nothing installed on Dale's PC.
+Tools: `gcc-aarch64-linux-gnu`, `device-tree-compiler`, `flex`, `dtschema` in the cloud workspace only; nothing installed on the owner's PC.

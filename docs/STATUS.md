@@ -9,13 +9,13 @@ Maintained by whoever changes the state; details live in the linked documents. `
   straight into RetroArch (KMS/GLES) as an unprivileged `player` user, with 10 libretro cores (PS1 via both
   beetle-psx and a source-built pcsx_rearmed), codec audio and volume keys, a legible console shell, and a
   fly-out on-screen keyboard for non-RetroArch apps (terminal, file manager). Built for both LPDDR4 and LPDDR3;
-  QEMU smoke **16/16** on each; delivered privately to Dale, not published
+  QEMU smoke **16/16** on each; delivered privately to the owner, not published
   ([`reduxos-beta-build-2026-11-20.md`](reduxos-beta-build-2026-11-20.md) §R32, [`reduxos-frontend.md`](reduxos-frontend.md), [`reduxos-osk.md`](reduxos-osk.md)).
   CI repeats the kernel and image build on every change.
 - **Nothing of ours has run on an RG34XX-SP.** Every result is "desk only" unless a document says otherwise. The only
-  hardware facts are a few readings Redux took on Dale's unit under **stock** (rows marked **[V]** in the task list: the
+  hardware facts are a few readings Redux took on the owner's unit under **stock** (rows marked **[V]** in the task list: the
   unit has a rumble motor, stock's nine CPU frequency steps, a charge-current reading). The Redux v0.5 device gate
-  is lifted (Dale, 2026-11-21, Q12): the goal is the new firmware, ReduxOS, tested on the device, led by the Redux CFW Owner.
+  is lifted (the owner, 2026-11-21, Q12): the goal is the new firmware, ReduxOS, tested on the device, led by the Redux CFW Owner.
 - Milestones ([assessment](ubuntu-2404-rg34xxsp-assessment.md)): the desk parts of M0–M5 are done; the hardware
   parts of M0–M4 have not started; M6 (release) is not started.
 - Separate track, stock kernel: the global on-screen keyboard (R26–R28, DR-1 to DR-3). Redux has merged its daemon; the
@@ -34,7 +34,7 @@ Maintained by whoever changes the state; details live in the linked documents. `
 | Thermal and GPU rail | Stock 115 °C CPU critical trip; GPU on the fixed 0.94 V rail, 420–600 MHz | desk | [custom patches](kernel-custom-patches.md) |
 | Battery and charger | AXP717 (stock name `axp2202`): gauge and charger registers, DT properties, 128-byte gauge model; undocumented registers named from the BSP | desk | [G4](ghidra-g4-battery-gauge.md), [R30](dr-unknowns-and-rebuild-2026-11-20.md) §2 |
 | "Fast Shutdown" | Writes a reserved bit of PMIC register 0x18; no documented effect; nothing to port | desk (Ghidra + datasheet) | [R30](dr-unknowns-and-rebuild-2026-11-20.md) §1 |
-| Inputs | Key pins and codes, stick mux (PI0/PI1/PI2), lid switch on PE7 (`gpio-keys`, wake source), rumble PWM2/PH2 | desk; rumble motor confirmed on Dale's unit under stock (K13) | [W3.1](ghidra-w3-1-kernel-inventory.md), [G5/G6](ghidra-g5-g6-audio-rumble.md) |
+| Inputs | Key pins and codes, stick mux (PI0/PI1/PI2), lid switch on PE7 (`gpio-keys`, wake source), rumble PWM2/PH2 | desk; rumble motor confirmed on the owner's unit under stock (K13) | [W3.1](ghidra-w3-1-kernel-inventory.md), [G5/G6](ghidra-g5-g6-audio-rumble.md) |
 | PE11 (`adc-en-gpios`) | Read by no stock code; mainline need not drive it | desk | [R30](dr-unknowns-and-rebuild-2026-11-20.md) §1 |
 | Audio | Internal codec, speaker amp enable PI5 (100 ms delay in stock, patches 0002/0003), headphone detect PI3 | desk | [G5/G6](ghidra-g5-g6-audio-rumble.md) |
 | Wi-Fi / Bluetooth | RTL8821CS on SDIO; in-tree `rtw88`; firmware in noble; BT config file gap | desk | [R4](r4-noble-firmware-audit.md), [W3.2](ghidra-w3-2-stock-modules.md) |
@@ -53,7 +53,7 @@ Maintained by whoever changes the state; details live in the linked documents. `
 ### 3a. Only the device can answer (tasks in [`master-task-list.md`](master-task-list.md) §A)
 | Unknown | Task |
 |---|---|
-| Does our u-boot + TF-A boot; UART pads; Dale's unit's DRAM set and panel strap | K3, K4 |
+| Does our u-boot + TF-A boot; UART pads; the owner's unit's DRAM set and panel strap | K3, K4 |
 | What mainline does on this unit (ROCKNIX from a spare card) | K2 |
 | Original panel and backlight on our kernel | K18, K19 |
 | Newer panel: the exact part, then its driver | K9, K29 |

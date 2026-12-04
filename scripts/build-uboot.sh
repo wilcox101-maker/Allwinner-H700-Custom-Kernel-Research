@@ -120,7 +120,7 @@ for dram in "${DRAMS[@]}"; do
 	[ "$bad" = 0 ] || fail "$dram: config fragment did not apply cleanly"
 	echo "  all $(cat "${FRAGS[@]}" | grep -c -E '^(CONFIG_|# CONFIG_)') fragment lines hold"
 	grep -q "^CONFIG_SUNXI_DRAM_H616_${dram^^}=y" "$B/.config" || fail "$dram: wrong DRAM type in .config"
-	# Q11 (Dale, 2026-11-17): no cap below 2 GiB (his unit has 2 GB LPDDR4). The SPL measures the size
+	# Q11 (the owner, 2026-11-17): no cap below 2 GiB (his unit has 2 GB LPDDR4). The SPL measures the size
 	# (rank/width, then rows/cols: arch/arm/mach-sunxi/dram_dw_helpers.c) and passes it in the SPL header;
 	# u-boot proper's dram_init() (board/sunxi/board.c) clamps it to CONFIG_SUNXI_DRAM_MAX_SIZE. If upstream
 	# moves that clamp, stop here so this check gets reviewed instead of passing on nothing.

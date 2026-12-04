@@ -20,7 +20,7 @@
  *  - Display/panel nodes. Mainline has none for the H616 yet; the panel must come from the
  *    display patch set AND a panel identified at boot (u-boot DT selection). Never guess a panel.
  *
- * Thermal: decision Q1 (Dale, 2026-11-14) keeps stock's thermal settings, so
+ * Thermal: decision Q1 (the owner, 2026-11-14) keeps stock's thermal settings, so
  * sun50i-h700-redux-stock-thermal.dtsi is included: CPU critical trip 115 C, no GPU/VE/DDR trips.
  */
 
@@ -133,7 +133,7 @@
 /*
  * Battery, from stock's AXP2202 settings (board.dts bat-power-supply): charge target 4100 mV
  * (pmu_init_chgvol), capacity 3000 mAh (pmu_battery_cap), resistance 170 mOhm (pmu_battery_rdc).
- * Charge current stays at upstream's 1024 mA (stock: 1500 mA): decision Q5 (Dale, 2026-11-14),
+ * Charge current stays at upstream's 1024 mA (stock: 1500 mA): decision Q5 (the owner, 2026-11-14),
  * until the charging temperature check K14 on the device.
  */
 &battery {

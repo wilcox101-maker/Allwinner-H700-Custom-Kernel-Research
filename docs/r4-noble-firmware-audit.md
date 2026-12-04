@@ -42,7 +42,7 @@ Both are Realtek config files: magic `55 ab 23 87`, then entries of `offset(le16
 - The UART block is the same, so the link setup (baud and flow control) should match. Its first word `0x04928002` is, I believe, Realtek's code for 1.5 Mbaud [unverified].
 - The meaning of the four extra entries isn't public. They are probably board tuning (RF or power) [hypothesis].
 - The firmware itself differs as well: stock's vendor build is 0x0bc6d607; upstream's is 0x75b8f098.
-- **Proposed K16 (device, after v0.5):** BT on ROCKNIX or our image with the upstream config: pairing, a gamepad, A2DP audio, range at 3 m and 8 m. If it falls short, the fallback is a local override at `/lib/firmware/updates/rtl_bt/rtl8821cs_config.bin` that adds the four stock entries. That fallback is a parameter file derived from Anbernic's, so it needs Dale's call on licensing first (R9).
+- **Proposed K16 (device, after v0.5):** BT on ROCKNIX or our image with the upstream config: pairing, a gamepad, A2DP audio, range at 3 m and 8 m. If it falls short, the fallback is a local override at `/lib/firmware/updates/rtl_bt/rtl8821cs_config.bin` that adds the four stock entries. That fallback is a parameter file derived from Anbernic's, so it needs the owner's call on licensing first (R9).
 
 ## 4. Recommendations for our image and kernel
 1. **Packages:** install `linux-firmware-realtek` and `wireless-regdb`. Never install the `linux-firmware` metapackage, and keep it out of the seed: it would add about 470 MB.

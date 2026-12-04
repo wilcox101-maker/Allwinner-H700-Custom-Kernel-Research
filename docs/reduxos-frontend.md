@@ -10,7 +10,7 @@ X, no Wayland — RetroArch drives KMS/GBM directly on the Mali-G31 (Panfrost, G
 
 | Concern | Where | Notes |
 |---|---|---|
-| Autologin | `getty@tty1.service.d/60-reduxos-autologin.conf` | `agetty --autologin player` on tty1 only; tty2–6 keep the normal `dale` login |
+| Autologin | `getty@tty1.service.d/60-reduxos-autologin.conf` | `agetty --autologin player` on tty1 only; tty2–6 keep the normal `redux` login |
 | Session launch | `/etc/skel-player/.bash_profile` → `/home/player/.bash_profile` | Runs RetroArch only on `/dev/tty1`; drops to a shell on exit (recoverable, no loop) |
 | Frontend config | `/etc/retroarch.cfg` | `gl` + `kms`, `udev` input, `alsa` audio, `rgui` menu, Debian core/info/asset paths |
 | Pad mapping | `/etc/retroarch/autoconfig/ReduxOS_RG34XXSP.cfg` | Matches input name `gpio-keys-gamepad` (no VID/PID) |
@@ -18,8 +18,8 @@ X, no Wayland — RetroArch drives KMS/GBM directly on the Mali-G31 (Panfrost, G
 | Mixer baseline | `reduxos-audio-init.service` → `/usr/local/sbin/reduxos-audio-init.sh` | Sets hardware routing/levels once at boot (desk-only values) |
 | Volume keys | triggerhappy `triggers.d/reduxos-volume.conf` → `reduxos-vol.sh` | Nudges the `PCM` softvol at the OS level |
 
-### Why `player` and not `dale`
-`dale` is the admin account (sudo group, password `redux` **expired** → must be changed at first
+### Why `player` and not `redux`
+`redux` is the admin account (sudo group, password `redux` **expired** → must be changed at first
 login). An expired password blocks autologin. `player` is a separate account with a **locked**
 password (cannot log in over SSH or other VTs) and **no sudo**, in `video render input audio` only —
 least privilege for the thing that faces the player. `check-hardening.sh` enforces all three
@@ -68,9 +68,9 @@ kernel ever reorders keycodes the indices shift.
 2. **No Genesis/Mega Drive or SNES-dedicated cores.** `genesisplusgx`, `picodrive` and `snes9x` are
    non-commercial-licensed and are **not** in Ubuntu main/universe, so they are not in the image.
    SNES runs on `bsnes-mercury-performance` (DFSG-main). Adding the non-free cores would mean
-   building from source and shipping them — a licensing call for Dale, not a desk default.
+   building from source and shipping them — a licensing call for the owner, not a desk default.
 3. **PS1:** both cores now ship — `beetle-psx` (accurate) and **`pcsx_rearmed`** (fast; GPL-2.0,
-   built from source at Dale's request, arm64 dynarec + NEON, pinned `7b0e8f8`, injected not
+   built from source at the owner's request, arm64 dynarec + NEON, pinned `7b0e8f8`, injected not
    committed — see [`reduxos-osk.md`](reduxos-osk.md)'s sibling build scripts and the results doc).
    Which is playable on the A53 is a hardware-test item.
 4. **Codec mixer values are desk-only.** `reduxos-audio-init.sh` uses the mainline control names

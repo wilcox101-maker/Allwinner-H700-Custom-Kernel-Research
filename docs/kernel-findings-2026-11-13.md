@@ -1,7 +1,7 @@
 # Findings for open questions 1–6 (2026-11-13)
 
 From the Redux Kernel Research chat (read-only). **Desk research only: nothing here has run on
-Dale's device.** It answers the desk questions in the Redux repo's `docs/kernel-research/open-questions.md`;
+The owner's device.** It answers the desk questions in the Redux repo's `docs/kernel-research/open-questions.md`;
 the device side is in [device-checklist-rocknix.md](device-checklist-rocknix.md).
 
 Sources, all read on 2026-11-13:
@@ -106,7 +106,7 @@ with no repost in 16 months, make 7.5 unlikely for either.
 - **Still unknown:**
   - whether `/sys/power/mem_sleep` defaults to `deep` or `s2idle` (not traced);
   - battery drain asleep (no figures published);
-  - whether the stub matches Dale's DRAM clock.
+  - whether the stub matches the owner's DRAM clock.
   All three are on the device checklist.
 
 ## Q5. ROCKNIX OPPs and thermal vs stock
@@ -154,7 +154,7 @@ Redux, **648 MHz is a stock value**, so it's allowed by default.
 | CPU critical | **115 °C** | **110 °C** | 110 °C |
 | GPU / VE / DDR | no trips | **110 °C critical** on each | 110 °C |
 
-**Rule conflict for Dale.** The hard rule says the critical trip is never changed. Taking
+**Rule conflict for the owner.** The hard rule says the critical trip is never changed. Taking
 upstream's dtsi as-is would lower it to 110 °C and add critical trips stock doesn't have. The
 change is in the safe direction, but it is still a change. Options:
 - (a) override to stock's 115 °C, with no GPU/VE/DDR critical trips;

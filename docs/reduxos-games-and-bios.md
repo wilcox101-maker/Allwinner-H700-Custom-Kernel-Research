@@ -29,7 +29,7 @@ card it is the empty tree on the root card, read-only. RetroArch is pre-pointed 
 | `redux-bios-check [BIOSDIR]` | validate `/roms/bios` against the reference: present/OK, present/wrong-md5, and per-system which BIOS is still missing. Read-only. |
 
 ## Dropping in BIOS (the easy path)
-1. Copy your BIOS files into `/roms/bios/` (over the network as `dale`, or on the card).
+1. Copy your BIOS files into `/roms/bios/` (over the network as `redux`, or on the card).
 2. Run `redux-bios-check`. It tells you, per system, what's present and what's still needed, and flags
    any file whose md5 doesn't match the reference.
 

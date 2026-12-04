@@ -6,7 +6,7 @@ Start: attach `wilcox101-maker/Allwinner-H700-Custom-Kernel-Research` **with pus
 Manager that DR has resumed **OSK ownership** (below).
 
 ## State
-- `main` = `946ff66` (#73 R31–R36 framework, #74 R36 cores/PortMaster merged; Dale OK'd the `/dev/uinput` grant).
+- `main` = `946ff66` (#73 R31–R36 framework, #74 R36 cores/PortMaster merged; the owner OK'd the `/dev/uinput` grant).
 - **PR #75 open** (`claude/r33-slim`): R33. Manager merges on green.
 - Everything desk/QEMU only — **nothing has run on an RG34XX-SP**. Device blocked until Redux v0.5 (exception Q11: K3/K4).
 

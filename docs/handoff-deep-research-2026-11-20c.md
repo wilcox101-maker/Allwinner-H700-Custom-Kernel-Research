@@ -3,7 +3,7 @@
 ## State
 - `main` = `4f562a8` (PR #73 merged 14:03 ET: R31–R36 framework; root SSH `PermitRootLogin yes`, no root credential shipped).
 - **PR #74 open** (`claude/r36-cores`, head `31078e9`): R36 cores + launcher + playlists + PortMaster. Smoke green on
-  `bbcbd62` (code); docs-only follow-up re-running. Not merged — Manager/Dale merge. Security note for Dale in the PR body:
+  `bbcbd62` (code); docs-only follow-up re-running. Not merged — Manager/the owner merge. Security note for the owner in the PR body:
   `/dev/uinput` 0660 for `input`.
 - Everything desk/QEMU only — **nothing has run on an RG34XX-SP**.
 
@@ -25,7 +25,7 @@
 - Image env: `CORES_DIR` `PORTMASTER_ZIP` `PCSX_CORE` `OSK_POINTER` (`RA_SLIM=0` keeps assets).
 
 ## Pending (priority)
-1. Merge #74 (Manager/Dale; uinput decision is Dale's).
+1. Merge #74 (Manager/the owner; uinput decision is the owner's).
 2. Remaining cores: hatarib (ATARIST), yabasanshiro (SATURN), easyrpg, onscripter, freej2me (needs a JRE — likely skip).
 3. R35 OSK on hardware; R34 sticks→P1 (uinput combiner); R33 llvm part.
 4. Device validation of R36 (speed, Mali GLES, PortMaster GUI on KMS) — after K3/K4.

@@ -7,7 +7,7 @@ Usage:
 
 Input: stock_panel_seqs.json written by tools/extract_rg34xxsp_panels.py from a stock Anbernic
 image (the sequence lives in the stock u-boot, U-Boot 2018.05, a GPL-2.0+ program). Decision Q8
-(Dale, 2026-11-14) puts this one sequence into GPL-2.0 kernel source.
+(the owner, 2026-11-14) puts this one sequence into GPL-2.0 kernel source.
 
 The command list is prepared exactly as tools/gen_panel_firmware.py prepares v1 (register 0x23 =
 0x00, see there), and that file's known-good SHA-256 must match before anything is printed: so
