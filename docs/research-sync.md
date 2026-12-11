@@ -1737,3 +1737,4 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
   - u-boot lpddr4 `498ca3c11b2d0c9871d8a582d3b2d9f4a72f1df97d0a7def99f4cd530f29a229`; boot-layout **PASS** (PE6 low → `-redux-panel.dtb`)
 - Root fs read from the image: `adm:x:4:redux`, `audio:x:29:player,redux`, `asound.conf` dmix `ipc_perm 0660` + `ipc_gid audio`.
   **Owner:** on ReduxOS the admin is `redux`, not `dale`, so the dmix row is "shared as `player`/`redux`". Desk only.
+- 2026-12-10 Claudius (thread "Port ROCKNIX H700 fixes into ReduxOS"): ROCKNIX re-synced at `b7ef96e` (Linux 7.3.5). Ported with credit into ReduxOS: PR 64 (BT re-bind at boot) and PR 65 (0151, 0157, 0158, 0159, 0160, 0164-0166). K2 checklist refreshed for 20261208 with BT/TF2/power-key rows. Desk only.
