@@ -3,14 +3,14 @@
 > **Update 2026-11-20:** reviewed in [`dr-osk-desk-checks-2026-11-18.md`](dr-osk-desk-checks-2026-11-18.md): the verdict stands; the stock video player uses channel 1 (not channel 0); Menu + X is a RetroArch hotkey, and Redux has since chosen **Menu + Select** with no OSK while RetroArch runs ([`dr-review-2026-11-20.md`](dr-review-2026-11-20.md)).
 
 Date: 2026-11-18. Kernel Research, for the Redux Manager (letter `FROM-REDUX-MANAGER-2026-11-18-a`, pasted in chat;
-Dale said yes at 10:38). Manager advice, not a command. Goal: a background OSK daemon that Redux starts at boot. An app,
+The owner said yes at 10:38). Manager advice, not a command. Goal: a background OSK daemon that Redux starts at boot. An app,
 a Settings switch, a Stock OS Mod APPS entry or a Redux `extras.ini` `app =` entry only turns it on and off. Input comes
 from an evdev hotkey chord, with `EVIOCGRAB` while the OSK is open and keys injected through `/dev/uinput`. The OSK is
 drawn on its own sunxi disp2 layer (`/dev/disp`), not on fb0. Track: stock kernel (Beta).
 
 **Nothing here has run on a device.** Tags: **[G]** static analysis of a stock binary (kernel `4.9.170 #9` `Image` with
 kallsyms, `dmenu.bin`, `portsCtrl.dge`, `ndsCtrl.dge`, RetroArch, DraStic, all from V1.0.6), **[D]** stock DT / config /
-strings, **[N]** no public source we know of (Dale, 2026-11-15). **BSP** = Allwinner's public 4.9 disp2 source as
+strings, **[N]** no public source we know of (the owner, 2026-11-15). **BSP** = Allwinner's public 4.9 disp2 source as
 published by Orange Pi (`orangepi-xunlong/linux-orangepi`, branch `orange-pi-4.9-sun50iw9`, `0cd0547ea405`). It is the
 same driver family and version string as stock, but stock's source is not published, so a BSP line is an
 **inference** unless a [G] line backs it. Stock files were only read, never written or committed. No decompiled code is
@@ -122,7 +122,7 @@ ch2 or ch3. K24 records every enabled layer, per app, from the stock debug dump.
 |---|---|---|
 | Launcher | Vol± = volume; **Menu + Vol±** = brightness; Menu tap = a UI page; power ≥ 100 ms = sleep; power hold 2 s = power off; Start + Select = leave settings pages | [G] `stock-re-boot-and-userspace.md` §1.3 |
 | In game (`portsCtrl` / `ndsCtrl`) | Vol± = volume; Menu + Vol± = brightness; power > 2 s = power off; DraStic: **Menu + Start** = quit | [G] §1.3 |
-| In game (Stock / MOD defaults) | Menu = RetroArch quick menu; Menu + **R1** save state, **L1** load, **R2** fast-forward, **L2** slow motion, **Y** FPS, **A** screenshot, **Start** quit, **D-pad L/R** state slot, **Vol±** brightness | [D] Dale's `Anbernic_StockOS_and_MOD_Manual.docx` (not device-checked) |
+| In game (Stock / MOD defaults) | Menu = RetroArch quick menu; Menu + **R1** save state, **L1** load, **R2** fast-forward, **L2** slow motion, **Y** FPS, **A** screenshot, **Start** quit, **D-pad L/R** state slot, **Vol±** brightness | [D] the owner's `Anbernic_StockOS_and_MOD_Manual.docx` (not device-checked) |
 | RetroArch `retroarch.cfg` | hotkey-enable button 8, exit button 7, `input_menu_toggle_gamepad_combo = "7"`, keyboard **F1** = menu, **Esc** = quit the emulator | [D] stock cfg (button numbers map to keys through `ANBERNIC-keys.cfg`, not read here) |
 | PortMaster `gptokeyb` | kill mode (`-k` / `-sudokill`) with a hotkey (`HOTKEY` env or `-hotkey`) | source `PortsMaster/gptokeyb` `5b1284e1`, `src/gptokeyb.cpp` (exact kill combo not traced) |
 | SP layout | Select and Start sit on top of each other: Select + Start is easy to hit by accident | [D] manual |
@@ -205,7 +205,7 @@ Manager's call.
 | K28 *(proposed)* | With each app from K24 running, a test tool tries `EVIOCGRAB` on `ANBERNIC-keys` (and releases it at once): `EBUSY` means the app holds a grab | §3.3 for programs we could not scan (ports, PPSSPP, terminals) |
 
 ## 7. Sources
-- Stock (Dale's PC, read-only): `REA\BootImage\Image`, `kallsyms\kallsyms-v106.tsv`, `dtb.dts`, `kernel.config`;
+- Stock (the owner's PC, read-only): `REA\BootImage\Image`, `kallsyms\kallsyms-v106.tsv`, `dtb.dts`, `kernel.config`;
   `.FW\re-extracts\appfs\bin\{dmenu.bin,portsCtrl.dge,ndsCtrl.dge}`; from `RG34XXSP-V1.0.6-EN16GB-260526\4.rootfs.img`
   and `5.appfs.img` (read with `debugfs -R dump`): `libmali.so.0.20.0` ×2, `libSDL2-2.0.so.0.12.0` ×2,
   `libSDL2-2.0.so.0.2800.5`, `libSDL-1.2.so.0.11.4`, `/.config/retroarch/retroarch.cfg`, `/deep/retro/retroarch{,64}`,
@@ -220,9 +220,9 @@ Manager's call.
   [`ghidra-w3-1-kernel-inventory.md`](ghidra-w3-1-kernel-inventory.md) table 3.
 
 Tools (user-scope, official sources): Python venv `/home/claude/venv-re` in the KR cloud workspace with
-`capstone 5.0.3` and `pyelftools 0.31` from PyPI (nothing installed on Dale's PC or the device).
+`capstone 5.0.3` and `pyelftools 0.31` from PyPI (nothing installed on the owner's PC or the device).
 
-## 8. Verdict on the Manager's tests (Dale's addendum, 10:50)
+## 8. Verdict on the Manager's tests (the owner's addendum, 10:50)
 | Test | Desk result | Settled only on the device |
 |---|---|---|
 | (1) No kernel change | **Pass.** Everything needed is already in the stock kernel: `CONFIG_INPUT_UINPUT=y` [D], `/dev/disp` `SET_CONFIG2` with 3 free UI-channel slots (ch2/ch3) [G], ION system heap [D][G], evdev `EVIOCGRAB` (upstream). The work is userspace only: one daemon plus a switch | K25 (`/dev/uinput` node and permissions) |

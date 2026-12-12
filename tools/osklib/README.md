@@ -36,7 +36,7 @@ Redux builds the four `src/*.c` files with its own layout copy (`-DOSK_LAYOUT_DI
 | `osk_in_grab(in, on)` | records the wish; the grab follows as soon as no key is held (returns 1 if applied now) |
 | + `osk_kbd_open(&k, NULL)` / `osk_kbd_close(k)` | creates/destroys the uinput device |
 | `osk_kbd_type(k, key, mods)` | `key` = an `osk_key_t` of the layout; `mods` = `OSK_MOD_SHIFT`/`OSK_MOD_CTRL` from the latches; Ctrl is a real `KEY_LEFTCTRL`. Key held 30 ms (`osk_kbd_set_hold_ms`) |
-| + `osk_kbd_set_retroarch(k, on)`, `osk_key_hidden(key, ra)` | Dale 11:23: Esc and F1 left off while RetroArch runs (type refuses them; drawer skips them) |
+| + `osk_kbd_set_retroarch(k, on)`, `osk_key_hidden(key, ra)` | the owner 11:23: Esc and F1 left off while RetroArch runs (type refuses them; drawer skips them) |
 
 ## How the daemon uses it (sketch for Redux; Redux owns start/stop, pid file and menu flag: KR-4)
 ```

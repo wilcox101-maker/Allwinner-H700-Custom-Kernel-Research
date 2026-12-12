@@ -1,7 +1,7 @@
 # ReduxOS source-built libretro cores (task R36). Built by tools/build-libretro-cores.sh for aarch64
 # (Cortex-A53, H700) and injected at image build (CORES_DIR=...); no binary is committed.
 # Every core is pinned to an upstream commit (resolved 2026-11-20). Cores marked "nc" carry a
-# non-commercial licence: fine for Dale's private build, never for a public/commercial release (R9).
+# non-commercial licence: fine for the owner's private build, never for a public/commercial release (R9).
 # Packaged noble cores (nestopia, gambatte, mgba, bsnes-mercury, beetle-*, desmume) are NOT listed here.
 #
 # kind: make = make -C <dir> -f <makefile> <args>;  cmake = cmake -S <dir> <args> + build

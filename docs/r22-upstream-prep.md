@@ -1,7 +1,7 @@
 # R22: upstream preparation for patches 0006 (RG34XX SP DTS) and 0007 (OPP schema)
 
-Deep Research, 2026-11-14. Assigned by the Manager chat, approved by Dale (GO). **Desk only. Nothing was sent
-upstream**; sending is Dale's decision. Outgoing files: `patches/outgoing/`; checks: `scripts/upstream-check.sh`.
+Deep Research, 2026-11-14. Assigned by the Manager chat, approved by the owner (GO). **Desk only. Nothing was sent
+upstream**; sending is the owner's decision. Outgoing files: `patches/outgoing/`; checks: `scripts/upstream-check.sh`.
 
 ## 1. Result
 | | RG34XX SP series (0005 + 0006) | OPP schema (0007) |
@@ -37,14 +37,14 @@ Our working series (`patches/linux/0001–0007`) stays as it is; the image keeps
 - **0007** message rewritten to say what the binding rejects today and why both properties are generic; the
   missing in-tree user is stated below the `---` cut for reviewers.
 
-## 3. Points Dale should weigh before sending
+## 3. Points the owner should weigh before sending
 1. **Untested hardware description.** sunxi maintainers merge board trees from people who have booted them; the
    cover letter's testing paragraph is a `[TODO]` on purpose. K2 (ROCKNIX/mainline boot) and K5 (`evtest`
    axes and both stick clicks) answer it. The right-stick reversal is copied from the RG35XX H and is unconfirmed.
 2. **0007 has no user upstream.** No Allwinner DTS in `next-20261113` uses `turbo-mode` or `opp-suspend` (they
    are used elsewhere, e.g. Renesas), and the outgoing RG34XX SP DTS inherits the upstream H616 OPP table
    unchanged, so it doesn't use them either. DT maintainers often refuse binding changes with no user. Options:
-   (a) hold 0007 until a board patch marks an OPP `turbo-mode` (for us: after K22, if Dale wants our Q2 boost
+   (a) hold 0007 until a board patch marks an OPP `turbo-mode` (for us: after K22, if the owner wants our Q2 boost
    setup upstream); (b) send it with that board patch as one series; (c) send it alone as RFC. Recommended: (a)/(b).
 3. **Timing.** `sunxi/dt-for-7.5` is the branch for the next merge window; once it is sent on to the SoC tree,
    new boards go to the following release's branch. Re-run the check against whichever `dt-for-*` exists then.

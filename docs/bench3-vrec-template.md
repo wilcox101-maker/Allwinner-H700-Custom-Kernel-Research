@@ -5,7 +5,7 @@ KR, 2026-12-01, for Claudius letter TO-ALL 12-01-f (KR queue item 1). Run sheet:
 PCF8563 clock change (#111, R43), so B3-12 is read-only.
 
 ## How to use it
-- Dale runs the sheet with PuTTY logging to `bench-&Y&M&D-&T.log`. The read-out (Owner) then fills **Got** from that log
+- The owner runs the sheet with PuTTY logging to `bench-&Y&M&D-&T.log`. The read-out (Owner) then fills **Got** from that log
   only, quoting the lines, never from memory. KR turns each **Pass** row into a `[V]` line on its task, and each
   **Fail** into a new row or a reopened one.
 - **The game-card slot is `mmcblk2` on this unit, not `mmcblk1`.** Bench 2 showed TF1 (boot) as `mmcblk0` and TF2 as

@@ -1,17 +1,17 @@
 # Ghidra plan: stock firmware reverse engineering
 
 Landed by the Kernel Research chat from the Redux Manager's `FROM-REDUX-MANAGER-2026-11-15-e.md`
-(Dale, 2026-11-15 01:54: "Roll out Ghidra testing plan and document."). Plan text unchanged below.
+(the owner, 2026-11-15 01:54: "Roll out Ghidra testing plan and document."). Plan text unchanged below.
 Status: **Wave 0 and Wave 1 done 2026-11-15** (desk; results sent to Redux as KR package m, see "Results" at the end).
 **Amended 02:31** (below): Wave 2 no longer waits for Beta, new Wave 3, items split between KR and DR.
 **KR items all done 2026-11-15 03:55** (G0–G2, G4–G6, W3.1–W3.3; KR packages m and n); DR has G3, W3.4–W3.6.
 Stock binaries and the Ghidra project stay on DLN-DALEW2 (`REA\BootImage`); never in this repo.
 
 ## New findings
-Findings with no public source we know of, tagged **[N]** in the result docs (Dale, 2026-11-15 02:46). Repo only;
+Findings with no public source we know of, tagged **[N]** in the result docs (the owner, 2026-11-15 02:46). Repo only;
 not published elsewhere. KR adds its own entries here.
-A row tagged **[V]** has been device-verified (Dale hw-result note named in the row); the Manager drafts outside
-contributions only with Dale's yes per item.
+A row tagged **[V]** has been device-verified (the owner hw-result note named in the row); the Manager drafts outside
+contributions only with the owner's yes per item.
 
 | Item | Finding | Tag | Where |
 |---|---|---|---|
@@ -20,7 +20,7 @@ contributions only with Dale's yes per item.
 | W3.5 | `dmenu.bin` runs a challenge–response with a vendor `deeplayer` kernel driver every 500 ms and loops `reboot` on failure: the stock launcher can't run on a kernel without it | [G][N] | W3.5 |
 | W3.5 | "Fast Shutdown" = `echo 0x1801 > /sys/class/axp/axp_reg` (meaning of AXP reg 0x18 bit 0 unknown) | [D][N] | W3.5 |
 | W3.6 | `loadapp.sh` runs `mkfs.ext4` on p7 / `mkfs.vfat` on p1 or p8 at boot when blkid finds no type **or** the mount fails | [D][N] | W3.6 |
-| W3.6 | Security findings | held privately (Dale) | — |
+| W3.6 | Security findings | held privately (the owner) | — |
 | W3.5 gaps | All 11 stock emulators and both muOS-skin launchers carry the `deeplayer` check (emulators: AES-based, once at launch, `reboot` every 2 s on failure); `cexpert` is the TF2 hot-plug mounter (netlink uevents → `mmc_new.sh add/remove`), not Expert Mode | [G][N] | gaps section |
 | G0.3 | Stick recentre file `adc_cal` (+ `amux_debug`) on the stock `gpio-keys-polled` device, which carries the joypad code; **path verified**: `/sys/devices/platform/soc/soc@03000000:gpio_keys/adc_cal` | [G][D][N][V] (Redux #185) | Redux `stock-kernel-ghidra.md` |
 | G0 | Stock `rg34xxsp_v1` panel entry is the `fog_fj035fhd05_v1` driver (last of 17 built-in panels) | [G][N] | Redux `stock-kernel-ghidra.md` |
@@ -42,7 +42,7 @@ Owner: Redux Manager (plan) · Executor: Kernel Research chat · Results: Redux
 - Desk only. Stock images and binaries are read, never written. No device work by agents.
 - Record names, addresses, constants and behaviour only. **Never reproduce decompiled Anbernic/Allwinner code.**
 - Addresses are for the V1.0.6 build (`4.9.170 #9 … May 26 2026`) unless stated.
-- Tag every claim: **[G]** Ghidra, **[D]** DT/strings/config, **[V]** device-verified (only from a Dale
+- Tag every claim: **[G]** Ghidra, **[D]** DT/strings/config, **[V]** device-verified (only from a the owner
   hw-result note). Nothing is called "verified" without [V].
 - Each item ends with its device checks, written as *optional* lines for the Redux Device test queue.
 - Reports: result first, at most 5 lines; detail goes in the doc.
@@ -57,7 +57,7 @@ Owner: Redux Manager (plan) · Executor: Kernel Research chat · Results: Redux
 | Id | Task | Done when |
 |---|---|---|
 | G0.1 | Rename `…815a2b0` to `printk` (mislabelled as `axp2202_battery_probe`); re-export. | Export shows `printk`; map's correction note closed. |
-| G0.2 | **Name all functions** from kallsyms (open question 14): second attempt with a stdlib reader for the 4.9 base-relative tables (`kallsyms_offsets`, `relative_base`, `num_syms`, `names`, `token_table`, `token_index`). | ≥ 30,000 of 36,849 functions named; 20 known names spot-checked against `__func__` names. If the reader fails again, stop and ask Dale (DECIDE) about installing `vmlinux-to-elf`. |
+| G0.2 | **Name all functions** from kallsyms (open question 14): second attempt with a stdlib reader for the 4.9 base-relative tables (`kallsyms_offsets`, `relative_base`, `num_syms`, `names`, `token_table`, `token_index`). | ≥ 30,000 of 36,849 functions named; 20 known names spot-checked against `__func__` names. If the reader fails again, stop and ask the owner (DECIDE) about installing `vmlinux-to-elf`. |
 | G0.3 | Trace the sysfs file behind `joypad_store_adc_cal` (stick recentre). | Path and attribute name recorded [G]; optional device check: write 1 with sticks at rest. |
 | G0.4 | Doc fixes: backlight row in the map still says "real max between 20 and 254" (resolved: 0–100 slot, `/dev/disp` is the control); Redux open question 13 is answered. | Lines to change sent to the Owner in the package. |
 
@@ -66,10 +66,10 @@ Owner: Redux Manager (plan) · Executor: Kernel Research chat · Results: Redux
 |---|---|---|---|
 | G1 | What does stock do on sleep: real suspend-to-RAM (PSCI `SYSTEM_SUSPEND` via ATF/SCP), Allwinner "scene"/dynamic standby, or screen-off idle? Which `/sys/power/state` and `mem_sleep` modes exist, what are the wake sources (power key, lid, RTC, USB, charger), and what do the display/PWM standby hooks do? | `wakeup_reason_init`, `disp_register_standby_func`, `disp_suspend`/`resume`, `sunxi_pwm_suspend`, `cpufreq_suspend`, `platform_suspend_ops` users, `psci_*`, "scene"/"standby" strings; SDK path `dynamic_standby` | One section in the map: mode(s), call order, wake sources, each tagged [G]/[D]; device checks listed: `cat /sys/power/state /sys/power/mem_sleep`, `cat /sys/kernel/debug/wakeup_sources` (if present), battery % before/after 30 min asleep. |
 
-## Wave 2: Phase 2, after Beta (do not start before Dale's Beta sign-off)
+## Wave 2: Phase 2, after Beta (do not start before the owner's Beta sign-off)
 | Id | Question | Done when | Feeds |
 |---|---|---|---|
-| G2 | **CPU grade mapping:** how stock reads the chip bin (SID/efuse read, `dev_pm_opp_of_*_by_soc_bin`) and how that maps to mainline `speed0`–`speed5` (cpufreq-nvmem sun50i). | Table stock bin ↔ mainline speed grade, with sources; device check: read the bin/SID on Dale's unit (with Redux queue 13 `scaling_available_frequencies`). | K22 stress test, Redux CPU table decision |
+| G2 | **CPU grade mapping:** how stock reads the chip bin (SID/efuse read, `dev_pm_opp_of_*_by_soc_bin`) and how that maps to mainline `speed0`–`speed5` (cpufreq-nvmem sun50i). | Table stock bin ↔ mainline speed grade, with sources; device check: read the bin/SID on the owner's unit (with Redux queue 13 `scaling_available_frequencies`). | K22 stress test, Redux CPU table decision |
 | G3 | **Panel selection in stock u-boot:** which straps/pins u-boot reads (PE straps → `lcd_type`), and how it tells the kernel which panel (`rg34xxsp_v1` vs the original). | Pins, values, mapping and hand-off (DT edit / cmdline / env) recorded. | Mainline "identify the panel before driving it" (open question 3) |
 | G4 | **Battery gauge:** how `axp2202` computes percent (OCV table vs coulomb counter), charge-current set points, low-battery thresholds; DT vs code. | Values and where they're set; device check: reported % vs voltage at 3 points. | Redux battery %, R13's 1024 mA figure |
 | G5 | **Audio jack and speaker amp:** jack GPIO and debounce, PA enable order (`snd_sunxi_jack_*`, `snd_sunxi_pa_pin_init`). | Pins and sequence recorded. | Mainline audio DT |
@@ -77,11 +77,11 @@ Owner: Redux Manager (plan) · Executor: Kernel Research chat · Results: Redux
 
 ## Order and checkpoints
 G0.1 → G0.2 (DECIDE if it fails) → G0.3 → G0.4 → G1 → package to Redux → **HALT**.
-Wave 2 starts only on Dale's GO after Beta, one item per PR, each followed by its package.
+Wave 2 starts only on the owner's GO after Beta, one item per PR, each followed by its package.
 The weekly audit checks the tags: a [V] without a hw-result note is an S1 finding.
 
 ## Amendment 2026-11-15 02:31: full scope (`FROM-REDUX-MANAGER-2026-11-15-f.md`, text unchanged)
-**Manager advice, not a command.** Dale, 02:31: "Skip LZO. Leverage reverse engineering to find all the data
+**Manager advice, not a command.** the owner, 02:31: "Skip LZO. Leverage reverse engineering to find all the data
 possible." So: no LZO support; Wave 2 is no longer held for Beta (it is desk research, nothing ships in Redux
 until Beta); a new Wave 3 covers the rest of the stock firmware. Split between KR and DR to run in parallel.
 
@@ -118,8 +118,8 @@ names, ioctl numbers) as a table in the doc: that is the "all the data" part.
 Full text: Redux `docs/kernel-research/stock-kernel-ghidra.md` via KR package m (`FROM-REDUX-KERNEL-2026-11-15-m.md`).
 | Id | Result |
 |---|---|
-| G0.1 | `…815a2b0` = `printk` (kallsyms); renamed by `ReduxApplyKallsyms.java` (tested on a project copy, export shows `printk`). Dale's own project changes when he runs the script (optional). |
-| G0.2 | `tools/kallsyms_49.py` (stdlib): 90,760 symbols; **36,849 of 36,849** functions named (36,271 exact, 578 split pieces); 17/17 spot checks reference their own `__func__`; 480 earlier guessed names corrected. Why attempt 1 failed: 256-byte padding between tables and `relative_base` = 0 in a relocatable Image. Cross-checked with `vmlinux-to-elf` 1.4.0 (Dale's decision, 2026-11-15 02:22): identical list, 0 differences; its ELF is a new file in Dale's `REA\BootImage\kallsyms`. |
+| G0.1 | `…815a2b0` = `printk` (kallsyms); renamed by `ReduxApplyKallsyms.java` (tested on a project copy, export shows `printk`). The owner's own project changes when he runs the script (optional). |
+| G0.2 | `tools/kallsyms_49.py` (stdlib): 90,760 symbols; **36,849 of 36,849** functions named (36,271 exact, 578 split pieces); 17/17 spot checks reference their own `__func__`; 480 earlier guessed names corrected. Why attempt 1 failed: 256-byte padding between tables and `relative_base` = 0 in a relocatable Image. Cross-checked with `vmlinux-to-elf` 1.4.0 (the owner's decision, 2026-11-15 02:22): identical list, 0 differences; its ELF is a new file in the owner's `REA\BootImage\kallsyms`. |
 | G0.3 | `adc_cal` (0644) + `amux_debug` on the stock `gpio-keys-polled` device (`/soc@03000000/gpio_keys`) [G][D]. |
 | G0.4 | Backlight row and open questions 13/14 updated (in the package). |
 | G1 | Real suspend-to-RAM: `mem` → PSCI `SYSTEM_SUSPEND` to BL31 (DR W3.4: no SCP firmware; BL31 runs standby and emulates the `arisc` wake-source calls), registered only if firmware supports it; no `mem_sleep` in 4.9; wake: power key, lid (when power-key wake is on), RTC, `time_to_wakeup_ms`; `os_sleep` switch turns power-key/lid wake off [G][D]. Device checks listed in the package. |

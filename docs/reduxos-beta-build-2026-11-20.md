@@ -1,6 +1,6 @@
 # ReduxOS beta-candidate build, 2026-11-20
 
-Deep Research, at Dale's request ("begin the official ReduxOS distro; start compiling and building", and "leave out nothing
+Deep Research, at the owner's request ("begin the official ReduxOS distro; start compiling and building", and "leave out nothing
 that benefits this device's hardware"). Composition: [`reduxos-distro-build.md`](reduxos-distro-build.md).
 **Not booted on an RG34XX-SP.** QEMU is not the handheld; the first hardware step is K4 (FEL, RAM only).
 
@@ -8,7 +8,7 @@ that benefits this device's hardware"). Composition: [`reduxos-distro-build.md`]
 - Image `reduxos-rg34xxsp-noble-20261120-deb-uboot-lpddr4.img`, 898 MB (zstd 133 MB), 217 packages, for **LPDDR4** units.
 - All build checks pass (licences, display, **hardening (new)**, boot layout); **QEMU smoke test 14/14** at 512 MB,
   including the two new checks (firewall active with inbound `policy drop`; sshd refuses root login).
-- Delivered privately to Dale's PC: `Downloads\Anbernic RG34xxSP\ReduxOS-builds\2026-11-20\` (image, checksums,
+- Delivered privately to the owner's PC: `Downloads\Anbernic RG34xxSP\ReduxOS-builds\2026-11-20\` (image, checksums,
   package and source lists, smoke report, README). Not committed, not published (private beta).
 
 ## What changed in this build (vs the R30 rebuild)
@@ -16,7 +16,7 @@ that benefits this device's hardware"). Composition: [`reduxos-distro-build.md`]
 |---|---|---|
 | Second card slot | `&mmc2` node, PE4 slot power, ALDO1 I/O, polled card detect, 50 MHz, no 1.8 V | stock wiring (W3.3, R30); TF2 was missing |
 | ALDO3 | `regulator-always-on` | no known consumer; mainline would switch it off |
-| Rumble motor | `pwm-vibrator` on PWM2/PH2, 2 kHz; `CONFIG_INPUT_PWM_VIBRA=m`; PWM2 pin added | motor confirmed on Dale's unit (K13); stock drives it this way (G6) |
+| Rumble motor | `pwm-vibrator` on PWM2/PH2, 2 kHz; `CONFIG_INPUT_PWM_VIBRA=m`; PWM2 pin added | motor confirmed on the owner's unit (K13); stock drives it this way (G6) |
 | Firewall | `CONFIG_NF_TABLES` + `NFT_*` (the kernel had no working packet filter); `nftables` package, `/etc/nftables.conf`, service enabled | manifest §4 |
 | SSH | `sshd_config.d/60-reduxos.conf`: no root login, no X11, 3 tries | manifest §4 |
 | Hardware userspace | `alsa-utils`, `bluez`, `rfkill`, `iw`, `evtest`, `v4l-utils` | audio mixer, Bluetooth, Wi-Fi and input tools; inspect the video engine |
@@ -41,7 +41,7 @@ HDMI, deep suspend, hardware video decode in players (needs a v4l2-request FFmpe
 
 ## R32 — full-featured beta (frontend), 2026-11-20
 
-Dale: *"Continue to compile to full featured beta private release."* Added the game frontend on top
+The owner: *"Continue to compile to full featured beta private release."* Added the game frontend on top
 of the R31 hardware image and built both DRAM variants. **Still desk/QEMU only — not run on an
 RG34XX-SP.** Design and button derivation: [`reduxos-frontend.md`](reduxos-frontend.md).
 
@@ -83,7 +83,7 @@ RG34XX-SP.** Design and button derivation: [`reduxos-frontend.md`](reduxos-front
    work). A uinput combiner is the fix - deferred.
 2. No Genesis or dedicated SNES core (non-free, not in Ubuntu); SNES via bsnes-mercury-performance.
 3. PS1 only via `beetle-psx` (heavy on A53). `pcsx_rearmed` (the fast core) isn't packaged, and
-   building it from source this session was blocked by a tool-permission check - Dale to decide.
+   building it from source this session was blocked by a tool-permission check - the owner to decide.
 4. Codec mixer levels/routing are desk-only values.
 5. Size: `retroarch` pulls `retroarch-assets` then a large font pack, and mesa pulls `libllvm20`.
    Slimming (a stripped retroarch via equivs) is the top follow-up (R33).
@@ -92,10 +92,10 @@ RG34XX-SP.** Design and button derivation: [`reduxos-frontend.md`](reduxos-front
 Kernel Research finished its full Ghidra sweep of the stock firmware on 2026-11-20. Its findings are
 **private (Claude Files, not this repo)** per the standing rule. In short, they reinforce the
 ReduxOS security defaults already built in R31/R32 (no root login, no default AP, inbound-drop
-firewall, no shell-building launcher). Specifics are for Dale and the Manager, not the public repo.
+firewall, no shell-building launcher). Specifics are for the owner and the Manager, not the public repo.
 
 ### R32 addendum — PS1 fast core, console shell, fly-out OSK (same day)
-After the first R32 images, Dale asked for the PS1 fast core, a usable console shell, and a fly-out
+After the first R32 images, the owner asked for the PS1 fast core, a usable console shell, and a fly-out
 OSK for keyboard apps (terminal, file manager). Added and rebuilt (both variants, QEMU **16/16**):
 - **pcsx_rearmed** (GPL-2.0, pinned `7b0e8f8`, arm64 dynarec + NEON) cross-built by
   `tools/build-pcsx-core.sh` and injected at image build (`PCSX_CORE=`); the `.so` is not committed.
@@ -121,7 +121,7 @@ Details: [`reduxos-cores-portmaster.md`](reduxos-cores-portmaster.md).
   owned by `player` with hooks, `/dev/uinput` `root:input`. The first run failed on ppsspp (missing `libGLESv2`
   link): fixed, builder check added. LPDDR3 not smoke-booted (same rootfs; QEMU doesn't run the SPL).
 - SHA-256 (`.img`): LPDDR4 `84287fed89487d91…`, LPDDR3 `b0131cc6cd11bdd8…` (full sums delivered with the images).
-- Delivered privately to Dale's PC (`ReduxOS-builds\2026-11-20\r36-cores\`); on-device checksums verified.
+- Delivered privately to the owner's PC (`ReduxOS-builds\2026-11-20\r36-cores\`); on-device checksums verified.
 - **Not run on a device**: speed (N64, Dreamcast, PSP, arcade), GLES rendering on the Mali-G31, PortMaster GUI on KMS
   and port controls are all untested.
 

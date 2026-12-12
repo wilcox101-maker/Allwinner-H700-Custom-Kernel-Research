@@ -1,6 +1,6 @@
 # K9 (desk part): the newer RG34XX-SP panel is a GalaxyCore GC9703-family controller
 
-Date: 2026-11-20. Deep Research, at Dale's request ("reverse engineer what we have", Ghidra run locally).
+Date: 2026-11-20. Deep Research, at the owner's request ("reverse engineer what we have", Ghidra run locally).
 **Desk only: not checked on a device.** Tags as in `ghidra-plan.md`: [G] Ghidra/static, [S] public source.
 The stock init sequence itself is stock-derived and is not in this repo (rule R9); only its identifying features are.
 
@@ -26,7 +26,7 @@ registers will differ. No GC9703 datasheet was found. A sibling part (the GC97xx
 on the desk. K9 on a PE6-high unit (flex marking or ID read) confirms it.
 
 ## Stock kernel [G]
-Ghidra 12.2 headless, read-only, on Dale's existing project (`REA\BootImage\ghidra-project`, Image V1.0.6, 4.9.170):
+Ghidra 12.2 headless, read-only, on the owner's existing project (`REA\BootImage\ghidra-project`, Image V1.0.6, 4.9.170):
 - `lcd_panel_fog_fj035fhd05_v1_init` (`0xffffff80084229b0`) prints `lcd_type` and branches on it: `lcd_type == 1` sends 145
   commands starting `FF 30 / FF 52 / FF 01` (NV3052C, original panel); otherwise 100 commands starting `D7 61 74 97`, ending
   `36 09`, `11`, `29`. Command writer `0xffffff8008421f18`, data writer `0xffffff800842247c`, delay `0xffffff800841a2d8`.
@@ -37,9 +37,9 @@ Ghidra 12.2 headless, read-only, on Dale's existing project (`REA\BootImage\ghid
 ## What this changes
 - Q3 (a) stays: PE6-high units boot without display until a driver exists. The fallback (b) is no longer needed as a guess.
 - **Done as R29** ([`r29-gc9703-panel-driver.md`](r29-gc9703-panel-driver.md)): a `panel-galaxycore-gc9703` SPI/DPI driver with the sequence generated from a stock image,
-  the same way as the NV3052C table (Q8 (a) pattern). Needs a PE6-high unit to test. Which panel Dale's unit has is not recorded here (K4 prints the PE6 line).
+  the same way as the NV3052C table (Q8 (a) pattern). Needs a PE6-high unit to test. Which panel the owner's unit has is not recorded here (K4 prints the PE6 line).
 
-## Local files (Dale's PC, not in git)
+## Local files (the owner's PC, not in git)
 - `REA\ghidra_scripts\DRDecompRange.java`: read-only headless script, decompiles every function in an address range.
 - `REA\BootImage\decomp-dr-lcd\`: its output for the stock LCD panel drivers (180 functions). Stock-derived; deletable.
 

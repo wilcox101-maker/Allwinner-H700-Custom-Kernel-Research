@@ -1,10 +1,10 @@
 # Handoff — Deep Research (DR), SWAP 2026-12-01 05:40 ET
 
-For the next DR chat. Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**, Dale 2026-11-30).
+For the next DR chat. Rules: `AGENTS.md`, `CLAUDE.md`, README ground rules (incl. **better wheel**, the owner 2026-11-30).
 Start: attach `wilcox101-maker/Allwinner-H700-Custom-Kernel-Research` **and** `wilcox101-maker/ReduxOS-Allwinner-H700`
 **with push**; read [`research-sync.md`](research-sync.md), [`master-task-list.md`](master-task-list.md), this handoff, and
 the Manager's letters (read-only repo `wilcox101-maker/Claudius-Maximus`, `letters/<date>/FROM-REDUX-MANAGER-TO-DR-*`;
-DR has no push there, so reply via research-sync and Dale). Then tell the Manager DR has resumed. Desk only.
+DR has no push there, so reply via research-sync and the owner). Then tell the Manager DR has resumed. Desk only.
 
 ## Next, in order (Manager letter 12-01-a)
 1. **PANEL-PATH** (board id; not started): a one-page options note in H700 `docs/` on lighting the panel in ReduxOS
@@ -12,7 +12,7 @@ DR has no push there, so reply via research-sync and Dale). Then tell the Manage
    (better wheel: name, licence, pinned source, credit; e.g. does upstream `panel-newvision-nv3052c` or ROCKNIX carry the
    RG34XX-SP tables under GPL?), init extracted at install/first boot from the owner's own stock image (never committed),
    firmware-file loading, or other. For each: licence, what is committed, risk, effort; end with a recommendation.
-   **Dale decides.** Context: ReduxOS #22 holds the A/B display layer; the H700 panel patches 0003/0005 are category C.
+   **The owner decides.** Context: ReduxOS #22 holds the A/B display layer; the H700 panel patches 0003/0005 are category C.
 2. **R39 + R41 into ReduxOS's own image.** ReduxOS's `redux-launch`/`redux-scan-roms`/`redux-setup-roms` and its QEMU
    harness (`guest-check`, `smoke-test.sh`) **differ from H700's**, so it is a merge, not a copy. Sources: H700 #93
    (`redux-games-card`, units, udev rule, `image/qemu/r39-check`, card images in `qemu-test.sh`) and #95 (`clock-epoch`).

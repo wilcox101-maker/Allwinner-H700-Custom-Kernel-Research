@@ -72,7 +72,7 @@ ROCKNIX's H700 build today is Linux 7.2 with 32 patches covering the out-of-tree
 - **The floor for a working kernel is well past 6.10.** GPU support needs 6.16 or later, and the display needs out-of-tree patches on any version. Base the project on the ROCKNIX-proven 7.2 tree, not on 6.10.
 - **Ubuntu's own noble kernels don't help.** Their configs and DTBs don't cover the RG34XX-SP panel or the DE33 LCD path whatever the version, so we ship our own kernel package.
 - **Kernel config items traced to 6.10:** `CONFIG_MFD_AXP20X_I2C` + `CONFIG_REGULATOR_AXP20X` (AXP717), `CONFIG_ARM_ALLWINNER_SUN50I_CPUFREQ_NVMEM` (H616 DVFS), `CONFIG_ZRAM` (with the 6.10 recompression knob). `CONFIG_MEM_ALLOC_PROFILING` goes in debug builds only.
-- **Check before relying on it:** that the mainline H616 OPP table is safe on the H700 bins of Dale's unit (the H700 bins were dropped upstream as unstable), and how it compares with stock's OPP table. The Kernel Research draft uses a never-undervolt table until then.
+- **Check before relying on it:** that the mainline H616 OPP table is safe on the H700 bins of the owner's unit (the H700 bins were dropped upstream as unstable), and how it compares with stock's OPP table. The Kernel Research draft uses a never-undervolt table until then.
 
 ## Sources
 - Linux 6.10 changelog: https://kernelnewbies.org/Linux_6.10

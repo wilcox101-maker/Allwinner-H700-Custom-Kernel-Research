@@ -1,12 +1,12 @@
 # Device checklist: ROCKNIX 20261202 on a spare card (one session, K2)
 
-For Dale. **Spare card only. The stock card comes out and stays out.** Nothing is written to the stock
+For the owner. **Spare card only. The stock card comes out and stays out.** Nothing is written to the stock
 card or to the device's own storage. Purpose: learn what a mainline kernel already does on this exact
 unit before Phase 2. Background: [kernel-findings-2026-11-13.md](kernel-findings-2026-11-13.md). Prepared
 2026-11-13, refreshed 2026-12-10 for ROCKNIX release 20261202, the newest with H700 images (its kernel predates ROCKNIX's 7.3.5 move on 12-05; tag 20261208 has no images) and the questions ReduxOS benches 5-7
 left open (Bluetooth at boot, TF2 across suspend, power-key wake). Nothing below has been run yet.
 
-**Known already, so step 0 is optional:** Dale's unit is LPDDR4, 2 GiB (`[V]` bench 1 SPL `DRAM: 2 GiB`, LPDDR4
+**Known already, so step 0 is optional:** the owner's unit is LPDDR4, 2 GiB (`[V]` bench 1 SPL `DRAM: 2 GiB`, LPDDR4
 U-Boot boots it), and its PE6 panel strap reads low, so it has the **original** panel (`[V]` ReduxOS bench cards boot
 `-redux-panel.dtb`). Step 0 is still useful for the CPU speed fuse (K22).
 
@@ -32,10 +32,10 @@ If step 2 is unclear, stop and send the output first: the image choice depends o
 ## 1. Flash and set the device tree (PC side)
 1. Image: `ROCKNIX-H700.aarch64-20261201-DDR4.img.gz` (1.19 GB, SHA-256
    `c6b340df5ccfaf9ca3f9c822ed73c984a743d8f37b4266694ccebd43e8a89f91`) from
-   https://github.com/ROCKNIX/distribution/releases/tag/20261202 (Dale's unit is LPDDR4).
+   https://github.com/ROCKNIX/distribution/releases/tag/20261202 (the owner's unit is LPDDR4).
    Flash it to the **spare** card with balenaEtcher. Never the stock card or the ReduxOS bench card.
 2. On the card's ROCKNIX partition, copy `device_trees/sun50i-h700-anbernic-rg34xx-sp.dtb` to the
-   partition root and rename it `dtb.img`. This is the original-panel tree, which matches Dale's PE6 strap. Use the
+   partition root and rename it `dtb.img`. This is the original-panel tree, which matches the owner's PE6 strap. Use the
    `-v2-panel` tree only if the screen is wrong (step 4).
 3. Power off the device, swap in the spare card (TF1), power on.
 4. **Screen garbled or blank with sound:** hold power 10 s at once (keep a wrong panel driver's run
@@ -72,6 +72,6 @@ ls /sys/class/bluetooth; dmesg | grep -i -E 'hci|bluetooth|h5|rtl' > /storage/bt
 dmesg | grep -i -E 'mmc|4022000' > /storage/mmc-rocknix.txt
 dmesg > /storage/dmesg-rocknix.txt
 ```
-Copy the three `.txt` files and the outputs off the card. Claude can run this section over SSH itself (Dale's standing OK, with a live output window). Afterwards: power off, put the stock card back.
+Copy the three `.txt` files and the outputs off the card. Claude can run this section over SSH itself (the owner's standing OK, with a live output window). Afterwards: power off, put the stock card back.
 
-Results go to the owner chat as one hw-result note (Dale's words plus the logs).
+Results go to the owner chat as one hw-result note (the owner's words plus the logs).

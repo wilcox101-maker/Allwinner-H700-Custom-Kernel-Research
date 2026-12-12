@@ -1,9 +1,9 @@
 # Remaining firmware unknowns (Ghidra and desk) and a full rebuild from source
 
-Date: 2026-11-20. Deep Research, at Dale's request ("use Ghidra to solve all remaining unknowns; completely rebuild the
-firmware"), plus two repositories Dale pointed at during the work. **Desk only: nothing here ran on an RG34XX-SP.**
+Date: 2026-11-20. Deep Research, at the owner's request ("use Ghidra to solve all remaining unknowns; completely rebuild the
+firmware"), plus two repositories the owner pointed at during the work. **Desk only: nothing here ran on an RG34XX-SP.**
 Tags: [G] Ghidra/static on stock V1.0.6, [D] stock file or device tree, [S] public source, [N] no public source known.
-Ghidra 12.2 ran headless and read-only on Dale's project (`REA\BootImage\ghidra-project`). No stock data is committed.
+Ghidra 12.2 ran headless and read-only on the owner's project (`REA\BootImage\ghidra-project`). No stock data is committed.
 
 ## Result
 1. Five unknowns are settled on the desk and one earlier statement is confirmed for our pinned TF-A (§1). None needs a change to our trees.
@@ -28,7 +28,7 @@ Ghidra 12.2 ran headless and read-only on Dale's project (`REA\BootImage\ghidra-
 | HDMI | Stock: `hdmi@06000000` (`allwinner,sunxi-hdmi`), HDCP 1.4/2.2 and CEC on, supplies named `vcc-hdmi`/`vdd-hdmi` that **no regulator in the DT provides** (so the rails are always-on). Mainline `97d73c8` has H6 `dw-hdmi` and PHY drivers but no H616 HDMI nodes; series 1158750 (watched in R11) adds them | take the series when it settles; board nodes (connector, HPD, DDC); a device test |
 | Second card slot (TF2) | Stock wiring in full: `mmc2`, 4-bit, PC pins, card detect **PE22** polled (`broken-cd`), slot power **PE4**, `vqmmc` = ALDO1, 50 MHz, SD high-speed, no 1.8 V switching, no SDIO/eMMC | a DT node for our tree and a device test (W3.3 finding 1) |
 | Battery gauge registers | 0x0C = `CURVE_CHECK`, 0xA1 = `GAUGE_BROM`, 0xA2 = `GAUGE_CONFIG`, 0xB0/0xB2 = gauge FG address/data in the BSP header: the "not in the datasheet" registers of G4 have BSP names | whether mainline needs the 128-byte model (K-task on battery accuracy) |
-| Older third panel (2025 firmware, PE6 high) | not traced: no 2025 image is on Dale's PC | a 2025 image, then the same method as K9 |
+| Older third panel (2025 firmware, PE6 high) | not traced: no 2025 image is on the owner's PC | a 2025 image, then the same method as K9 |
 | Your unit's DRAM set, panel, CPU speed grade, chip revision | not answerable from an image | K1, K3, K4, K8 |
 | Bluetooth config's 4 extra entries | not traced (Realtek config offsets are undocumented) | K16 |
 
@@ -42,7 +42,7 @@ workspace and is reproducible with the commands below.
 | Boot chain | `scripts/build-uboot.sh --dram all` | u-boot v2026.10 + TF-A v2.14.0. SHA-256 lpddr4 `1d0381e1cb846ab2…`, lpddr3 `c0c3de979a2bc127…`: **identical to R1 and R24** (third machine). Fragment, DRAM-cap, SPL-checksum and PE6-code checks pass |
 | Kernel checks | `scripts/workbench.sh --display --bindings` | all pass (R29) |
 | Kernel packages | `scripts/build-kernel.sh --display --build` | `linux-image-7.4.0-rc2-rg34xxsp_7.4.0~rc2-1_arm64.deb`, 12.8 MB (27.2 MB installed), 167 modules, SHA-256 `64cd310a6220aadf…` |
-| Image | `image/build-image.sh` with that package and the **lpddr4** u-boot (Dale's unit, Q10) | `reduxos-rg34xxsp-noble-20261120-deb-uboot-lpddr4.img`, 867 MB, 192 packages, SHA-256 `53c6485e27eeb59e…`. Licence, display and boot-layout checks: PASS |
+| Image | `image/build-image.sh` with that package and the **lpddr4** u-boot (the owner's unit, Q10) | `reduxos-rg34xxsp-noble-20261120-deb-uboot-lpddr4.img`, 867 MB, 192 packages, SHA-256 `53c6485e27eeb59e…`. Licence, display and boot-layout checks: PASS |
 | QEMU smoke test | `image/qemu/smoke-test.sh <img> 512` | **12 passed, 0 failed** (virt + Cortex-A53, 512 MB): multi-user boot, root grown to 2.7 G, our kernel, networking, no panic |
 | CI | `image-smoke` on `74bed19` (the R29 merge) | success: the same kernel and image built and booted independently |
 
@@ -75,7 +75,7 @@ Use: a reference for a frontend on mainline, and BaseOS as a second mainline H70
 dependency; GPL-3.0 code can't be mixed into our GPL-2.0-only pieces.
 
 ## 5. Sources and tools
-- Stock (Dale's PC, read-only): `REA\BootImage\{Image,dtb.dts,kallsyms,modules-v106}`, the V1.0.6 rootfs/appfs images, `re-extracts`.
+- Stock (the owner's PC, read-only): `REA\BootImage\{Image,dtb.dts,kallsyms,modules-v106}`, the V1.0.6 rootfs/appfs images, `re-extracts`.
 - New local helper (not in git): `REA\ghidra_scripts\DRDecompRegex.java`; outputs in `REA\BootImage\decomp-dr-*` (deletable).
 - Public: [AXP717 datasheet V1.2](https://server7.whycan.com/files/members/3946/AXP717_Datasheet_V1.2_en.pdf);
   [BSP `axp2101.h`](https://github.com/sipeed/LonganPi-3H-SDK/blob/HEAD/bsp/include/power/axp2101.h) and
@@ -83,4 +83,4 @@ dependency; GPL-3.0 code can't be mixed into our GPL-2.0-only pieces.
   [TF-A v2.14.0](https://github.com/ARM-software/arm-trusted-firmware/tree/v2.14.0/plat/allwinner);
   [the Lineage device tree](https://github.com/fotlim/android_device_anbernic_rg34xxsp_h700_lineage);
   [omega-zero](https://github.com/oauramos/omega-zero).
-- Build tools were installed in the cloud workspace only; nothing was installed on Dale's PC or written to any card.
+- Build tools were installed in the cloud workspace only; nothing was installed on the owner's PC or written to any card.

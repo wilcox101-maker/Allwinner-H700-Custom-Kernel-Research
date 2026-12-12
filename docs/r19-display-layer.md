@@ -1,8 +1,8 @@
 # R19: display layer for the mainline kernel (desk only)
 
-Date: 2026-11-14. Task R19 (Kernel Research), following decision Q6 (Dale, 2026-11-14): the kernel
+Date: 2026-11-14. Task R19 (Kernel Research), following decision Q6 (the owner, 2026-11-14): the kernel
 base is mainline plus `patches/linux`, and display comes as a **separate, pinned layer**.
-Revised the same day for decision **Q8 (a)** (Dale): the panel runs on the upstream NV3052C panel
+Revised the same day for decision **Q8 (a)** (the owner): the panel runs on the upstream NV3052C panel
 driver with our entry, instead of an unmerged generic panel driver loading a firmware file (§4).
 
 **Nothing here has run on an RG34XX-SP.** Everything below is build, schema and file-format

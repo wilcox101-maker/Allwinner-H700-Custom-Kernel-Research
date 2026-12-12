@@ -4,7 +4,7 @@
 
 Stage 2 (research and compatibility assessment), 2026-11-13. Research only: nothing was built, flashed or tested on hardware.
 
-> **Update 2026-11-14 (Dale's decision Q6):** the kernel base is **mainline (torvalds/linux `97d73c8`, v7.4-rc2) + our own patches** (`patches/linux/`, built by `scripts/build-kernel.sh`), not ROCKNIX's 7.2 + its H700 set. ROCKNIX's patches are used only as references (names, commits), never copied. The display (DE33, LCD/TCON, panel, PWM backlight) comes as a **separate, pinned layer** of upstream series (task R19, Kernel Research). Sections 3–5 below are updated where they assumed ROCKNIX 7.2; the ROCKNIX survey in §2 stays as background.
+> **Update 2026-11-14 (the owner's decision Q6):** the kernel base is **mainline (torvalds/linux `97d73c8`, v7.4-rc2) + our own patches** (`patches/linux/`, built by `scripts/build-kernel.sh`), not ROCKNIX's 7.2 + its H700 set. ROCKNIX's patches are used only as references (names, commits), never copied. The display (DE33, LCD/TCON, panel, PWM backlight) comes as a **separate, pinned layer** of upstream series (task R19, Kernel Research). Sections 3–5 below are updated where they assumed ROCKNIX 7.2; the ROCKNIX survey in §2 stays as background.
 
 ## 1. Goal and current understanding
 
@@ -12,11 +12,11 @@ Stage 2 (research and compatibility assessment), 2026-11-13. Research only: noth
 
 **Why 24.04 and not 22.04:** 22.04 standard security support ends **May 2027** (about 6 months from now). 24.04 standard support runs to **May 2029**, and ESM runs to 2034 (ubuntu.com/about/release-cycle). 26.04 LTS exists (released 2026-04-23) and is the next step after this.
 
-**Reference material:** the `Anbernic_RG34XXSP_Redux` repo (Dale's) is read-only input. Its Phase 0 dissection of the stock firmware is reused here (`docs/stock-boot-chain.md`, `docs/hardware-map.md`, `docs/field-reports.md`, `reference/stock-202505/`).
+**Reference material:** the `Anbernic_RG34XXSP_Redux` repo (the owner's) is read-only input. Its Phase 0 dissection of the stock firmware is reused here (`docs/stock-boot-chain.md`, `docs/hardware-map.md`, `docs/field-reports.md`, `reference/stock-202505/`).
 
 ## 2. Verified facts, assumptions and open questions
 
-### Stock baseline (from the stock image and Dale's device, via the Redux repo)
+### Stock baseline (from the stock image and the owner's device, via the Redux repo)
 | Item | Value | Status |
 |---|---|---|
 | Boot chain | BROM → boot0 at 8 KiB (DRAM training) → Allwinner BSP u-boot → Android boot image v2 on p4 → BusyBox initramfs → `switch_root` to ext4 p5 | Confirmed |
@@ -47,8 +47,8 @@ Stage 2 (research and compatibility assessment), 2026-11-13. Research only: noth
 - A ROCKNIX fork commit says it was tested on an "Anbernic RG34XX-SP (LPDDR4)".
 
 ### Open questions (each blocks something)
-1. **DRAM type on Dale's unit.** Original 2 GB is probably LPDDR4 (ROCKNIX test note; 2025 boot0); revised boards are reported as LPDDR3. Blocks the u-boot build. *Verify:* boot ROCKNIX's DDR4 image on a **spare** card (K2) or FEL (K4).
-2. **Which panel blob matches Dale's panel** (`rg34xx-sp` vs `-v2`). Driving a panel with the wrong init sequence is a reported screen-damage risk. *Answered at the desk:* PE6 strap (`docs/rg34xxsp-panel-detect-and-uboot-patch.md`); confirm on hardware (K4).
+1. **DRAM type on the owner's unit.** Original 2 GB is probably LPDDR4 (ROCKNIX test note; 2025 boot0); revised boards are reported as LPDDR3. Blocks the u-boot build. *Verify:* boot ROCKNIX's DDR4 image on a **spare** card (K2) or FEL (K4).
+2. **Which panel blob matches the owner's panel** (`rg34xx-sp` vs `-v2`). Driving a panel with the wrong init sequence is a reported screen-damage risk. *Answered at the desk:* PE6 strap (`docs/rg34xxsp-panel-detect-and-uboot-patch.md`); confirm on hardware (K4).
 3. **UART pads** are not found. Needed for any bring-up that fails before display. Blocks safe M2 (K3).
 4. **Revised-board handling:** stock V1.0.6 notes a non-removable TF1 on revised units. How those units boot from a card has to be confirmed before supporting them.
 5. **Licensing of the panel init blobs** in ROCKNIX `kernel-firmware`. Needed before we redistribute them (R9).
@@ -97,7 +97,7 @@ device config      board package (udev, ALSA UCM,      yes
 | # | Milestone | Done when | Risk |
 |---|---|---|---|
 | M0 | Build host + serial console | Cross toolchain on WSL2/Linux; UART pads found and a 115200 console captured from stock | Low |
-| M1 | **Hardware baseline (no building)** | ROCKNIX DDR4 image on a **spare card** boots Dale's unit: record DRAM type, panel variant, dmesg | Low: separate card, stock card untouched |
+| M1 | **Hardware baseline (no building)** | ROCKNIX DDR4 image on a **spare card** boots the owner's unit: record DRAM type, panel variant, dmesg | Low: separate card, stock card untouched |
 | M2 | Our boot chain | Our u-boot + our mainline kernel package + RG34XX-SP DTB boot to a shell on serial (no display needed: K3/K4). Image built by `image/build-image.sh` (R7) | Medium |
 | M3 | Ubuntu 24.04 rootfs | mmdebstrap noble arm64 boots to a login on the panel; apt works | Medium |
 | M4 | Hardware enablement | Display, input, audio (speaker + jack), Wi-Fi, BT, battery, lid suspend/resume, HDMI | High (suspend, panel) |
@@ -118,7 +118,7 @@ Revised (512 MB / 1 GB, LPDDR3, new panel) boards come after M6 and need their o
 - **Patch debt:** about 32 out-of-tree kernel patches. Track ROCKNIX and upstream DE33; drop patches as they land.
 - **Suspend/lid:** the most-reported problem area on every H700 firmware. ROCKNIX carries 5+ suspend patches.
 - **Panfrost on G31:** GLES 3.1 is fine for emulators; performance versus the closed Mali driver has to be measured (K11).
-- **Next step:** M1 on a spare card (needs Dale), and M0 in parallel. Both wait for the device (v0.5).
+- **Next step:** M1 on a spare card (needs the owner), and M0 in parallel. Both wait for the device (v0.5).
 
 ## Sources
 - Ubuntu release cycle: https://ubuntu.com/about/release-cycle

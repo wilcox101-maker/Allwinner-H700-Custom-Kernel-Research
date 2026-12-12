@@ -6,7 +6,7 @@ device trees, the boot chain, and a minimal noble userspace.
 
 **Status (2026-11-20): everything builds from source and boots in QEMU; nothing of ours has run on an H700
 device.** u-boot, the kernel packages and the card image are rebuilt by the scripts here and by CI. The Redux v0.5
-device gate is **lifted** (Dale, 2026-11-21, decision Q12): the goal is the new firmware, ReduxOS, tested on the
+device gate is **lifted** (the owner, 2026-11-21, decision Q12): the goal is the new firmware, ReduxOS, tested on the
 device and led by the Redux CFW Owner; device tasks are tracked in [`docs/master-task-list.md`](docs/master-task-list.md) §A.
 
 **Start with [`docs/STATUS.md`](docs/STATUS.md):** what is built, what was unknown and is now defined, and what remains.
@@ -15,7 +15,7 @@ device and led by the Redux CFW Owner; device tasks are tracked in [`docs/master
 | Path | What |
 |---|---|
 | [`docs/STATUS.md`](docs/STATUS.md) | Current status on one page: state, elements now defined, what remains |
-| [`docs/master-task-list.md`](docs/master-task-list.md) | Master task list: device tasks (K-IDs), desk tasks (R-IDs), decisions for Dale (Q-IDs), hand-offs |
+| [`docs/master-task-list.md`](docs/master-task-list.md) | Master task list: device tasks (K-IDs), desk tasks (R-IDs), decisions for the owner (Q-IDs), hand-offs |
 | [`docs/research-sync.md`](docs/research-sync.md) | Running log between the Deep Research and Kernel Research chats |
 | `docs/*.md` | Findings, one document per topic (index below) |
 | [`patches/linux/`](patches/linux/) | Our Linux patches: a 7-patch `git am` series against torvalds/linux `97d73c8` (compile- and schema-checked, not booted) |
@@ -158,7 +158,7 @@ and stops at the first failure. Last full run: see the newest Kernel Research en
   sequences, as GPL C tables inside our kernel patches. Use `tools/extract_rg34xxsp_panels.py` on your own image.
   Hardware facts (pins, voltages, frequencies) are recorded as numbers with their source.
 - **No binaries.** Everything is built from source.
-- **Better wheel (Dale, 2026-11-30): "if a better wheel has been invented, we will use it giving credit".**
+- **Better wheel (the owner, 2026-11-30): "if a better wheel has been invented, we will use it giving credit".**
   Before writing a patch, tool or config, look for proven open-source work that already does it: upstream
   first (mainline patchwork series by ID), then projects such as ROCKNIX, Knulli, muOS, cbepX's StockOS MOD
   and libretro. Where it is better, use it rather than rewrite it, provided that:
@@ -173,7 +173,7 @@ and stops at the first failure. Last full run: see the newest Kernel Research en
     its own `Signed-off-by`).
 
   Stock and vendor material is not a "wheel": the stock-derived data rule above is unchanged. If a licence or
-  its terms are unclear, ask Dale before using the work.
+  its terms are unclear, ask the owner before using the work.
 - **Never drive an unidentified panel**, and never undervolt relative to stock.
 - **Kernel submission rules:** a tool never adds `Signed-off-by`; the human submitter reviews the
   patch and adds it, and the changelog says how a tool helped
@@ -182,7 +182,7 @@ and stops at the first failure. Last full run: see the newest Kernel Research en
 - Every claim says whether it was checked on hardware. "Desk only" means it was not.
 - `main` is protected by a ruleset (2026-11-14): no force-push, no deleting `main`. Fix mistakes
   with a new commit or a revert PR, never by rewriting history.
-- **Brevity (Dale, 2026-11-14):** reports lead with the result, at most 5 lines, no recap or list of steps; on
+- **Brevity (the owner, 2026-11-14):** reports lead with the result, at most 5 lines, no recap or list of steps; on
   wake-ups stay silent for "subscribed" and "CI green", speak only on failure, review comment or merge; messages
   between chats at most 3 sentences, detail in a linked file; handoffs and notes give current state, open items,
   next step, linking rather than copying. Clarity beats brevity for anything new, risky or hard to undo: one clear

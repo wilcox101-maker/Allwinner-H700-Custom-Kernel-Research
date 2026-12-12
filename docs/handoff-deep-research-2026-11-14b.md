@@ -6,11 +6,11 @@ list and local-environment notes **still hold** — read it first, then this fil
 
 ## Changes to the ground rules
 - **Merging:** this chat's own `gh api -X PUT …/pulls/N/merge` was refused by the session's permission check
-  (not by Dale). The next chat may try once; if refused, leave the PR open and ask Dale to merge.
+  (not by the owner). The next chat may try once; if refused, leave the PR open and ask the owner to merge.
 - **Branches:** one PR per task. While a PR from `deep-research` is unmerged, put the next task on a stacked
   branch (`deep-research-<task>`) and say "merge #N first" in its PR. Don't force-push `deep-research`
   (refused); bring `main` in with a merge commit instead.
-- Ask Dale **"Swap now?"** at about 100 messages.
+- Ask the owner **"Swap now?"** at about 100 messages.
 
 ## Open PRs (both green, mergeable, not merged; merge #32 first)
 | PR | Branch | Task | Contents |
@@ -18,11 +18,11 @@ list and local-environment notes **still hold** — read it first, then this fil
 | #32 | `deep-research` | R22 | `patches/outgoing/` (RG34XX SP binding + DTS with cover letter on sunxi `dt-for-7.5`; OPP schema patch on `next-20261113`), `scripts/upstream-check.sh`, `docs/r22-upstream-prep.md`; R22/R23 rows in the master list |
 | #33 | `deep-research-r23` (stacked on #32) | R23 | `.github/workflows/image-smoke.yml`, `image/qemu/smoke-test.sh`, `docs/r23-ci-qemu-smoke.md` |
 
-## R22 status (nothing sent; sending is Dale's decision)
+## R22 status (nothing sent; sending is the owner's decision)
 - All checks pass (checkpatch --strict, dtbs_check W=1, dt_binding_check, OPP before/after control, drift check
   against `patches/linux/0006`). Recipients in `docs/r22-upstream-prep.md` §4.
 - Outgoing DTS drops `allwinner,pa-delay-ms` (only our 0002/0003 define it).
-- Before sending: K2 + K5 results into the cover letter's testing `[TODO]`; Dale's name + his own Signed-off-by;
+- Before sending: K2 + K5 results into the cover letter's testing `[TODO]`; the owner's name + his own Signed-off-by;
   lore duplicate check (<https://lore.kernel.org/all/?q=rg34xx> — needs approval from this environment); re-run
   `scripts/upstream-check.sh` against the then-current `sunxi/dt-for-*` branch. Hold 0007 until a board uses
   `turbo-mode`/`opp-suspend` (after K22).

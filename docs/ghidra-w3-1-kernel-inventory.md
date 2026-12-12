@@ -2,9 +2,9 @@
 
 Kernel Research chat, desk only. Stock V1.0.6 kernel `4.9.170 #9`: names from kallsyms (G0.2), struct
 contents from the kernel's relocation table (`R_AARCH64_RELATIVE`, 84,896 pointers) and Ghidra 12.2 on a copy of
-Dale's project; stock DT `dtb.dts` from the same `boot.img`. Tags: **[G]** static analysis of the stock kernel,
+The owner's project; stock DT `dtb.dts` from the same `boot.img`. Tags: **[G]** static analysis of the stock kernel,
 **[D]** device tree / strings / config, **[V]** none yet. Names, addresses, constants and behaviour only.
-Full machine-readable lists (all 1,135 attributes, 286 module parameters) are in Dale's
+Full machine-readable lists (all 1,135 attributes, 286 module parameters) are in the owner's
 `REA\BootImage\kallsyms\` (`sysfs-attributes-v106.tsv`, `module-params-v106.tsv`), not in this repo.
 
 ## Answer
@@ -404,7 +404,7 @@ Static analysis with kallsyms names plus a capstone scan for ADRP-based referenc
   | `spk_state` | Several emulators, `muos1.bin`, video player |
   | `boot_mode` | `/ctrl/loadapp.sh`, a RetroArch core |
 
-## Device-verified (Redux 2026-11-16/17, stock, Dale's v1.0 2 GB unit) [V]
+## Device-verified (Redux 2026-11-16/17, stock, the owner's v1.0 2 GB unit) [V]
 - The full `axp2202-battery` attribute list on the device matches table 1's vendor files plus the standard
   power-supply ones (list in `r21-redux-on-mainline-map.md` §4a).
 - `work_led`, `lowpwr_led`, `led_test`, `moto`, `workled_sleep` are **write-only** (read back empty).
