@@ -5,7 +5,7 @@ Landed by the Kernel Research chat from the Redux Manager's `FROM-REDUX-MANAGER-
 Status: **Wave 0 and Wave 1 done 2026-11-15** (desk; results sent to Redux as KR package m, see "Results" at the end).
 **Amended 02:31** (below): Wave 2 no longer waits for Beta, new Wave 3, items split between KR and DR.
 **KR items all done 2026-11-15 03:55** (G0–G2, G4–G6, W3.1–W3.3; KR packages m and n); DR has G3, W3.4–W3.6.
-Stock binaries and the Ghidra project stay on DLN-DALEW2 (`REA\BootImage`); never in this repo.
+Stock binaries and the Ghidra project stay on the home PC (`REA\BootImage`); never in this repo.
 
 ## New findings
 Findings with no public source we know of, tagged **[N]** in the result docs (the owner, 2026-11-15 02:46). Repo only;
@@ -42,13 +42,13 @@ Owner: Redux Manager (plan) · Executor: Kernel Research chat · Results: Redux
 - Desk only. Stock images and binaries are read, never written. No device work by agents.
 - Record names, addresses, constants and behaviour only. **Never reproduce decompiled Anbernic/Allwinner code.**
 - Addresses are for the V1.0.6 build (`4.9.170 #9 … May 26 2026`) unless stated.
-- Tag every claim: **[G]** Ghidra, **[D]** DT/strings/config, **[V]** device-verified (only from a the owner
+- Tag every claim: **[G]** Ghidra, **[D]** DT/strings/config, **[V]** device-verified (only from an owner
   hw-result note). Nothing is called "verified" without [V].
 - Each item ends with its device checks, written as *optional* lines for the Redux Device test queue.
 - Reports: result first, at most 5 lines; detail goes in the doc.
 
 ## Inputs
-- Ghidra 12.2 project on DLN-DALEW2: `REA\BootImage\ghidra-project\RG34XXSP-V106-kernel` (kernel `Image`,
+- Ghidra 12.2 project on the home PC: `REA\BootImage\ghidra-project\RG34XXSP-V106-kernel` (kernel `Image`,
   raw AArch64 at `0xffffff8008080000`).
 - For G3: the u-boot boot package from the V1.0.6 image (TOC at 16,400 KiB), imported as a new program.
 - Stock DTB from the same `boot.img` (`dtb.dts`).

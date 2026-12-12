@@ -24,7 +24,7 @@ For the next Deep Research chat in the "H700 Allwinner Custom Kernel Research" P
   - Stock's BT config has 4 extra entries (`0xd9=0f, 0xe4=08, 0x8d=fa, 0x8f=bf`) → K16 (renumbered: KR took K13–K15).
 
 ## R5 in progress (noble userspace prototype)
-- `build.sh` (mmdebstrap minbase + NM, wpasupplicant, openssh, zram-generator, `linux-firmware-realtek`, docs/man/locales excluded, user `dale`) + `r5-measure`/`measure.service` (prints mem/services/RSS to the console after 60 s, then powers off) + `boot.sh <MB>`.
+- `build.sh` (mmdebstrap minbase + NM, wpasupplicant, openssh, zram-generator, `linux-firmware-realtek`, docs/man/locales excluded, user `admin`) + `r5-measure`/`measure.service` (prints mem/services/RSS to the console after 60 s, then powers off) + `boot.sh <MB>`.
 - **amd64 proxy, 512 MB, TCG (no KVM), `linux-image-virtual`:**
   - rootfs without kernel: 211 MB, 186 packages; ~45 MB of that is Python, pulled in by NetworkManager → netplan.
   - Idle: **63 MB used, 393 MB available** of 456 MB.

@@ -29,5 +29,5 @@ if [ "$(tty)" = "/dev/tty1" ] && [ -z "$RETROARCH_RUNNING" ]; then
     type redux-help >/dev/null 2>&1 && redux-help
     echo
     echo "Commands: 'retroarch' (game UI) · 'redux-shell' (OSK terminal) · 'redux-files' (OSK file mgr)"
-    echo "(No keyboard? the OSK is gamepad-driven; or pair Bluetooth/USB, or SSH in as dale.)"
+    echo "(No keyboard? the OSK is gamepad-driven; or pair Bluetooth/USB, or SSH in as admin.)"
 fi

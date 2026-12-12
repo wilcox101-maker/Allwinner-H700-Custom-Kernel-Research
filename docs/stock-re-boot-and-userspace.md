@@ -7,7 +7,7 @@ Items **G3, W3.4, W3.5, W3.6** of the Ghidra plan (Manager files 2026-11-15-e/-f
 
 **Rules:** desk only; **[N]** marks a finding with no public source we know of (the owner, 2026-11-15 02:46); stock files read, never written, never committed; names, addresses, constants, tables and
 behaviour only, **no decompiled code**. Tags: **[G]** disassembly, **[D]** DT/strings/config, **[V]** device-verified
-(only from a the owner hw-result note). Nothing here is [V].
+(only from an owner hw-result note). Nothing here is [V].
 
 **Input:** `RG34XXSP-V1.0.6-EN16GB-260526.IMG` (read-only, the owner's PC). Extracts (not committed) in
 `Downloads\Anbernic RG34xxSP\.FW\re-extracts\`: `boot0.bin` (image 8–128 KiB, SHA-256 `84900f28…`),
@@ -1197,7 +1197,7 @@ None. Only the preinstalled python3, strings, file, readelf, arm-linux-gnueabi-o
 
 ## Device-verified (Redux 2026-11-17, stock, the owner's v1.0 2 GB unit) [V]
 - `/mnt/mod/ctrl/configs/led_exit.cfg` and `led_launch.cfg`, from which stock `dmenu_ln` writes `work_led`, **don't
-  exist** on the owner's unit; `moto` appears only inside emulator binaries (Redux note `2026-11-17-dale-hw-result-7ee31d1.md` #11).
+  exist** on the owner's unit; `moto` appears only inside emulator binaries (Redux note `2026-11-17-owner-hw-result-7ee31d1.md` #11).
 - Filesystem state on the stock card (`fsck -n`, mounted, read-only; `…-2917a5c.md` #2, `…-070427e.md` #4): p5
   `linuxrootfs`, p6 `appfs`, p7 clean. p1 (FAT32) exits 1 only for the dirty/in-use flag (boot-sector offset 65,
   byte 0x41: 01 vs backup 00) while mounted, 29,670 files. TF2's p1 reports "Weird DATE" (rest of the output cut).

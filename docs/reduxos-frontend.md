@@ -10,7 +10,7 @@ X, no Wayland — RetroArch drives KMS/GBM directly on the Mali-G31 (Panfrost, G
 
 | Concern | Where | Notes |
 |---|---|---|
-| Autologin | `getty@tty1.service.d/60-reduxos-autologin.conf` | `agetty --autologin player` on tty1 only; tty2–6 keep the normal `dale` login |
+| Autologin | `getty@tty1.service.d/60-reduxos-autologin.conf` | `agetty --autologin player` on tty1 only; tty2–6 keep the normal `admin` login |
 | Session launch | `/etc/skel-player/.bash_profile` → `/home/player/.bash_profile` | Runs RetroArch only on `/dev/tty1`; drops to a shell on exit (recoverable, no loop) |
 | Frontend config | `/etc/retroarch.cfg` | `gl` + `kms`, `udev` input, `alsa` audio, `rgui` menu, Debian core/info/asset paths |
 | Pad mapping | `/etc/retroarch/autoconfig/ReduxOS_RG34XXSP.cfg` | Matches input name `gpio-keys-gamepad` (no VID/PID) |
@@ -18,8 +18,8 @@ X, no Wayland — RetroArch drives KMS/GBM directly on the Mali-G31 (Panfrost, G
 | Mixer baseline | `reduxos-audio-init.service` → `/usr/local/sbin/reduxos-audio-init.sh` | Sets hardware routing/levels once at boot (desk-only values) |
 | Volume keys | triggerhappy `triggers.d/reduxos-volume.conf` → `reduxos-vol.sh` | Nudges the `PCM` softvol at the OS level |
 
-### Why `player` and not `dale`
-`dale` is the admin account (sudo group, password `redux` **expired** → must be changed at first
+### Why `player` and not `admin`
+`admin` is the admin account (sudo group, password `redux` **expired** → must be changed at first
 login). An expired password blocks autologin. `player` is a separate account with a **locked**
 password (cannot log in over SSH or other VTs) and **no sudo**, in `video render input audio` only —
 least privilege for the thing that faces the player. `check-hardening.sh` enforces all three
