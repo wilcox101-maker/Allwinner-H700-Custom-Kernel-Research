@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
  * CPU OPP table for the Redux mainline trees: decision Q2 (the owner, 2026-11-14; Redux note
- * notes/2026-11-14-dale-decision-mainline-cpu-table.md). DRAFT, NOT BOOTED.
+ * notes/2026-11-14-owner-decision-mainline-cpu-table.md). DRAFT, NOT BOOTED.
  *
  * The reference table is ROCKNIX's H700 table: upstream sun50i-h616-cpu-opp.dtsi (included by the
  * upstream RG35XX trees this board tree builds on) with the changes of two ROCKNIX patches, tag

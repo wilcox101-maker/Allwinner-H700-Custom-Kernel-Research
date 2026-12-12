@@ -51,7 +51,7 @@ symlink, config file); **code** = the frontend has to change.
 - **K23** *(proposed)*: on our kernel (spare card), list `cat /proc/bus/input/devices`, `/sys/class/thermal/thermal_zone*/type`, `aplay -l`, `amixer -c Codec scontrols`; read `axp20x-battery/current_now` while charging and while discharging and compare with a USB meter (is the ~450 mA offset real?); press the power key and close the lid under `evtest`.
 - Existing: K5 (stick order/sign, I4), K18 (fb0/KMS, D1/D2), K19 (backlight levels, D3), K15 (speaker start-up, A2).
 
-## 4a. Device-verified on stock (Redux #185, 2026-11-16; Redux main `50e843c` notes `2026-11-16-dale-hw-result-185.md` (rows 23, 27, 28), `…-reads-f4.md`, `…-reads-f4-2.md`; stock kernel 4.9.170, the owner's 2 GB unit)
+## 4a. Device-verified on stock (Redux #185, 2026-11-16; Redux main `50e843c` notes `2026-11-16-owner-hw-result-185.md` (rows 23, 27, 28), `…-reads-f4.md`, `…-reads-f4-2.md`; stock kernel 4.9.170, the owner's 2 GB unit)
 Read on the stock system, not on our kernel; they fix what the mainline side must replace.
 | Fact [V] | Affects | Mainline consequence |
 |---|---|---|
@@ -62,7 +62,7 @@ Read on the stock system, not on our kernel; they fix what the mainline side mus
 | RetroArch **1.20.0**; network commands on UDP **55355** (`GET_STATUS`, `SAVE_FILES` works); saves on the cards (`/mnt/mmc/saves_RA`, `/mnt/sdcard/saves_RA`) | §3 | Any mainline image that keeps stock RetroArch keeps the same command port and card save paths |
 | After a stock-menu boot, **EGL is ready only after about 3.5 s of retries** | D1, D2 | Start order on mainline: the frontend must wait for or retry DRM/EGL, not fail on the first try |
 
-**More device reads (Redux 11-16/11-17, Redux main `484d12d` notes `2026-11-16-dale-hw-result-f5-steps-1-2.md`, `2026-11-17-dale-hw-result-7ee31d1.md`, `…-2917a5c.md`, `…-070427e.md`) [V]:**
+**More device reads (Redux 11-16/11-17, Redux main `484d12d` notes `2026-11-16-owner-hw-result-f5-steps-1-2.md`, `2026-11-17-owner-hw-result-7ee31d1.md`, `…-2917a5c.md`, `…-070427e.md`) [V]:**
 | Fact [V] | Affects | Mainline consequence |
 |---|---|---|
 | CPU list is **9 steps** `480000 720000 936000 1008000 1104000 1200000 1320000 1416000 1512000`; governor read `schedutil` during the Redux session; max 1512 → 1416 → 1512 MHz works | C1, C2 | Same sysfs paths on mainline; the frontend reads the chip's own list |

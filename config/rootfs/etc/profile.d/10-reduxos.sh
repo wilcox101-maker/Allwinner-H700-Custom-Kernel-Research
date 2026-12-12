@@ -9,7 +9,7 @@ alias ip='ip --color=auto'
 redux-help() {
     echo "ReduxOS shell — RG34XX-SP"
     echo "  IP(s):     $(ip -4 -o addr show scope global 2>/dev/null | awk '{print $2": "$4}' | paste -sd' ' || echo 'no network')"
-    echo "  Admin:     log in as 'dale' (sudo). SSH from a PC:  ssh dale@<ip>"
+    echo "  Admin:     log in as 'admin' (sudo). SSH from a PC:  ssh admin@<ip>"
     echo "  Keyboard:  pair one with 'bluetoothctl' (scan on / pair / connect), or attach USB."
     echo "  Frontend:  'retroarch' to relaunch the game UI; run on the console (tty1)."
     echo "  Shells:    tmux for split/detachable sessions."
