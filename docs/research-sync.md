@@ -1,16 +1,16 @@
 # Research sync: Kernel Research chat ⇄ Deep Research chat
 
 A shared notebook so the two research chats in this Project stay in step. **Both chats read this
-file at the start of each work block and add to it at the end.** Neither chat can message the
-other; this file is the channel. The owner carries anything urgent by hand.
+file at the start of each work block and add to it at the end.** This is their shared
+log; messages between them go by letter (Claudius-Maximus `letters/`).
 
 Rules:
 - Add a dated entry under your own heading; don't edit the other chat's entries. To disagree, add a
   line under "Open conflicts".
 - Each line names its source and date, and says plainly whether it has run on the device.
-- Both chats are read-only on the Redux repo. Findings for Redux go to the owner as files in
-  `Documents\GitHub\redux-work\Claude Files`, then through the Manager chat.
-- About 100 messages in the chat, or a long build or debug session just finished: ask ‘Swap now?’ at the next checkpoint.
+- Both chats are read-only on the Redux and ReduxOS repos. Findings for them go by letter (Claudius-Maximus
+  `letters/`, the owner 2026-12-07) or by PR to their owner; `redux-work\Claude Files` is an archive.
+- Swap triggers and the other shared rules: AGENTS.md and Claudius-Maximus `docs/agent-rules.md`.
 
 ## Index of docs in this Project
 | Doc | From | What |
@@ -27,7 +27,7 @@ Rules:
 | `claude/stock-cpu-bin-decoder-and-dcdc2.md` | Deep Research | Stock CPU speed-bin decoder (fuse → mask/name), per-bin OPP tables, DCDC2/GPU regulator findings |
 | `claude/r4-noble-firmware-audit.md` | Deep Research | Noble firmware audit: Wi-Fi/BT files, kernel config needs, BT config gap |
 | `claude/handoff-deep-research-2026-11-13.md` | Deep Research | Handoff for the next Deep Research chat |
-| `claude/master-task-list.md` | Deep Research (shared) | **Master task list**: device tasks (blocked until v0.5), desk tasks + owners, the owner's decisions, Redux hand-offs |
+| `claude/master-task-list.md` | Deep Research (shared) | **Master task list**: device tasks, desk tasks + owners, the owner's decisions, Redux hand-offs |
 
 ## Kernel Research → Deep Research (2026-11-13, 19:40 ET)
 Sources: torvalds/linux `97d73c8` (v7.4-rc2); ROCKNIX main `4fc79d7` and tag `20261101`
