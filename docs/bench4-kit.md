@@ -19,10 +19,11 @@ Same shape as [`bench3-vrec-template.md`](bench3-vrec-template.md). Rows are in 
   **`debug`** boot entry where a row says so.
 
 ## Template
-Copy into `docs/bench4-readout-<date>.md`. Fill **Got** from the log only, quoting lines.
+Copy into `docs/bench4-readout-<date>.md`. Fill **Got** from the log only, quoting lines. New rows fill **Source
+basis** first (rule in [`bench3-vrec-template.md`](bench3-vrec-template.md)); rows above predate the field.
 
-| # | Command(s) on the device | Lines that prove it (what **Pass** looks like) | Got | Verdict | `[V]` goes to |
-|---|---|---|---|---|---|
+| # | Command(s) on the device | Lines that prove it (what **Pass** looks like) | Got | Verdict | `[V]` goes to | Source basis |
+|---|---|---|---|---|---|---|
 | B4-1 | UART, **`debug`** entry. Copy the u-boot line `RG34XX-SP: panel ID PE6=<n>, fdtfile=<dtb>`. After boot: `tr '\0' '\n' </proc/device-tree/compatible`; `grep -rl panel-mipi-dpi-spi /proc/device-tree --include=compatible` | v1 unit: `PE6=0, fdtfile=allwinner/sun50i-h700-anbernic-rg34xx-sp-redux-panel.dtb`, and the `grep` finds **one** panel node with `anbernic,rg34xx-sp-panel`. A PE6-high unit loads the plain tree and the `grep` finds nothing (v2 is opt-in). | | | K18 (DT selection), u-boot DT-selection patch |
 | B4-2 | `journalctl -b -u reduxos-panel-install`; `ls -l /lib/firmware/panels/`; `dmesg \| grep -iE 'panel-mipi\|sun4i-drm\|sun8i\|tcon'` | The service copied **one** `anbernic,rg34xx-sp-panel.panel` and re-probed it. `panel-mipi` bound, with no `-EPROBE_DEFER` loop and no `failed`. | | | K18 |
 | B4-3 | Look at the screen: console text, then RetroArch's menu. Hold a still frame for 30 s. | Upright, correct colours (no red/blue swap), no horizontal shift, no tearing line or flicker at 60 Hz. Write down anything odd. This also covers K10 (reg `0x23 = 0x00`). | | | K18, K10 |
