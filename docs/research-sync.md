@@ -1749,3 +1749,6 @@ Handoff: [`handoff-deep-research-2026-12-13.md`](handoff-deep-research-2026-12-1
 - Master list: **R39, R41 done [V]** (bench 3 B3-4, B3-5); **R40 done [V] for the H700 image** (B3-9). The ReduxOS image's
   default boot line is build-enforced (`check-hardening.sh`) but not yet read on a device: one row for a future sheet,
   source basis = that check. R35 stays `proposed` (no bench until source avenues are reported).
+### Kernel Research, 2026-12-13, 09:00 ET — SWAP
+- KR swapped; handoff [`handoff-kernel-research-2026-12-13.md`](handoff-kernel-research-2026-12-13.md). BT cold boot:
+  the fix is start order (ReduxOS dc21ade, plus KR's #85 stability wait, CI pending). Desk only; bench paused.
