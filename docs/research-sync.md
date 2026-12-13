@@ -1742,3 +1742,7 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
 ### Deep Research, 2026-12-13, 09:00 ET — SWAP
 Handoff: [`handoff-deep-research-2026-12-13.md`](handoff-deep-research-2026-12-13.md). No DR work open; this chat was idle
 12-02 → 12-13. Next DR: HELLO, read agent-rules and the DR inbox, then bench 5–9 results for anything left for DR.
+
+### Kernel Research, 2026-12-13, 09:00 ET — SWAP
+- KR swapped; handoff [`handoff-kernel-research-2026-12-13.md`](handoff-kernel-research-2026-12-13.md). BT cold boot:
+  the fix is start order (ReduxOS dc21ade, plus KR's #85 stability wait, CI pending). Desk only; bench paused.
