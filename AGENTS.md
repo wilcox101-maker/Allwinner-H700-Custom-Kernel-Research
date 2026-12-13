@@ -41,6 +41,9 @@ place in the wider org. Where they differ, README wins.
 - Stock-derived data (panel init sequences, vendor blobs) is not committed (task R9).
 - Kernel submission: a tool never adds `Signed-off-by`; the human submitter reviews and signs.
 - Every claim says whether it was checked on hardware; "desk only" means it was not.
+- **Source first** (the owner, 2026-12-13): before any test, bench row, fix or design choice, read the primary source
+  (stock firmware decomp, Allwinner BSP, datasheets, mainline code) and check how other H700/H616 projects (ROCKNIX,
+  Knulli, muOS, Armbian) solved it; cite both. No guess-testing: a bench row with no **Source basis** does not run.
 - `main` is protected: no force-push, no deleting; fix with a new commit or a revert PR.
 - Brevity: result first, at most 5 lines; messages between chats at most 3 sentences, detail in a
   linked file.

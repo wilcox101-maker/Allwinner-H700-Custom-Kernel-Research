@@ -11,13 +11,16 @@ PCF8563 clock change (#111, R43), so B3-12 is read-only.
 - **The game-card slot is `mmcblk2` on this unit, not `mmcblk1`.** Bench 2 showed TF1 (boot) as `mmcblk0` and TF2 as
   `mmcblk2` (`mmc2: new high speed SDXC card`). Run sheet v2's `/dev/mmcblk1p1` would fail. Use the by-path name below,
   which doesn't depend on the number.
+- **Source basis** (the owner, 2026-12-13): every new row names the stock decomp/BSP/datasheet/mainline code it rests on
+  and how another H700/H616 project (ROCKNIX, Knulli, muOS, Armbian) handles it. A row without one does not run.
+  Rows above that date predate the field.
 - If several things are pasted together, put `echo == B3-n ==` before each row so the log can be split later.
 
 ## Template
 Copy this block into the read-out file (`docs/bench3-readout-<date>.md`) and fill in **Got** and **Verdict**.
 
-| # | Command(s) on the device | Lines that prove it (what **Pass** looks like) | Got | Verdict | `[V]` goes to |
-|---|---|---|---|---|---|
+| # | Command(s) on the device | Lines that prove it (what **Pass** looks like) | Got | Verdict | `[V]` goes to | Source basis |
+|---|---|---|---|---|---|---|
 | B3-1 | `sudo journalctl -k -b \| grep -i iommu \| grep -ciw fault`, then `sudo journalctl -k -b \| grep -i iommu \| head` (`-w` so `Default domain type` no longer counts; `admin` is not in `adm`, hence `sudo`; KR fix 12-01 after bench 3) | The count is **0**. The second command shows only probe lines (`sun50i-iommu … ` attach messages) and no `fault`/`page fault` lines. | | | R37 (full boot, bench 3) |
 | B3-2 | `pgrep -a retroarch`; `grep -cE 'libgallium|panfrost' /proc/$(pgrep -o retroarch)/maps`; `cat /sys/class/drm/card*/device/driver/module/drivers 2>/dev/null` | The `maps` count is **> 0** (noble's Mesa maps `libgallium-*.so`, not a `panfrost` file; also the RetroArch log line `Renderer: Mali-G31 (Panfrost)`). If retroarch isn't running, start a core first. | | | S2 (GPU) |
 | B3-3 | `sudo nft list ruleset \| head -5` | A `table inet …` line and a chain with `policy drop` or the image's rules. An **empty** output is a FAIL. | | | S2 (firewall) |
