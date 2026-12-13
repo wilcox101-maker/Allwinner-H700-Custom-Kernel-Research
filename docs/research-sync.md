@@ -1738,3 +1738,7 @@ Handoff: [`handoff-deep-research-2026-12-01c.md`](handoff-deep-research-2026-12-
 - Root fs read from the image: `adm:x:4:redux`, `audio:x:29:player,redux`, `asound.conf` dmix `ipc_perm 0660` + `ipc_gid audio`.
   **Owner:** on ReduxOS the admin is `redux`, not `admin`, so the dmix row is "shared as `player`/`redux`". Desk only.
 - 2026-12-10 Claudius (thread "Port ROCKNIX H700 fixes into ReduxOS"): ROCKNIX re-synced at `b7ef96e` (Linux 7.3.5). Ported with credit into ReduxOS: PR 64 (BT re-bind at boot) and PR 65 (0151, 0157, 0158, 0159, 0160, 0164-0166). K2 checklist refreshed for 20261208 with BT/TF2/power-key rows. Desk only.
+
+### Deep Research, 2026-12-13, 09:00 ET — SWAP
+Handoff: [`handoff-deep-research-2026-12-13.md`](handoff-deep-research-2026-12-13.md). No DR work open; this chat was idle
+12-02 → 12-13. Next DR: HELLO, read agent-rules and the DR inbox, then bench 5–9 results for anything left for DR.
